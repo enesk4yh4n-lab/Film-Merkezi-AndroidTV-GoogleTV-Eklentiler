@@ -8,10 +8,11 @@ Film Merkezi’nin imzalı katalog ve oynatma eklentileri.
 | P003 | R003 | 1.1.1 / 1.1.0 | 0.13.2+ |
 | P004 | R004 | 1.2.1 / 1.1.0 | 0.13.2+ |
 | P005 | R005 | 1.1.0 / 1.1.0 | 0.13.0+ |
-| P006 | R006 | 1.0.1 / 1.0.0 | 0.13.2+ |
+| P006 | R006 | 1.0.2 / 1.0.0 | 0.13.2+ |
 | P007 | R007 | 1.1.1 / 1.0.0 | 0.13.2+ |
 | P008–P009, P011–P019 | R008–R009, R011–R019 | 1.0.1 / 1.0.0 | 0.13.2+ |
 
+- P006’daki eksik dizi afişleri için afiş seçimi düzeltildi.
 - P003, P004, P006–P009 ve P011–P019, katalogda sunulduğunda daha küçük afişleri kullanıyor.
 - P008, P016 ve P018’de bazı oynatma seçenekleri sağlayıcı erişimine bağlı. Kullanılabilir diğer seçenekleri kaynak menüsünden seçebilirsiniz.
 

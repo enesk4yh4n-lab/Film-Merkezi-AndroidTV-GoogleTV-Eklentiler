@@ -15,16 +15,48 @@ class CatalogParser(val site:SiteSpec) {
         require(offset in 0..100000)
         val d=HtmlData.document(body,page)
         val nodes=d.select(when(site.id){"fixfullfilmizle"->"select option[value]";"lovefilmizle"->"#list a[href]";else->"a[href*=\"/diziler/\"]"})
+        val ddiziCovers=if(site.id=="ddizi")ddiziIndexCovers(d,page,nodes)else emptyMap()
         val all=nodes.mapNotNull{n->
             val url=site.catalogUrl(n.attr(if(n.normalName()=="option")"value"else"href"),page)?:return@mapNotNull null
             val pattern=when(site.id){"fixfullfilmizle"->Regex("^/diziler/[a-z0-9-]+/$");"lovefilmizle"->Regex("^/tv-dizisi/[a-z0-9-]+/$");else->Regex("^/diziler/\\d+/[a-z0-9-]+$")}
             if(!pattern.matches(url.toHttpUrl().encodedPath))return@mapNotNull null
             val title=TextKey.title(n.text()).replace(Regex("\\s+son bölüm$",RegexOption.IGNORE_CASE),"")
             if(title.isBlank())return@mapNotNull null
-            Card(ContentRef(site.id,url,ContentKind.SERIES),title,if(site.id=="fixfullfilmizle")""else CatalogPosters.image(n,page))
+            val poster=when(site.id){"fixfullfilmizle"->"";else->CatalogPosters.image(n,page).ifBlank{ddiziCovers[url].orEmpty()}}
+            Card(ContentRef(site.id,url,ContentKind.SERIES),title,poster)
         }.distinctBy{it.ref.id}
         if(all.isEmpty())throw DataFailure(FailureKind.PARSE,"Dizi indeksi bulunamadı","catalog")
         return CatalogPage(all.drop(offset).take(60),if(all.size>offset+60)PageCursor(site.id,page,offset/60+2,mapOf("indexOffset" to (offset+60).toString()))else null)
+    }
+    private val ddiziArchive=Regex("""^/diziler/(\d+)/([a-z0-9-]+)/?$""")
+    private val ddiziEpisode=Regex("""^/izle/\d+/([a-z0-9-]+?)-(?:\d+-sezon-)?\d+-bolum(?:-[a-z0-9]+)*\.htm/?$""")
+    private val ddiziArchiveSuffix=Regex("""-(?:hd\d*|\d+)$""")
+    private fun ddiziArchives(links:List<Element>,page:String)=links.mapNotNull{site.catalogUrl(it.attr("href"),page)}
+        .distinct().mapNotNull{url->
+            ddiziArchive.matchEntire(url.toHttpUrl().encodedPath)?.let { match ->
+                val slug=match.groupValues[2].removeSuffix("-son-bolum-izle")
+                Triple(slug,match.groupValues[1],url)
+            }
+        }
+    private fun ddiziCover(link:Element,page:String):Pair<String,String>? {
+        val address=site.catalogUrl(link.attr("href"),page)?:return null
+        val slug=ddiziEpisode.matchEntire(address.toHttpUrl().encodedPath)?.groupValues?.get(1)?:return null
+        val poster=CatalogPosters.image(link,page).takeIf{it.startsWith("https://")}?:return null
+        return slug to poster
+    }
+    private fun ddiziIndexCovers(doc:Document,page:String,links:List<Element>):Map<String,String> {
+        val archives=ddiziArchives(links,page)
+        val slugs=archives.flatMap{entry->
+            listOf(entry.first,entry.first.replace(ddiziArchiveSuffix,"")).distinct().map{it to entry}
+        }.groupBy({it.first},{it.second})
+        return buildMap{
+            for(link in doc.select(site.cards)){
+                val (slug,poster)=ddiziCover(link,page)?:continue
+                val aliases=slugs[slug]?:continue
+                if(aliases.map{it.second}.distinct().size!=1)continue
+                aliases.forEach{(_,_,address)->putIfAbsent(address,poster)}
+            }
+        }
     }
     private fun num(value:String)=Regex("\\d+(?:[.,]\\d+)?").find(value)?.value?.replace(',','.')?.toDoubleOrNull()
     private fun year(value:String)=Regex("\\b(?:19|20)\\d{2}\\b").find(value)?.value?.toInt()
@@ -192,8 +224,10 @@ class CatalogParser(val site:SiteSpec) {
         val declaredAddress=d.selectFirst("link[rel=canonical]")?.attr("href")?.takeIf(String::isNotBlank)
         val declared=declaredAddress?.let(::canonical)
         val schemaUrl=schema?.string("url")?.takeIf{it.isNotBlank()}?.let(::canonical)
+        fun matchingAddress(address:String)=address==requested||
+            (site.id=="ddizi"&&EpisodePages.sameArchive(site,card.ref.pageUrl,address))
         if(if(episodeId!=null)declaredAddress!=null&&!matchingEpisode(declaredAddress)
-            else (declared!=null&&declared!=requested)||(schemaUrl!=null&&schemaUrl!=requested))
+            else (declared!=null&&!matchingAddress(declared))||(schemaUrl!=null&&!matchingAddress(schemaUrl)))
             throw DataFailure(FailureKind.PARSE,"İçerik kimliği yanıtla eşleşmiyor","detail")
         val heading=if(site.id=="hdfilmdelisi")d.select("h1").firstOrNull{TextKey.fold(it.text())!="film izle"}else d.selectFirst(site.detailTitle)
         val rawTitle=if(site.id=="fixfullfilmizle")FixFullSearch.archiveTitle(site,d,card.ref)?:HtmlData.text(heading)
@@ -222,8 +256,19 @@ class CatalogParser(val site:SiteSpec) {
         val fieldImdb=when(site.id){"turkcefilmler"->num(HtmlData.text(specialInfo,".imdb"));"fixfullfilmizle"->Regex("IMDB Puanı\\s*:?\\s*(\\d+(?:[.,]\\d+)?)").find(specialInfo?.text()?:"")?.groupValues?.get(1)?.let(::num);"filmifullizle"->num(HtmlData.text(d,"#listelements .elements:nth-child(2)"));else->null}
         val image=if(site.id=="turkcefilmler")HtmlData.image(specialInfo,card.ref.pageUrl) else when(val v=schema?.opt("image")){is String->publicUrl(v,card.ref.pageUrl);is JSONObject->publicUrl(v.string("url"),card.ref.pageUrl);else->null}
         val poster=image?.ifBlank{null}?:publicUrl(d.selectFirst("meta[property=og:image]")?.attr("content")?:"",card.ref.pageUrl)
-        val enriched=card.copy(ref=card.ref.copy(kind=kind),title=title,poster=if(site.id=="fixfullfilmizle"&&SeriesIdentity.archive(card.ref)&&card.poster.isNotBlank())card.poster
-            else poster?:HtmlData.image(d.selectFirst(".film-afis, #main-cover, .filmaltiimg, .poster, [itemprop=image], .content_ .dizi-boxpost-cat"),card.ref.pageUrl).ifBlank{card.poster},
+        val detailPoster=when {
+            site.id=="fixfullfilmizle"&&SeriesIdentity.archive(card.ref)&&card.poster.isNotBlank()->card.poster
+            site.id=="ddizi"&&seriesAddress->{
+                val address=declared?.takeIf(::matchingAddress)?:card.ref.pageUrl
+                val slug=ddiziArchive.matchEntire(address.toHttpUrl().encodedPath)?.groupValues?.get(2)?.removeSuffix("-son-bolum-izle")
+                val aliases=setOfNotNull(slug,slug?.replace(ddiziArchiveSuffix,""))
+                poster?:d.select(EpisodePages.DDIZI_EPISODE_LINKS).firstNotNullOfOrNull{link->
+                    ddiziCover(link,card.ref.pageUrl)?.takeIf{it.first in aliases}?.second
+                }?:card.poster
+            }
+            else->poster?:HtmlData.image(d.selectFirst(".film-afis, #main-cover, .filmaltiimg, .poster, [itemprop=image], .content_ .dizi-boxpost-cat"),card.ref.pageUrl).ifBlank{card.poster}
+        }
+        val enriched=card.copy(ref=card.ref.copy(kind=kind),title=title,poster=detailPoster,
             year=card.year?:year(fieldYear)?:year(schema?.string("startDate")?:schema?.string("releaseDate")?:"")?:if(site.id=="hdfilmdelisi")year(schema?.string("datePublished")?:"")else null,
             imdb=fieldImdb?:schema?.optJSONObject("aggregateRating")?.opt("ratingValue")?.toString()?.toDoubleOrNull()?:card.imdb?:num(HtmlData.text(d,".imdb")),
             originalTitle=schema?.string("alternateName")?.ifBlank{card.originalTitle}?:card.originalTitle,
