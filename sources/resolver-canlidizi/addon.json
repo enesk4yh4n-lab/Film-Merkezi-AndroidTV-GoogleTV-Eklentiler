@@ -2,7 +2,7 @@
   "id": "r020",
   "type": "resolver",
   "name": "R020",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "minAppVersionCode": 44,
   "minSdk": 23,
   "entryClass": "app.filmmerkezi.addon.CanliDiziEntry",

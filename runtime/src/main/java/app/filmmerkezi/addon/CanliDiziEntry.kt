@@ -63,7 +63,14 @@ class CanliDiziEntry : Plugin {
                 PluginWire.options(parser.filters(page.body, page.url))
             }
             "parseList" -> PluginWire.page(parser.list(params.getString("body"), params.getString("url")))
-            "resolve" -> Contracts.source(CanliDiziPlayback.resolve(site, PluginWire.option(params.getJSONObject("option")), network))
+            "resolve" -> {
+                val option = PluginWire.option(params.getJSONObject("option"))
+                val youtube = YoutubeResolver { source, url ->
+                    val request = JSONObject().put("option", Contracts.option(source)).put("url", url)
+                    PluginWire.source(JSONObject(host.resolver("youtube", "resolve", request.toString())))
+                }
+                Contracts.source(CanliDiziPlayback.resolve(site, option, network, youtube))
+            }
             "collections" -> JSONObject().put("cards", JSONArray())
             "trim" -> JSONObject()
             else -> throw DataFailure(FailureKind.UNSUPPORTED, "İşlem desteklenmiyor: $operation", "plugin")
