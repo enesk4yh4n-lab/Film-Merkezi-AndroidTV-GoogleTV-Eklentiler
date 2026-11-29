@@ -2,7 +2,7 @@
   "id": "p020",
   "type": "site",
   "name": "P020",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "minAppVersionCode": 44,
   "minSdk": 23,
   "entryClass": "app.filmmerkezi.addon.CanliDiziEntry",
@@ -11,7 +11,7 @@
     {
       "publisher": "d31d23cccc49043e3846a9b799e1cea9464f8cd29e04daa55dd5d05c1a96fc1f",
       "id": "r020",
-      "minVersion": "1.0.2",
+      "minVersion": "1.0.3",
       "maxVersion": "2.0.0"
     }
   ],

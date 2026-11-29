@@ -1,0 +1,48 @@
+{
+  "id": "p020",
+  "type": "site",
+  "name": "P020",
+  "version": "1.0.3",
+  "minAppVersionCode": 44,
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.CanliDiziEntry",
+  "origins": [
+    "https://www.canlidizi14.org"
+  ],
+  "dependencies": [
+    {
+      "publisher": "d31d23cccc49043e3846a9b799e1cea9464f8cd29e04daa55dd5d05c1a96fc1f",
+      "id": "r020",
+      "minVersion": "1.0.3",
+      "maxVersion": "2.0.0"
+    }
+  ],
+  "site": {
+    "id": "p020",
+    "name": "CanlıDizi",
+    "base": "https://www.canlidizi14.org",
+    "search": "/?s=",
+    "list": "/filmler",
+    "seriesPath": "/diziler",
+    "catalogAliases": [
+      "canlidizi14.org"
+    ],
+    "catalogSections": {},
+    "contentPattern": "^/(?:kategori/(?:[a-z0-9-]+/)*[a-z0-9-]+/?|[a-z0-9-]+\\.html)$",
+    "cards": ".single-item, .episode-box",
+    "title": ".categorytitle, .serie-name, .episode-name",
+    "episodeSelector": "#scrollbar-container .bolumust a[href]",
+    "detailTitle": "main h1",
+    "description": ".cat_ozet"
+  },
+  "schemaVersion": 1,
+  "platform": "android",
+  "runtime": "kotlin-dex-v1",
+  "sdkMin": 1,
+  "sdkMax": 2,
+  "artifact": {
+    "path": "packages/p020/1.0.3/plugin.jar",
+    "size": 31708,
+    "sha256": "f85b3b86f882dac001ecaf2f9a63f9f0095d426b4cc59f891a3f187013daa9cb"
+  }
+}

@@ -5,7 +5,7 @@
   "id": "film-merkezi-android-eklentiler",
   "name": "Film Merkezi Android Eklentiler",
   "publicKey": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAyLKJw9+q97QUKCs8HYDWTuNLBtKgaPKWX+yPfjV83IvQR9GmqUIzkX8kbcnrt8QvhsqZ1mXMgE3eonvMf2uTIvD643Jb1UvZbeS5ACwR+0Nl9DmhabmX2T0Kv2dDVeftbXQoxRYrXadjr0YLgvSTZ+qCWKYRs6/i9MpCpIaEg/PRvDPGjhXtthtlFlqZSv/a9tMmDeztDcoi7gZtL8lSC8DdnndGbKQOepD1AJv66ysl3vKNaNa1jmtwZ7QcJVJ+tkYgA8uP8QfqPiJYQzmcsuCx9/zH3qxG4CwT8weEG1YeV+kT+0CxRPWuYhxDaDZ/9z62FC2xlhCV7IKseWQXbkCUqHBsFD0OxZ5RUbdFUx3eU+H9x/iUhGWAK5R2wETV15Yhj8hOdrbHRy0qRkSgFrc5q/L5OrX5FCDDKnHtZdWjPRBsqk887oOi3sSTDUDykRpWTO1lkotLmvXqly3TLddiVleFVwsvnKut9I0Vz7Gvb0Dzdl23SseG10vur/IBAgMBAAE=",
-  "revision": 93,
+  "revision": 95,
   "packages": [
     {
       "id": "p002",
@@ -600,6 +600,24 @@
       "minAppVersionCode": 44,
       "manifest": "packages/p020/1.0.2/manifest.json",
       "manifestSha256": "8a448dc06c8b7e08260d0eea6ce040714c5cdec40754615c7218264868dbe369"
+    },
+    {
+      "id": "r020",
+      "type": "resolver",
+      "name": "R020",
+      "version": "1.0.3",
+      "minAppVersionCode": 44,
+      "manifest": "packages/r020/1.0.3/manifest.json",
+      "manifestSha256": "62274533bdf6e9504f0b40a1b6b34c682068ed0764051609b3030a409ded3738"
+    },
+    {
+      "id": "p020",
+      "type": "site",
+      "name": "P020",
+      "version": "1.0.3",
+      "minAppVersionCode": 44,
+      "manifest": "packages/p020/1.0.3/manifest.json",
+      "manifestSha256": "e5c4788498299e657d1c375cc115ae0d67c098a9b375805c0736894e1271be27"
     }
   ]
 }

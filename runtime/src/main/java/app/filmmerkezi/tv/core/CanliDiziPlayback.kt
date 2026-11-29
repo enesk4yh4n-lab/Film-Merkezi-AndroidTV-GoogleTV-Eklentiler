@@ -83,9 +83,17 @@ internal object CanliDiziPlayback {
             throw DataFailure(FailureKind.PARSE, "Video yanıtı JSON biçiminde değil", "resolve")
         }
         val subs = tracks(config, embed.toString())
+        fun firePlayerMedia(url: String, hls: Boolean, declaredType: StreamType? = null): ResolvedSource {
+            val source = media(option, url, embed.toString(), subs, hls, declaredType)
+            if (!fire || source.type != StreamType.HLS || source.url.toHttpUrl().host != "video.twimg.com") return source
+            // The embed explicitly suppresses the page URL on requests to the video CDN.
+            val document = HtmlData.document(embedResponse.body, embedResponse.url)
+            val noReferrer = document.selectFirst("meta[name=referrer][content=no-referrer]") != null
+            return if (noReferrer) source.copy(referer = "") else source
+        }
         if (data.optBoolean("hls")) {
             val url = data.optString("securedLink").ifBlank { data.optString("videoSource") }
-            return media(option, url, embed.toString(), subs, true)
+            return firePlayerMedia(url, true)
         }
         val files = data.optJSONArray("videoSources")
         if (files != null) {
@@ -97,7 +105,7 @@ internal object CanliDiziPlayback {
                     "hls", "application/vnd.apple.mpegurl", "application/x-mpegurl" -> StreamType.HLS
                     else -> mimeType(url)
                 } ?: continue
-                return media(option, url, embed.toString(), subs, type == StreamType.HLS, type)
+                return firePlayerMedia(url, type == StreamType.HLS, type)
             }
         }
         val nextPlayer = publicUrl(data.optString("videoSrc"), embed.toString())?.toHttpUrl()
