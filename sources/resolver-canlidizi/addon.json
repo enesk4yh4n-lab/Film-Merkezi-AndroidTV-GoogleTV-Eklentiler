@@ -1,0 +1,11 @@
+{
+  "id": "r020",
+  "type": "resolver",
+  "name": "R020",
+  "version": "1.0.0",
+  "minAppVersionCode": 44,
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.CanliDiziEntry",
+  "origins": ["https://www.canlidizi14.org", "https://canliplayer.com", "https://hlszone.com"],
+  "dependencies": []
+}

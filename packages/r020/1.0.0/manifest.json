@@ -1,0 +1,25 @@
+{
+  "id": "r020",
+  "type": "resolver",
+  "name": "R020",
+  "version": "1.0.0",
+  "minAppVersionCode": 44,
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.CanliDiziEntry",
+  "origins": [
+    "https://www.canlidizi14.org",
+    "https://canliplayer.com",
+    "https://hlszone.com"
+  ],
+  "dependencies": [],
+  "schemaVersion": 1,
+  "platform": "android",
+  "runtime": "kotlin-dex-v1",
+  "sdkMin": 1,
+  "sdkMax": 2,
+  "artifact": {
+    "path": "packages/r020/1.0.0/plugin.jar",
+    "size": 29137,
+    "sha256": "3aec65a9035c1fa934a586e4064816e0bd30b52312c4fe37ba9435ee88c6377f"
+  }
+}
