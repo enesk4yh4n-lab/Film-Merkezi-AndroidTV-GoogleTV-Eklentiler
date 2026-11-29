@@ -10,6 +10,8 @@ import org.json.JSONObject
 
 class CanliDiziEntry : Plugin {
     override fun call(operation: String, payload: String, host: PluginHost): String = runBlocking {
+        // The host can use another installed site's metadata when probing a resolver.
+        if (operation == "describe") return@runBlocking JSONObject().put("sdk", 1).toString()
         val params = JSONObject(payload)
         val site = PluginWire.site(params.getJSONObject("site"))
         if (site.id != "p020") throw DataFailure(FailureKind.PARSE, "CanlıDizi site kimliği farklı", "plugin")
@@ -41,7 +43,6 @@ class CanliDiziEntry : Plugin {
         fun episodes(items: List<Episode>) = JSONArray(items.map(::episode))
 
         val result = when (operation) {
-            "describe" -> JSONObject().put("sdk", 1)
             "search" -> {
                 val query = TextKey.clean(params.getString("query"))
                 if (query.length !in 1..100) throw DataFailure(FailureKind.PARSE, "Arama 1–100 karakter olmalı", "search")

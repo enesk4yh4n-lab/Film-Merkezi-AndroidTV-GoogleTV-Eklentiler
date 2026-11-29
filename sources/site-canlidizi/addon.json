@@ -2,12 +2,19 @@
   "id": "p020",
   "type": "site",
   "name": "P020",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersionCode": 44,
   "minSdk": 23,
   "entryClass": "app.filmmerkezi.addon.CanliDiziEntry",
   "origins": ["https://www.canlidizi14.org"],
-  "dependencies": [],
+  "dependencies": [
+    {
+      "publisher": "d31d23cccc49043e3846a9b799e1cea9464f8cd29e04daa55dd5d05c1a96fc1f",
+      "id": "r020",
+      "minVersion": "1.0.1",
+      "maxVersion": "2.0.0"
+    }
+  ],
   "site": {
     "id": "p020",
     "name": "CanlıDizi",
