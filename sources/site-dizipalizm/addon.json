@@ -2,8 +2,8 @@
   "id": "p021",
   "type": "site",
   "name": "P021",
-  "version": "1.0.1",
-  "minAppVersionCode": 45,
+  "version": "1.0.2",
+  "minAppVersionCode": 46,
   "minSdk": 23,
   "entryClass": "app.filmmerkezi.addon.DizipalizmEntry",
   "origins": [
@@ -44,6 +44,12 @@
         }
       ]
     },
-    "browserPlaybackOrigin": "https://japierdolevid.com"
+    "browserPlaybackOrigin": "https://japierdolevid.com",
+    "embeddedPlayback": {
+      "profile": "jwplayer-hls-v1",
+      "mediaOrigins": ["https://*.blueflix.top"],
+      "mediaPathPrefix": "/hls/videos/",
+      "playlistQuery": "t"
+    }
   }
 }
