@@ -1,0 +1,25 @@
+{
+  "id": "r022",
+  "type": "resolver",
+  "name": "R022",
+  "version": "1.0.0",
+  "minAppVersionCode": 45,
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.BuiltinEntry",
+  "origins": [
+    "https://dizipalorjinal24.com",
+    "https://streamcorecdn.com",
+    "https://videoplays.cfd"
+  ],
+  "dependencies": [],
+  "schemaVersion": 1,
+  "platform": "android",
+  "runtime": "kotlin-dex-v1",
+  "sdkMin": 1,
+  "sdkMax": 2,
+  "artifact": {
+    "path": "packages/r022/1.0.0/plugin.jar",
+    "size": 217097,
+    "sha256": "ea792749b30926756b4bfa7913f6f0678783ebd73bd3c5a47c62a26abc7c18d4"
+  }
+}

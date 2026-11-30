@@ -10,7 +10,7 @@ object SiteFilters {
         "filmifullizle" to mapOf("genre" to "tur","year" to "yil","language" to "dil","rating" to "imdb"),
         "filmizlehell" to mapOf("genre" to "category","rating" to "imdb"),
         "sinemacc" to mapOf("genre" to "genres","year" to "years","language" to "lang","rating" to "imdb"))
-    private val genreLinks=setOf("filmcibaba","fixfullfilmizle","turkcefilmler","hdfilmdelisi")
+    private val genreLinks=setOf("filmcibaba","fixfullfilmizle","turkcefilmler","hdfilmdelisi","dizipal")
     fun hasOptions(site:SiteSpec)=site.id in fields||site.id in genreLinks
     fun optionsPath(site:SiteSpec)=when(site.id){"hdfilmcehennemi"->"/film-robotu-1/";"dizibox"->"/dizi-arsivi/";"sinemacc"->"/film-arsivi/";"filmizlehell"->"/filmler";else->"/"}
     fun options(site:SiteSpec,body:String):FilterOptions{
@@ -35,12 +35,12 @@ object SiteFilters {
         val requested=buildSet{if(q.genre.isNotBlank())add("genre");if(q.year!=null)add("year");if(q.language.isNotBlank())add("language");if(q.minRating>0)add("rating")}
         // Other sites' filter endpoints are film archives, even when their menus
         // now advertise series. Keep their series index and label local coverage.
-        val localSeries=q.kind==ContentKind.SERIES&&site.id !in setOf("hdfilmcehennemi","dizibox")
+        val localSeries=q.kind==ContentKind.SERIES&&site.id !in setOf("hdfilmcehennemi","dizibox","dizipal")
         val selected=linkedMapOf<String,String>()
         requested.forEach{key->val wanted=when(key){"genre"->q.genre;"year"->q.year.toString();"language"->q.language;else->q.minRating.toString()}
             options.values[key]?.firstOrNull{v->when(key){"genre"->GenreKey.key(v.label)==GenreKey.key(wanted);"year"->v.value==wanted||v.label==wanted;"language"->TextKey.fold(v.label).contains(wanted);else->v.value.substringBefore('-').toDoubleOrNull()==q.minRating}}?.let{selected[key]=it.value}
         }
-        if(q.kind==ContentKind.SERIES&&site.id in genreLinks)selected.clear()
+        if(localSeries&&site.id in genreLinks)selected.clear()
         val remote=selected.keys.toSet();val coverage=FilterCoverage(site.id,remote,requested-remote)
         if(next!=null&&next.fields["_query"]?.let{it!=q.signature}==true)throw DataFailure(FailureKind.PARSE,"Devam sayfası başka filtreye ait","pagination")
         if(localSeries)return Plan(null,FilterCoverage(site.id,emptySet(),requested))
@@ -62,6 +62,7 @@ object SiteFilters {
             "fixfullfilmizle"->selected["genre"]?.let{get(it.removePrefix(site.base))}
             "turkcefilmler"->selected["genre"]?.let{get(it.removePrefix(site.base),if(q.order==CatalogOrder.RATING)mapOf("ord" to "4")else emptyMap())}
             "hdfilmdelisi"->selected["genre"]?.let{val slug=it.toHttpUrl().pathSegments.getOrNull(1)?:return@let null;get("/api/films/category/$slug",mapOf("page" to "$page","sort" to if(q.order==CatalogOrder.RATING)"imdb"else"newest","limit" to "20"))}
+            "dizipal"->selected["genre"]?.let{get(it.removePrefix(site.base))}
             else->null
         }
         return Plan(request,coverage)

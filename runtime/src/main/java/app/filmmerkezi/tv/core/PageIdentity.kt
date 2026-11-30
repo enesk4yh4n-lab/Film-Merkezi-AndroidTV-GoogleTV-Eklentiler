@@ -19,7 +19,8 @@ object PageIdentity {
         // Exclude recommendations even when a page wraps the whole layout in a metadata container.
         fun primary(n:org.jsoup.nodes.Element)=n.parents().none{it.normalName() in setOf("aside","footer")||Regex("recommend|related|benzer|oneri").containsMatchIn(it.className().lowercase()+" "+it.id().lowercase())}
         val links=d.select("#video_infos a[href], .film-bilgileri a[href], .film-bilgisi a[href], .custom-fields-container a[href], .filmaltiaciklama a[href], #filmbilgileri a[href], #info--box a[href], .p-v12-info a[href], .movie-info a[href], .post-info-imdb a[href], a.imdb_link[href]").filter(::primary)
-        val imdb=(matching.flatMap{ids(it.opt("sameAs"))+ids(it.opt("url"))}+links.flatMap{ids(it.attr("href"))}).distinct()
+        val providerImdb=if(c.ref.siteId=="dizipal")DizipalParser.primaryImdb(body,c.ref) else null
+        val imdb=(matching.flatMap{ids(it.opt("sameAs"))+ids(it.opt("url"))}+links.flatMap{ids(it.attr("href"))}+listOfNotNull(providerImdb)).distinct()
         // Filmci Baba emits Movie JSON-LD for season pages as well as films. The
         // provider has already verified a series heading/category AND its episode list.
         // Likewise an episode's shared parent schema must not erase its linked number.

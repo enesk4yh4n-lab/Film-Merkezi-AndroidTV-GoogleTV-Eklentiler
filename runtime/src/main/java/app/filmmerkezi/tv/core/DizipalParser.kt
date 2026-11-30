@@ -8,6 +8,7 @@ import org.jsoup.nodes.Document
 /** Native parsing of the public catalog. Site scripts, ads and analytics never execute. */
 object DizipalParser {
     private fun year(v:Any?)=v?.toString()?.toIntOrNull()?.takeIf{it in 1888..2100}
+    private fun rating(v:Any?)=v?.toString()?.toDoubleOrNull()?.takeIf{it>0.0&&it<=10.0}
     private fun lang(v:String)=when(v){"dublaj_altyazi"->"Dublaj & Altyazılı";"dublaj","yerli"->"Türkçe Dublaj";"altyazi"->"Türkçe Altyazılı";else->""}
     private fun data(body:String,ref:ContentRef):JSONObject? {
         val slug=ref.pageUrl.toHttpUrl().encodedPath.trim('/').substringAfterLast('/')
@@ -23,6 +24,15 @@ object DizipalParser {
         return d.select("tr").filter{tr->tr.selectFirst("td")?.text()=="Yıl"&&tr.parents().none{it.normalName() in setOf("aside","footer")||Regex("recommend|related|benzer").containsMatchIn(it.className())}}
             .mapNotNull{year(it.select("td").getOrNull(1)?.text())}.distinct().singleOrNull()
     }
+    fun primaryImdb(body:String,ref:ContentRef):String? =
+        if(ref.kind==ContentKind.EPISODE)null else data(body,ref)?.string("imdb_id")?.takeIf{it.matches(Regex("tt\\d{7,10}"))}
+
+    fun collections(site:SiteSpec,body:String,page:String):List<Card> {
+        if(site.catalogUrl(page)!=site.base+"/seriler")throw DataFailure(FailureKind.PARSE,"Film serileri adresi eşleşmiyor","collections")
+        val main=HtmlData.document(body,page).selectFirst("main")
+        if(main?.selectFirst("h1")?.text()=="Film Serileri"&&main.text().contains("Henüz film serisi eklenmemiş."))return emptyList()
+        throw DataFailure(FailureKind.PARSE,"Film serileri biçimi tanınamadı","collections")
+    }
     fun list(site:SiteSpec,body:String,page:String):CatalogPage {
         if(body.trimStart().startsWith("{")) {
             val json=JSONObject(body)
@@ -33,7 +43,7 @@ object DizipalParser {
                 val slug=o.string("slug");val title=TextKey.title(o.string("title"))
                 if(!slug.matches(Regex("[a-z0-9-]+"))||title.isBlank())return@mapNotNull null
                 Card(ContentRef(site.id,site.base+(if(kind==ContentKind.SERIES)"/diziler/"else"/filmler/")+slug,kind),title,
-                    publicUrl(o.string("poster_url"),page).orEmpty(),year(o.opt("year")),o.opt("imdb_rating")?.toString()?.toDoubleOrNull(),o.string("language_label"))
+                    publicUrl(o.string("poster_url"),page).orEmpty(),year(o.opt("year")),rating(o.opt("imdb_rating")),o.string("language_label"))
             }
             // This is the same unpaginated endpoint used by the site's full search.
             return CatalogPage(cards.distinctBy{it.ref.id}.take(120))
@@ -44,7 +54,7 @@ object DizipalParser {
             if(!site.contentPattern.matches(url.toHttpUrl().encodedPath)||site.kind(url)==ContentKind.EPISODE)return@mapNotNull null
             val title=TextKey.title(HtmlData.text(a,"h3"));if(title.isBlank())return@mapNotNull null
             val spans=a.select("span");val y=spans.firstNotNullOfOrNull{year(it.text())}
-            val rating=spans.firstOrNull{it.selectFirst("svg.lucide-star")!=null}?.text()?.toDoubleOrNull()
+            val rating=rating(spans.firstOrNull{it.selectFirst("svg.lucide-star")!=null}?.text())
             val label=spans.map{it.text()}.firstOrNull{it.contains("Dublaj",true)||it.contains("Altyaz",true)}.orEmpty()
             val cc=spans.any{it.text()=="CC"};val dub=a.select("img[alt=TR]").isNotEmpty()
             Card(ContentRef(site.id,url,site.kind(url)),title,CatalogPosters.image(a,page),y,rating,
@@ -70,7 +80,7 @@ object DizipalParser {
         if(title.isBlank())throw DataFailure(FailureKind.PARSE,"Dizipal başlık eksik","detail")
         val poster=publicUrl(primary?.string("poster_url").orEmpty().ifBlank{schema.string("image")},seed.ref.pageUrl).orEmpty().ifBlank{seed.poster}
         val card=seed.copy(ref=ref,title=title,poster=poster,year=primary?.let{year(it.opt(if(kind==ContentKind.SERIES)"first_air_year"else"release_year"))}?:if(kind==ContentKind.EPISODE)null else seed.year,
-            imdb=primary?.opt("imdb_rating")?.toString()?.toDoubleOrNull()?:schema.optJSONObject("aggregateRating")?.opt("ratingValue")?.toString()?.toDoubleOrNull()?:seed.imdb,
+            imdb=rating(primary?.opt("imdb_rating"))?:rating(schema.optJSONObject("aggregateRating")?.opt("ratingValue"))?:rating(seed.imdb),
             originalTitle=primary?.string("original_title").orEmpty().ifBlank{schema.string("alternateName")},language=primary?.let{lang(it.string("language_type"))}.orEmpty().ifBlank{seed.language},episodeNumber=number,seriesRef=seriesRef)
         val episodes=if(kind==ContentKind.SERIES)episodes(site,d,card)else emptyList()
         val seasons=primary?.optJSONArray("seasons")?.values()?.filterIsInstance<JSONObject>().orEmpty().mapNotNull{it.optInt("season_number").takeIf{n->n in 1..1000}}
