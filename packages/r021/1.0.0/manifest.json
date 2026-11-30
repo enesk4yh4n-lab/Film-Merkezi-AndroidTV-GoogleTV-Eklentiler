@@ -1,0 +1,23 @@
+{
+  "id": "r021",
+  "type": "resolver",
+  "name": "R021",
+  "version": "1.0.0",
+  "minAppVersionCode": 45,
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.DizipalizmEntry",
+  "origins": [
+    "https://dizipalizm.one"
+  ],
+  "dependencies": [],
+  "schemaVersion": 1,
+  "platform": "android",
+  "runtime": "kotlin-dex-v1",
+  "sdkMin": 1,
+  "sdkMax": 2,
+  "artifact": {
+    "path": "packages/r021/1.0.0/plugin.jar",
+    "size": 19254,
+    "sha256": "650227fea1410e1eef8063d1b35af7cbbc15ebef89a759c74c3bd13d197b2dbf"
+  }
+}

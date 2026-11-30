@@ -12,7 +12,9 @@ Film Merkezi’nin imzalı katalog ve oynatma eklentileri.
 | P007 | R007 | 1.1.1 / 1.0.0 | 0.13.2+ |
 | P008–P009, P011–P019 | R008–R009, R011–R019 | 1.0.1 / 1.0.0 | 0.13.2+ |
 | P020 | R020 | 1.0.3 / 1.0.3 | 0.13.5+ |
+| P021 | R021 | 1.0.1 / 1.0.0 | 0.13.6+ |
 
+- P021/R021 eklendi. Kurulum için önce Film Merkezi’ni 0.13.6 veya üstüne güncelleyin.
 - P020/R020’de bazı oynatma kaynaklarında görülen HTTP 403 hatası giderildi.
 - P006’daki eksik dizi afişleri için afiş seçimi düzeltildi.
 - P003, P004, P006–P009 ve P011–P019, katalogda sunulduğunda daha küçük afişleri kullanıyor.
