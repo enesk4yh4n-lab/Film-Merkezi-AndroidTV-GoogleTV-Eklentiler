@@ -5,7 +5,7 @@
   "id": "film-merkezi-android-eklentiler",
   "name": "Film Merkezi Android Eklentiler",
   "publicKey": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAyLKJw9+q97QUKCs8HYDWTuNLBtKgaPKWX+yPfjV83IvQR9GmqUIzkX8kbcnrt8QvhsqZ1mXMgE3eonvMf2uTIvD643Jb1UvZbeS5ACwR+0Nl9DmhabmX2T0Kv2dDVeftbXQoxRYrXadjr0YLgvSTZ+qCWKYRs6/i9MpCpIaEg/PRvDPGjhXtthtlFlqZSv/a9tMmDeztDcoi7gZtL8lSC8DdnndGbKQOepD1AJv66ysl3vKNaNa1jmtwZ7QcJVJ+tkYgA8uP8QfqPiJYQzmcsuCx9/zH3qxG4CwT8weEG1YeV+kT+0CxRPWuYhxDaDZ/9z62FC2xlhCV7IKseWQXbkCUqHBsFD0OxZ5RUbdFUx3eU+H9x/iUhGWAK5R2wETV15Yhj8hOdrbHRy0qRkSgFrc5q/L5OrX5FCDDKnHtZdWjPRBsqk887oOi3sSTDUDykRpWTO1lkotLmvXqly3TLddiVleFVwsvnKut9I0Vz7Gvb0Dzdl23SseG10vur/IBAgMBAAE=",
-  "revision": 100,
+  "revision": 101,
   "packages": [
     {
       "id": "p002",
@@ -663,6 +663,15 @@
       "minAppVersionCode": 46,
       "manifest": "packages/p021/1.0.2/manifest.json",
       "manifestSha256": "cfcc0fcb9b302f624c331c782f0caf861b25b43bec4c9730d80ec560163e8fa7"
+    },
+    {
+      "id": "p008",
+      "type": "site",
+      "name": "P008 · Dizigom",
+      "version": "1.0.2",
+      "minAppVersionCode": 41,
+      "manifest": "packages/p008/1.0.2/manifest.json",
+      "manifestSha256": "dac0df42338a57cd1ef554458729e121369d3a15054ba73118b039eb90de566d"
     }
   ]
 }

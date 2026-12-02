@@ -10,11 +10,13 @@ Film Merkezi’nin imzalı katalog ve oynatma eklentileri.
 | P005 | R005 | 1.1.0 / 1.1.0 | 0.13.0+ |
 | P006 | R006 | 1.0.2 / 1.0.0 | 0.13.2+ |
 | P007 | R007 | 1.1.1 / 1.0.0 | 0.13.2+ |
-| P008–P009, P011–P019 | R008–R009, R011–R019 | 1.0.1 / 1.0.0 | 0.13.2+ |
+| P008 | R008 | 1.0.2 / 1.0.0 | 0.13.2+ |
+| P009, P011–P019 | R009, R011–R019 | 1.0.1 / 1.0.0 | 0.13.2+ |
 | P020 | R020 | 1.0.3 / 1.0.3 | 0.13.5+ |
 | P021 | R021 | 1.0.1 / 1.0.0 | 0.13.6+ |
 | P022 | R022 | 1.0.0 / 1.0.0 | 0.13.6+ |
 
+- P008 yeni site adresine taşındı. Kayıtlı içerik bağlantıları yeni adrese yönlendirilir.
 - P022/R022 eklendi. Film ve dizi katalogları, sezon listeleri ve oynatma kaynakları kullanılabilir.
 - P021/R021 eklendi. Kurulum için önce Film Merkezi’ni 0.13.6 veya üstüne güncelleyin.
 - P020/R020’de bazı oynatma kaynaklarında görülen HTTP 403 hatası giderildi.
