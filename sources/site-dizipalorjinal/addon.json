@@ -2,11 +2,11 @@
   "id": "p022",
   "type": "site",
   "name": "P022",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "minAppVersionCode": 45,
   "minSdk": 23,
   "entryClass": "app.filmmerkezi.addon.BuiltinEntry",
-  "origins": ["https://dizipalorjinal24.com"],
+  "origins": ["https://dizipalorjinal26.com"],
   "dependencies": [
     {
       "publisher": "d31d23cccc49043e3846a9b799e1cea9464f8cd29e04daa55dd5d05c1a96fc1f",
@@ -18,8 +18,8 @@
   "site": {
     "id": "dizipal",
     "name": "Dizipal Orijinal",
-    "base": "https://dizipalorjinal24.com",
-    "catalogAliases": ["dizipalorjinal19.com"],
+    "base": "https://dizipalorjinal26.com",
+    "catalogAliases": ["dizipalorjinal19.com", "dizipalorjinal24.com", "dizipalorjinal25.com", "www.dizipalorjinal26.com"],
     "search": "/api/v1/search?q=",
     "list": "/filmler",
     "seriesPath": "/diziler",
