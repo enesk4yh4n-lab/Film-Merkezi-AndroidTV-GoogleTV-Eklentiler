@@ -1,0 +1,28 @@
+{
+  "id": "p011",
+  "type": "site",
+  "name": "P011",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.BuiltinEntry",
+  "minNetworkPolicyRevision": 1,
+  "site": {
+    "catalogAliases": [],
+    "cards": ".film",
+    "year": ".film-yil",
+    "episodeSelector": "a[href*=\"-sezon-\"][href*=\"-bolum\"], a[href*=\"/bolum/\"], a.season-episode",
+    "detailTitle": "h1",
+    "description": ".ozet, .film-ozet",
+    "language": ".trz",
+    "list": "/",
+    "title": ".film-title",
+    "contentPattern": "^/film/[a-z0-9-]+/$",
+    "search": "/arama/",
+    "imdb": ".imdb",
+    "genres": "[itemprop=genre], a[rel~=category], a[href*=\"/tur/\"], a[href*=\"/kategori/\"]",
+    "name": "FullHDFilmizlesene",
+    "seriesPath": null,
+    "id": "fullhdfilmizlesene",
+    "poster": "img",
+    "base": "https://www.fullhdfilmizlesene.now"
+  }
+}

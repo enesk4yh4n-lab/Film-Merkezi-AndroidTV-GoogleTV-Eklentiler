@@ -1,0 +1,26 @@
+{
+  "id": "p020",
+  "type": "site",
+  "name": "P020",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.CanliDiziEntry",
+  "minNetworkPolicyRevision": 1,
+  "site": {
+    "id": "p020",
+    "name": "CanlıDizi",
+    "base": "https://www.canlidizi14.org",
+    "search": "/?s=",
+    "list": "/filmler",
+    "seriesPath": "/diziler",
+    "catalogAliases": [
+      "canlidizi14.org"
+    ],
+    "catalogSections": {},
+    "contentPattern": "^/(?:kategori/(?:[a-z0-9-]+/)*[a-z0-9-]+/?|[a-z0-9-]+\\.html)$",
+    "cards": ".single-item, .episode-box",
+    "title": ".categorytitle, .serie-name, .episode-name",
+    "episodeSelector": "#scrollbar-container .bolumust a[href]",
+    "detailTitle": "main h1",
+    "description": ".cat_ozet"
+  }
+}

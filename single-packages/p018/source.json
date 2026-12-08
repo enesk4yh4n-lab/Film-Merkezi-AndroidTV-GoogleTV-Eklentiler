@@ -1,0 +1,21 @@
+{
+  "id": "p018",
+  "type": "site",
+  "name": "P018",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.BuiltinEntry",
+  "minNetworkPolicyRevision": 1,
+  "site": {
+    "search": "/?search=",
+    "list": "/",
+    "seriesPath": "/diziler",
+    "cards": ".movie-grid.reveal a.movie-card, .series-grid a.series-card",
+    "title": ".movie-title,.series-title",
+    "contentPattern": "^/(?:dizi/)?[a-z0-9-]+/?$",
+    "year": ".movie-year,.year",
+    "episodeSelector": ".episode-grid .episode-card a.episode-info[href]",
+    "base": "https://liderfilmizle.vip",
+    "id": "p018",
+    "name": "LiderFilm"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "id": "p018",
+  "type": "site",
+  "name": "P018",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.BuiltinEntry",
+  "minNetworkPolicyRevision": 1,
+  "site": {
+    "search": "/?search=",
+    "list": "/",
+    "seriesPath": "/diziler",
+    "cards": ".movie-grid.reveal a.movie-card, .series-grid a.series-card",
+    "title": ".movie-title,.series-title",
+    "contentPattern": "^/(?:dizi/)?[a-z0-9-]+/?$",
+    "year": ".movie-year,.year",
+    "episodeSelector": ".episode-grid .episode-card a.episode-info[href]",
+    "base": "https://liderfilmizle.vip",
+    "id": "p018",
+    "name": "LiderFilm"
+  },
+  "schemaVersion": 2,
+  "platform": "android",
+  "runtime": "kotlin-dex-v2",
+  "sdkMin": 2,
+  "sdkMax": 3,
+  "version": "2.0.0",
+  "minAppVersionCode": 47,
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/p018/2.0.0/plugin.jar",
+    "size": 219492,
+    "sha256": "005cc7f963f437ba04777eb34744b5ea72a03d8cffc4fa999bef9050738db908"
+  }
+}

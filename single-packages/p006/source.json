@@ -1,0 +1,28 @@
+{
+  "id": "p006",
+  "type": "site",
+  "name": "P006",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.BuiltinEntry",
+  "minNetworkPolicyRevision": 1,
+  "site": {
+    "catalogAliases": [],
+    "cards": ".dizi-boxpost > a, .dizi-boxpost-cat > a",
+    "year": ".year",
+    "episodeSelector": "a[href*=\"-sezon-\"][href*=\"-bolum\"], a[href*=\"/bolum/\"], a.season-episode",
+    "detailTitle": ".breadcrumbX li:last-child, .dizi_content h1",
+    "description": "[itemprop=description], .movie-description",
+    "language": ".language",
+    "list": "/",
+    "title": "h2, h3, .title",
+    "contentPattern": "^/(diziler|izle)/\\d+/[a-z0-9.-]+(?:/sayfa-\\d+|/\\d+)?$",
+    "search": "/arama/",
+    "imdb": ".imdb",
+    "genres": "[itemprop=genre], a[rel~=category], a[href*=\"/tur/\"], a[href*=\"/kategori/\"]",
+    "name": "DDizi",
+    "seriesPath": "/",
+    "id": "ddizi",
+    "poster": "img",
+    "base": "https://www.ddizi.tel"
+  }
+}

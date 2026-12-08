@@ -1,0 +1,41 @@
+{
+  "id": "p011",
+  "type": "site",
+  "name": "P011",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.BuiltinEntry",
+  "minNetworkPolicyRevision": 1,
+  "site": {
+    "catalogAliases": [],
+    "cards": ".film",
+    "year": ".film-yil",
+    "episodeSelector": "a[href*=\"-sezon-\"][href*=\"-bolum\"], a[href*=\"/bolum/\"], a.season-episode",
+    "detailTitle": "h1",
+    "description": ".ozet, .film-ozet",
+    "language": ".trz",
+    "list": "/",
+    "title": ".film-title",
+    "contentPattern": "^/film/[a-z0-9-]+/$",
+    "search": "/arama/",
+    "imdb": ".imdb",
+    "genres": "[itemprop=genre], a[rel~=category], a[href*=\"/tur/\"], a[href*=\"/kategori/\"]",
+    "name": "FullHDFilmizlesene",
+    "seriesPath": null,
+    "id": "fullhdfilmizlesene",
+    "poster": "img",
+    "base": "https://www.fullhdfilmizlesene.now"
+  },
+  "schemaVersion": 2,
+  "platform": "android",
+  "runtime": "kotlin-dex-v2",
+  "sdkMin": 2,
+  "sdkMax": 3,
+  "version": "2.0.0",
+  "minAppVersionCode": 47,
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/p011/2.0.0/plugin.jar",
+    "size": 219492,
+    "sha256": "005cc7f963f437ba04777eb34744b5ea72a03d8cffc4fa999bef9050738db908"
+  }
+}

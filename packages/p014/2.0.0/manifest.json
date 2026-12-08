@@ -1,0 +1,41 @@
+{
+  "id": "p014",
+  "type": "site",
+  "name": "P014",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.BuiltinEntry",
+  "minNetworkPolicyRevision": 1,
+  "site": {
+    "catalogAliases": [],
+    "cards": "a.poster-card, div.grid > div.group",
+    "year": ".overlay, .bottom-0 span",
+    "episodeSelector": "a[href*=\"-sezon-\"][href*=\"-bolum\"], a[href*=\"/bolum/\"], a.season-episode",
+    "detailTitle": "h1",
+    "description": ".movie-description",
+    "language": ".language-badge, .top-2.right-2",
+    "list": "/filmler",
+    "title": "h3",
+    "contentPattern": "^/film/\\d+-[a-z0-9-]+$",
+    "search": "/arama?q=",
+    "imdb": ".rating, .top-2.left-2",
+    "genres": "[itemprop=genre], a[rel~=category], a[href*=\"/tur/\"], a[href*=\"/kategori/\"]",
+    "name": "Film İzle Hell",
+    "seriesPath": null,
+    "id": "filmizlehell",
+    "poster": "img",
+    "base": "https://filmizlehell.net"
+  },
+  "schemaVersion": 2,
+  "platform": "android",
+  "runtime": "kotlin-dex-v2",
+  "sdkMin": 2,
+  "sdkMax": 3,
+  "version": "2.0.0",
+  "minAppVersionCode": 47,
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/p014/2.0.0/plugin.jar",
+    "size": 219492,
+    "sha256": "005cc7f963f437ba04777eb34744b5ea72a03d8cffc4fa999bef9050738db908"
+  }
+}

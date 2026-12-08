@@ -1,0 +1,28 @@
+{
+  "id": "p014",
+  "type": "site",
+  "name": "P014",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.BuiltinEntry",
+  "minNetworkPolicyRevision": 1,
+  "site": {
+    "catalogAliases": [],
+    "cards": "a.poster-card, div.grid > div.group",
+    "year": ".overlay, .bottom-0 span",
+    "episodeSelector": "a[href*=\"-sezon-\"][href*=\"-bolum\"], a[href*=\"/bolum/\"], a.season-episode",
+    "detailTitle": "h1",
+    "description": ".movie-description",
+    "language": ".language-badge, .top-2.right-2",
+    "list": "/filmler",
+    "title": "h3",
+    "contentPattern": "^/film/\\d+-[a-z0-9-]+$",
+    "search": "/arama?q=",
+    "imdb": ".rating, .top-2.left-2",
+    "genres": "[itemprop=genre], a[rel~=category], a[href*=\"/tur/\"], a[href*=\"/kategori/\"]",
+    "name": "Film İzle Hell",
+    "seriesPath": null,
+    "id": "filmizlehell",
+    "poster": "img",
+    "base": "https://filmizlehell.net"
+  }
+}

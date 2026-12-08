@@ -1,0 +1,21 @@
+{
+  "id": "p012",
+  "type": "site",
+  "name": "P012",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.BuiltinEntry",
+  "minNetworkPolicyRevision": 1,
+  "site": {
+    "search": "/?s=",
+    "list": "/tum-bolumler/",
+    "seriesPath": "/tum-bolumler/",
+    "cards": ".listepisodes",
+    "title": "[id=dizi-ismi]",
+    "contentPattern": "^/(?:diziler/[a-z0-9-]+|[a-z0-9-]+-[1-9][0-9]*-bolum[a-z0-9-]*)/?$",
+    "detailTitle": "main h1, #content h1",
+    "episodeSelector": ".custom-scrollbar .bolumust a[href]",
+    "base": "https://www.trdiziizle.tv",
+    "id": "p012",
+    "name": "TRDiziİzle"
+  }
+}

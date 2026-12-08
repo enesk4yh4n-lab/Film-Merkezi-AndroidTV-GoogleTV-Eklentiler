@@ -1,0 +1,28 @@
+{
+  "id": "p015",
+  "type": "site",
+  "name": "P015",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.BuiltinEntry",
+  "minNetworkPolicyRevision": 1,
+  "site": {
+    "catalogAliases": [],
+    "cards": ".movie-box",
+    "year": ".film-yil",
+    "episodeSelector": "a[href*=\"-sezon-\"][href*=\"-bolum\"], a[href*=\"/bolum/\"], a.season-episode",
+    "detailTitle": "h1",
+    "description": "#film-aciklama",
+    "language": ".film-dil",
+    "list": "/",
+    "title": ".film-ismi",
+    "contentPattern": "^/film/[a-z0-9-]+\\.html$",
+    "search": "/?s=",
+    "imdb": ".imdb",
+    "genres": "[itemprop=genre], a[rel~=category], a[href*=\"/tur/\"], a[href*=\"/kategori/\"]",
+    "name": "Filmi Full İzle",
+    "seriesPath": null,
+    "id": "filmifullizle",
+    "poster": "img",
+    "base": "https://www.filmifullizle.news"
+  }
+}

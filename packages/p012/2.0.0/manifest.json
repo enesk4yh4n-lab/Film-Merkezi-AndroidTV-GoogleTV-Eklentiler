@@ -1,0 +1,34 @@
+{
+  "id": "p012",
+  "type": "site",
+  "name": "P012",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.BuiltinEntry",
+  "minNetworkPolicyRevision": 1,
+  "site": {
+    "search": "/?s=",
+    "list": "/tum-bolumler/",
+    "seriesPath": "/tum-bolumler/",
+    "cards": ".listepisodes",
+    "title": "[id=dizi-ismi]",
+    "contentPattern": "^/(?:diziler/[a-z0-9-]+|[a-z0-9-]+-[1-9][0-9]*-bolum[a-z0-9-]*)/?$",
+    "detailTitle": "main h1, #content h1",
+    "episodeSelector": ".custom-scrollbar .bolumust a[href]",
+    "base": "https://www.trdiziizle.tv",
+    "id": "p012",
+    "name": "TRDiziİzle"
+  },
+  "schemaVersion": 2,
+  "platform": "android",
+  "runtime": "kotlin-dex-v2",
+  "sdkMin": 2,
+  "sdkMax": 3,
+  "version": "2.0.0",
+  "minAppVersionCode": 47,
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/p012/2.0.0/plugin.jar",
+    "size": 219492,
+    "sha256": "005cc7f963f437ba04777eb34744b5ea72a03d8cffc4fa999bef9050738db908"
+  }
+}

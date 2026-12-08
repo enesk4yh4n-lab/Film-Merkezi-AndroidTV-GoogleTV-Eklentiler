@@ -1,0 +1,19 @@
+{
+  "id": "p003",
+  "type": "site",
+  "name": "P003",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.pilot.PilotEntry",
+  "minNetworkPolicyRevision": 1,
+  "site": {
+    "id": "p003",
+    "name": "P003 · NOW",
+    "base": "https://www.nowtv.com.tr",
+    "search": "/arama",
+    "list": "/dizi-arsivi",
+    "cards": "section.videos .list-item",
+    "title": ".program-name",
+    "seriesPath": "/dizi-arsivi",
+    "contentPattern": "^/[^/]+/(?:izle|bolum/\\d+)$"
+  }
+}

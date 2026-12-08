@@ -1,686 +1,197 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "platform": "android",
-  "runtime": "kotlin-dex-v1",
+  "runtime": "kotlin-dex-v2",
   "id": "film-merkezi-android-eklentiler",
   "name": "Film Merkezi Android Eklentiler",
   "publicKey": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAyLKJw9+q97QUKCs8HYDWTuNLBtKgaPKWX+yPfjV83IvQR9GmqUIzkX8kbcnrt8QvhsqZ1mXMgE3eonvMf2uTIvD643Jb1UvZbeS5ACwR+0Nl9DmhabmX2T0Kv2dDVeftbXQoxRYrXadjr0YLgvSTZ+qCWKYRs6/i9MpCpIaEg/PRvDPGjhXtthtlFlqZSv/a9tMmDeztDcoi7gZtL8lSC8DdnndGbKQOepD1AJv66ysl3vKNaNa1jmtwZ7QcJVJ+tkYgA8uP8QfqPiJYQzmcsuCx9/zH3qxG4CwT8weEG1YeV+kT+0CxRPWuYhxDaDZ/9z62FC2xlhCV7IKseWQXbkCUqHBsFD0OxZ5RUbdFUx3eU+H9x/iUhGWAK5R2wETV15Yhj8hOdrbHRy0qRkSgFrc5q/L5OrX5FCDDKnHtZdWjPRBsqk887oOi3sSTDUDykRpWTO1lkotLmvXqly3TLddiVleFVwsvnKut9I0Vz7Gvb0Dzdl23SseG10vur/IBAgMBAAE=",
-  "revision": 102,
+  "revision": 103,
+  "networkPolicy": {
+    "path": "network-policy/2/network-policy.json",
+    "sha256": "c7114bd6a43c786ef4efe63a8be43b2b8d4e57da1e294202189a95493b7c5bf2",
+    "size": 32363,
+    "revision": 2
+  },
   "packages": [
     {
       "id": "p002",
       "type": "site",
-      "name": "P002 · PuhuTV",
-      "version": "1.0.0",
-      "minAppVersionCode": 38,
-      "manifest": "packages/p002/1.0.0/manifest.json",
-      "manifestSha256": "06bdc6e30b5d2a15baf039ce32a9959596f2ca1ab3bb9acd482b2c04dc90b2a5"
-    },
-    {
-      "id": "r002",
-      "type": "resolver",
-      "name": "R002 · PuhuTV kaynakları",
-      "version": "1.0.0",
-      "minAppVersionCode": 38,
-      "manifest": "packages/r002/1.0.0/manifest.json",
-      "manifestSha256": "ba2285962377825e092806abc9345be65aae616476fce488e60c4ea6bf65bd4d"
+      "name": "P002",
+      "version": "2.0.0",
+      "minAppVersionCode": 47,
+      "manifest": "packages/p002/2.0.0/manifest.json",
+      "manifestSha256": "c0180d0a0fe855193b367c70d17188f2d536d96436614786140b6891fc9e5e0a"
     },
     {
       "id": "p003",
       "type": "site",
-      "name": "P003 · NOW",
-      "version": "1.0.0",
-      "minAppVersionCode": 38,
-      "manifest": "packages/p003/1.0.0/manifest.json",
-      "manifestSha256": "ba4eb14de65135f2e7ad54e2f959e31dde0c56dc5de9c27f8db3c9deb9a811ce"
-    },
-    {
-      "id": "r003",
-      "type": "resolver",
-      "name": "R003 · NOW kaynakları",
-      "version": "1.0.0",
-      "minAppVersionCode": 38,
-      "manifest": "packages/r003/1.0.0/manifest.json",
-      "manifestSha256": "ee378909596320d22cfa6c01d04837c358545360b87e92b41bb4d684aa20b1bd"
+      "name": "P003",
+      "version": "2.0.0",
+      "minAppVersionCode": 47,
+      "manifest": "packages/p003/2.0.0/manifest.json",
+      "manifestSha256": "fb83e7b63378d3a59d4cf4b7c7a94bbc2d32327ee7517fe01c0363fce4cc1b58"
     },
     {
       "id": "p004",
       "type": "site",
-      "name": "P004 · Filmci Baba",
-      "version": "1.0.0",
-      "minAppVersionCode": 38,
-      "manifest": "packages/p004/1.0.0/manifest.json",
-      "manifestSha256": "14773efe86cc06500f1cababe9d4bd12f438a3b9067ddbaad6cc4f67b1e9468f"
-    },
-    {
-      "id": "r004",
-      "type": "resolver",
-      "name": "R004 · Filmci Baba kaynakları",
-      "version": "1.0.0",
-      "minAppVersionCode": 38,
-      "manifest": "packages/r004/1.0.0/manifest.json",
-      "manifestSha256": "e6961964156298bcc443f231e6259f253060cad5f45d17c98b3247f4977c9a59"
+      "name": "P004",
+      "version": "2.0.0",
+      "minAppVersionCode": 47,
+      "manifest": "packages/p004/2.0.0/manifest.json",
+      "manifestSha256": "35ae81203a3aaa49de944e4c78cca22c3f3798df61b4c695ff61b50b92cb7623"
     },
     {
       "id": "p005",
       "type": "site",
-      "name": "P005 · Star TV",
-      "version": "1.0.0",
-      "minAppVersionCode": 38,
-      "manifest": "packages/p005/1.0.0/manifest.json",
-      "manifestSha256": "d29c668e5cf5f55117c475bbb5eb37b295cbfd39dbdc5c1a8faa2c765d36d9d4"
-    },
-    {
-      "id": "r005",
-      "type": "resolver",
-      "name": "R005 · Star TV kaynakları",
-      "version": "1.0.0",
-      "minAppVersionCode": 38,
-      "manifest": "packages/r005/1.0.0/manifest.json",
-      "manifestSha256": "123b35a9681db914b3f8a6f0f72d936b0cc5854a71fd4819e052e8bd64431746"
-    },
-    {
-      "id": "p002",
-      "type": "site",
-      "name": "P002 · PuhuTV",
-      "version": "1.1.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/p002/1.1.0/manifest.json",
-      "manifestSha256": "65185057c2373df6b39991b940990a7bc5bafe1dc66c8271bd2c51792008d5c4"
-    },
-    {
-      "id": "r002",
-      "type": "resolver",
-      "name": "R002 · PuhuTV kaynakları",
-      "version": "1.1.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/r002/1.1.0/manifest.json",
-      "manifestSha256": "f6b880cf593149e3a2b16a9067a33ff8de281ff453da03b8f0708e0b3cac6e2b"
-    },
-    {
-      "id": "p003",
-      "type": "site",
-      "name": "P003 · NOW",
-      "version": "1.1.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/p003/1.1.0/manifest.json",
-      "manifestSha256": "4306830e4e0fda7f18ffa7b0e9f7ed31eedfde40fa68cce9c5146bb67fe064ad"
-    },
-    {
-      "id": "r003",
-      "type": "resolver",
-      "name": "R003 · NOW kaynakları",
-      "version": "1.1.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/r003/1.1.0/manifest.json",
-      "manifestSha256": "95e7267f64fad9fee3c580b5ddc6b8784b5adbc03948bd15bf8eb1d9bdc82889"
-    },
-    {
-      "id": "p004",
-      "type": "site",
-      "name": "P004 · Filmci Baba",
-      "version": "1.1.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/p004/1.1.0/manifest.json",
-      "manifestSha256": "b942bac187181959c6ddef9fa9efe35abf9d41bd95ae2e65b868a42b8e00f635"
-    },
-    {
-      "id": "r004",
-      "type": "resolver",
-      "name": "R004 · Filmci Baba kaynakları",
-      "version": "1.1.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/r004/1.1.0/manifest.json",
-      "manifestSha256": "11f725ed82ea1b3ef45ff0f3e28dc93d2ddeff051ecfca5a22b5338360e20c67"
-    },
-    {
-      "id": "p005",
-      "type": "site",
-      "name": "P005 · Star TV",
-      "version": "1.1.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/p005/1.1.0/manifest.json",
-      "manifestSha256": "e1bf5408eb6a3fe1e19f8554f6775e030634813f3a81f1d130bde36898a8d66a"
-    },
-    {
-      "id": "r005",
-      "type": "resolver",
-      "name": "R005 · Star TV kaynakları",
-      "version": "1.1.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/r005/1.1.0/manifest.json",
-      "manifestSha256": "977e652d0305fc3cccf1bb9d843f35591200b76d957e2bef4d9d800426c392e5"
+      "name": "P005",
+      "version": "2.0.0",
+      "minAppVersionCode": 47,
+      "manifest": "packages/p005/2.0.0/manifest.json",
+      "manifestSha256": "ea4b208057e8f126330dcf6bd255870302060c208d2b5fc8f3ce55bee2be46db"
     },
     {
       "id": "p006",
       "type": "site",
-      "name": "P006 · DDizi",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/p006/1.0.0/manifest.json",
-      "manifestSha256": "85c43181a0bbed122784f06306b00381dd7ae876a51d77af4d2b1af65c05e7af"
-    },
-    {
-      "id": "r006",
-      "type": "resolver",
-      "name": "R006 · DDizi kaynakları",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/r006/1.0.0/manifest.json",
-      "manifestSha256": "db38819a2342eaaafaeae3a9a2f71bf4c8e6992885fe9e2b4b0ebdeed4187c6c"
+      "name": "P006",
+      "version": "2.0.0",
+      "minAppVersionCode": 47,
+      "manifest": "packages/p006/2.0.0/manifest.json",
+      "manifestSha256": "566849366f57b2dca47263938bc2baa46f03bf66c23691e28a652b0710f7bfb5"
     },
     {
       "id": "p007",
       "type": "site",
-      "name": "P007 · DiziBoxum",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/p007/1.0.0/manifest.json",
-      "manifestSha256": "489a560e724a55e678a3516384fa790f726e9bee09f93ddc3746a54bd74e9281"
-    },
-    {
-      "id": "r007",
-      "type": "resolver",
-      "name": "R007 · DiziBoxum kaynakları",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/r007/1.0.0/manifest.json",
-      "manifestSha256": "9d0ecb1ac05c4378d21c920d29deb14cca4fe56dff21cf702140c6a8d4958e79"
+      "name": "P007",
+      "version": "2.0.0",
+      "minAppVersionCode": 47,
+      "manifest": "packages/p007/2.0.0/manifest.json",
+      "manifestSha256": "5105eb029ef9026117d0a2d5e6961b13e7a15278874029b814ef1ac72f79798a"
     },
     {
       "id": "p008",
       "type": "site",
-      "name": "P008 · Dizigom",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/p008/1.0.0/manifest.json",
-      "manifestSha256": "8f91f01456014e431a984872eb48615c88869269936f859c0d20891253ee74a6"
-    },
-    {
-      "id": "r008",
-      "type": "resolver",
-      "name": "R008 · Dizigom kaynakları",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/r008/1.0.0/manifest.json",
-      "manifestSha256": "e5111b0fb37807e1be9c54c3e76ab77ad06ab42a1713588eca80ead5909723b8"
+      "name": "P008",
+      "version": "2.0.0",
+      "minAppVersionCode": 47,
+      "manifest": "packages/p008/2.0.0/manifest.json",
+      "manifestSha256": "e303cb4c095502b6ecb671ecb8e07d1dbab2b7a02f98f93e2299cb56c0220053"
     },
     {
       "id": "p009",
       "type": "site",
-      "name": "P009 · HDFilmDelisi",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/p009/1.0.0/manifest.json",
-      "manifestSha256": "58ac9bd65f8257779fbf35aa112e1335a2add032204c712423f550d1fb4013b3"
-    },
-    {
-      "id": "r009",
-      "type": "resolver",
-      "name": "R009 · HDFilmDelisi kaynakları",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/r009/1.0.0/manifest.json",
-      "manifestSha256": "6a414beeac9c34ff8c9a92cc7625893e94f3d5326d715b6c09f013396d6ea910"
+      "name": "P009",
+      "version": "2.0.0",
+      "minAppVersionCode": 47,
+      "manifest": "packages/p009/2.0.0/manifest.json",
+      "manifestSha256": "c60e1ed8be911cdd04908a01e1ae0848e0b57069f4b57377f03e5898dee92db2"
     },
     {
       "id": "p011",
       "type": "site",
-      "name": "P011 · FullHDFilmizlesene",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/p011/1.0.0/manifest.json",
-      "manifestSha256": "e07a7385d0c7836f6c487b1c93de326db13ff123f5401404e59d3c086720721d"
-    },
-    {
-      "id": "r011",
-      "type": "resolver",
-      "name": "R011 · FullHDFilmizlesene kaynakları",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/r011/1.0.0/manifest.json",
-      "manifestSha256": "0e2b83a28adca4c038332888c70490259756858cc1e9bedda582f96fa897c586"
+      "name": "P011",
+      "version": "2.0.0",
+      "minAppVersionCode": 47,
+      "manifest": "packages/p011/2.0.0/manifest.json",
+      "manifestSha256": "eb6fd2dd21548c42af8cbf3bf38780d162e0deeb415f50009862e1eca8d0637f"
     },
     {
       "id": "p012",
       "type": "site",
-      "name": "P012 · TRDiziİzle",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/p012/1.0.0/manifest.json",
-      "manifestSha256": "d2888820b695374cb4e2ee0dbe5151e95cd23ac5166991be821ae585a6aa767a"
-    },
-    {
-      "id": "r012",
-      "type": "resolver",
-      "name": "R012 · TRDiziİzle kaynakları",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/r012/1.0.0/manifest.json",
-      "manifestSha256": "82c601a749dde3b305018d4ec94dd450f9f8bfed3af894ebea3a45fc1f44e449"
+      "name": "P012",
+      "version": "2.0.0",
+      "minAppVersionCode": 47,
+      "manifest": "packages/p012/2.0.0/manifest.json",
+      "manifestSha256": "99b46f3b6d86d5f3780e56332b0b2c5781f6507381b3bf4fd32aa2c639432aaf"
     },
     {
       "id": "p013",
       "type": "site",
-      "name": "P013 · Film İzle Babam",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/p013/1.0.0/manifest.json",
-      "manifestSha256": "8653a869e2dd7a9105b0404a84bc75a02455adbd9b539c74f340f4011b8c2e09"
-    },
-    {
-      "id": "r013",
-      "type": "resolver",
-      "name": "R013 · Film İzle Babam kaynakları",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/r013/1.0.0/manifest.json",
-      "manifestSha256": "e0264564eec0b38c4dcafab3f0faaf480d2434655d02721acaa228d15af9691c"
+      "name": "P013",
+      "version": "2.0.0",
+      "minAppVersionCode": 47,
+      "manifest": "packages/p013/2.0.0/manifest.json",
+      "manifestSha256": "c8676dad29b40a987f9db49a3d28241e01cb02cd593fb895ba16f6a57d74f172"
     },
     {
       "id": "p014",
       "type": "site",
-      "name": "P014 · Film İzle Hell",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/p014/1.0.0/manifest.json",
-      "manifestSha256": "da7042d2b9cfac144e3b1ab1df1a6755b966612f589c88b895dc92e7e1258bfa"
-    },
-    {
-      "id": "r014",
-      "type": "resolver",
-      "name": "R014 · Film İzle Hell kaynakları",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/r014/1.0.0/manifest.json",
-      "manifestSha256": "6d151f42bd00044231fc7eeb990221a32180e36ed4963fd92f83e9af496624fc"
+      "name": "P014",
+      "version": "2.0.0",
+      "minAppVersionCode": 47,
+      "manifest": "packages/p014/2.0.0/manifest.json",
+      "manifestSha256": "f55ebda0405aa3d82a4d1cc40d450254d95bafa74084260b2999a2028f019a6a"
     },
     {
       "id": "p015",
       "type": "site",
-      "name": "P015 · Filmi Full İzle",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/p015/1.0.0/manifest.json",
-      "manifestSha256": "a99a215befb8d83949e41f548545239b7de8551d413a31e298bc9f2f99f14005"
-    },
-    {
-      "id": "r015",
-      "type": "resolver",
-      "name": "R015 · Filmi Full İzle kaynakları",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/r015/1.0.0/manifest.json",
-      "manifestSha256": "ab1254b4b35789f25360b2dc6261b32d436cb792656d9c30823fe172560d974e"
+      "name": "P015",
+      "version": "2.0.0",
+      "minAppVersionCode": 47,
+      "manifest": "packages/p015/2.0.0/manifest.json",
+      "manifestSha256": "4499c2b4f62e31c3e6d60a8d4cfcad1802998da5b9d2cc83dd0d8549493f81ec"
     },
     {
       "id": "p016",
       "type": "site",
-      "name": "P016 · NadirFilm",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/p016/1.0.0/manifest.json",
-      "manifestSha256": "1f268dd5565159125db0d5fe38edcee4ccfffbc2b362b84c422b3c42cad05546"
-    },
-    {
-      "id": "r016",
-      "type": "resolver",
-      "name": "R016 · NadirFilm kaynakları",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/r016/1.0.0/manifest.json",
-      "manifestSha256": "0ede3baa0e6d8a1a4b5b0d3c49d05ec1c07022ef8c5fa48426a25ad28c0c3663"
+      "name": "P016",
+      "version": "2.0.0",
+      "minAppVersionCode": 47,
+      "manifest": "packages/p016/2.0.0/manifest.json",
+      "manifestSha256": "455e3fc5182b49697f3ee9283ac1565057b16c0ab8ff48a160e24012545f0a0f"
     },
     {
       "id": "p017",
       "type": "site",
-      "name": "P017 · Avşar Film",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/p017/1.0.0/manifest.json",
-      "manifestSha256": "e112529d28fca485beac07bcc53e42e76152187995a69be2a5991d1e5b584f7f"
-    },
-    {
-      "id": "r017",
-      "type": "resolver",
-      "name": "R017 · Avşar Film kaynakları",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/r017/1.0.0/manifest.json",
-      "manifestSha256": "728fdc340de2721dfdbd773605eae9434a1ef08a8b0a1c8b7f54a6268c18c0fc"
+      "name": "P017",
+      "version": "2.0.0",
+      "minAppVersionCode": 47,
+      "manifest": "packages/p017/2.0.0/manifest.json",
+      "manifestSha256": "b55f4e0c221c9a6adcf39568eb088ae463f56ad5a5c9a4d7ead9189505473175"
     },
     {
       "id": "p018",
       "type": "site",
-      "name": "P018 · LiderFilm",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/p018/1.0.0/manifest.json",
-      "manifestSha256": "a29950337d0166d9fb69ac756a351d1431b38e4709656674af5cf17ad665c6c1"
-    },
-    {
-      "id": "r018",
-      "type": "resolver",
-      "name": "R018 · LiderFilm kaynakları",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/r018/1.0.0/manifest.json",
-      "manifestSha256": "859ed69e9a7f246546a620cc7c682a5d5a969eb30981eb8296d30ab31b83b767"
+      "name": "P018",
+      "version": "2.0.0",
+      "minAppVersionCode": 47,
+      "manifest": "packages/p018/2.0.0/manifest.json",
+      "manifestSha256": "92444391dff889d230383c127f0f6d830aca74eb7deadd7051b87d8450bafcb3"
     },
     {
       "id": "p019",
       "type": "site",
-      "name": "P019 · HDFilmCehennemi 2",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/p019/1.0.0/manifest.json",
-      "manifestSha256": "28831914cc572c5ca737ec6f0a9e594afb23a4508c7effdae0f079345e49bf22"
-    },
-    {
-      "id": "r019",
-      "type": "resolver",
-      "name": "R019 · HDFilmCehennemi 2 kaynakları",
-      "version": "1.0.0",
-      "minAppVersionCode": 39,
-      "manifest": "packages/r019/1.0.0/manifest.json",
-      "manifestSha256": "7693dc3273015ef30f0dc44638c61a30418cada1b81b9d00a93ff36131e09f22"
-    },
-    {
-      "id": "p004",
-      "type": "site",
-      "name": "P004 · Filmci Baba",
-      "version": "1.2.0",
-      "minAppVersionCode": 40,
-      "manifest": "packages/p004/1.2.0/manifest.json",
-      "manifestSha256": "6423766da267079d3281bde8c6d2d90cac64114c6eb67136cfe7061080893214"
-    },
-    {
-      "id": "p007",
-      "type": "site",
-      "name": "P007 · DiziBoxum",
-      "version": "1.1.0",
-      "minAppVersionCode": 40,
-      "manifest": "packages/p007/1.1.0/manifest.json",
-      "manifestSha256": "3171f1fba1260722a3e037b22bb655d7c7c7222d9870de8af5a11eac0de431fd"
-    },
-    {
-      "id": "p003",
-      "type": "site",
-      "name": "P003 · NOW",
-      "version": "1.1.1",
-      "minAppVersionCode": 41,
-      "manifest": "packages/p003/1.1.1/manifest.json",
-      "manifestSha256": "7815576fa79ae68ead38bfb7c48c55280268c637c7b03280e21132e885f021ec"
-    },
-    {
-      "id": "p004",
-      "type": "site",
-      "name": "P004 · Filmci Baba",
-      "version": "1.2.1",
-      "minAppVersionCode": 41,
-      "manifest": "packages/p004/1.2.1/manifest.json",
-      "manifestSha256": "7f59dacbe936190eef17e0a012377c492885dc0fef3afe196bddf9daf8d77bae"
-    },
-    {
-      "id": "p006",
-      "type": "site",
-      "name": "P006 · DDizi",
-      "version": "1.0.1",
-      "minAppVersionCode": 41,
-      "manifest": "packages/p006/1.0.1/manifest.json",
-      "manifestSha256": "a31e99f967292ef7bc39122564abe6c1f672b981ebe64edaf94f0c1fb5255a8e"
-    },
-    {
-      "id": "p007",
-      "type": "site",
-      "name": "P007 · DiziBoxum",
-      "version": "1.1.1",
-      "minAppVersionCode": 41,
-      "manifest": "packages/p007/1.1.1/manifest.json",
-      "manifestSha256": "ac474970f61e50e6b744d06b906fac68dd55d658e5940a20b022f5861b95d08a"
-    },
-    {
-      "id": "p008",
-      "type": "site",
-      "name": "P008 · Dizigom",
-      "version": "1.0.1",
-      "minAppVersionCode": 41,
-      "manifest": "packages/p008/1.0.1/manifest.json",
-      "manifestSha256": "c94177046e4622cc50486d630f17c97a9fbbe94f5304f81234cce3571f54dbbc"
-    },
-    {
-      "id": "p009",
-      "type": "site",
-      "name": "P009 · HDFilmDelisi",
-      "version": "1.0.1",
-      "minAppVersionCode": 41,
-      "manifest": "packages/p009/1.0.1/manifest.json",
-      "manifestSha256": "eea6946c9dd68857058550568c31191005cfbbb66684c042ef7341cddb9945bd"
-    },
-    {
-      "id": "p011",
-      "type": "site",
-      "name": "P011 · FullHDFilmizlesene",
-      "version": "1.0.1",
-      "minAppVersionCode": 41,
-      "manifest": "packages/p011/1.0.1/manifest.json",
-      "manifestSha256": "69112c19e4b6fc3ae9a2cade188e6b9698b466320eb2e2e63b154612b8898156"
-    },
-    {
-      "id": "p012",
-      "type": "site",
-      "name": "P012 · TRDiziİzle",
-      "version": "1.0.1",
-      "minAppVersionCode": 41,
-      "manifest": "packages/p012/1.0.1/manifest.json",
-      "manifestSha256": "7c2daa2698524ff49f08eb018520e6222a833f9161fe247ad302af047e68cf58"
-    },
-    {
-      "id": "p013",
-      "type": "site",
-      "name": "P013 · Film İzle Babam",
-      "version": "1.0.1",
-      "minAppVersionCode": 41,
-      "manifest": "packages/p013/1.0.1/manifest.json",
-      "manifestSha256": "3efdafba136396fc48194062e5f8107cd850290222d4fbdd8a596af06bf4ee3e"
-    },
-    {
-      "id": "p014",
-      "type": "site",
-      "name": "P014 · Film İzle Hell",
-      "version": "1.0.1",
-      "minAppVersionCode": 41,
-      "manifest": "packages/p014/1.0.1/manifest.json",
-      "manifestSha256": "0dec752f1c0c8d7d23dfd222db3b2681af2c6d799984143c4854b072792df91b"
-    },
-    {
-      "id": "p015",
-      "type": "site",
-      "name": "P015 · Filmi Full İzle",
-      "version": "1.0.1",
-      "minAppVersionCode": 41,
-      "manifest": "packages/p015/1.0.1/manifest.json",
-      "manifestSha256": "56e9bc216e7122d0cbdbdcb032e2e1bbed461fb50c5ca1d8d18f0e74e39f1a67"
-    },
-    {
-      "id": "p016",
-      "type": "site",
-      "name": "P016 · NadirFilm",
-      "version": "1.0.1",
-      "minAppVersionCode": 41,
-      "manifest": "packages/p016/1.0.1/manifest.json",
-      "manifestSha256": "6bf14841e691373fcec69e69ccf50cdff66b49bee9192adccfe9e54eb4ebe650"
-    },
-    {
-      "id": "p017",
-      "type": "site",
-      "name": "P017 · Avşar Film",
-      "version": "1.0.1",
-      "minAppVersionCode": 41,
-      "manifest": "packages/p017/1.0.1/manifest.json",
-      "manifestSha256": "55f44bc9608181e73dfc786b5982c1cd218a1577d7f0326314ae3690238b064c"
-    },
-    {
-      "id": "p018",
-      "type": "site",
-      "name": "P018 · LiderFilm",
-      "version": "1.0.1",
-      "minAppVersionCode": 41,
-      "manifest": "packages/p018/1.0.1/manifest.json",
-      "manifestSha256": "14de6d19f69c351127c255625d81a32c47bf5888a9c0ab8de8b06937bd946d3f"
-    },
-    {
-      "id": "p019",
-      "type": "site",
-      "name": "P019 · HDFilmCehennemi 2",
-      "version": "1.0.1",
-      "minAppVersionCode": 41,
-      "manifest": "packages/p019/1.0.1/manifest.json",
-      "manifestSha256": "46ef390e4e58585c09d145c7dee3e470a098fcdbd23d11a8df5715a45e1862a1"
-    },
-    {
-      "id": "p006",
-      "type": "site",
-      "name": "P006 · DDizi",
-      "version": "1.0.2",
-      "minAppVersionCode": 41,
-      "manifest": "packages/p006/1.0.2/manifest.json",
-      "manifestSha256": "c0faefd3f251eaae333e5447ca300876afe5246b640524b5ba4ef1246637f4d5"
-    },
-    {
-      "id": "r020",
-      "type": "resolver",
-      "name": "R020",
-      "version": "1.0.0",
-      "minAppVersionCode": 44,
-      "manifest": "packages/r020/1.0.0/manifest.json",
-      "manifestSha256": "04233aad63fe1b52a09c8a7c0d22b69289276ef1a2d9b13646dcc48fdc3cc5ba"
+      "name": "P019",
+      "version": "2.0.0",
+      "minAppVersionCode": 47,
+      "manifest": "packages/p019/2.0.0/manifest.json",
+      "manifestSha256": "c76cbd0cd48818f4c62d3a83e9ad7a1e679b763c8155bda79ced8b78b9965e27"
     },
     {
       "id": "p020",
       "type": "site",
       "name": "P020",
-      "version": "1.0.0",
-      "minAppVersionCode": 44,
-      "manifest": "packages/p020/1.0.0/manifest.json",
-      "manifestSha256": "0628e12ad0a427818cdc67384c8b1398c965047ab2a0b76ee4c4c20baff64845"
-    },
-    {
-      "id": "r020",
-      "type": "resolver",
-      "name": "R020",
-      "version": "1.0.1",
-      "minAppVersionCode": 44,
-      "manifest": "packages/r020/1.0.1/manifest.json",
-      "manifestSha256": "f62184208870cf40b0ad24bb17f1a5189fcd1c17dc6e20d9128a869edc8e5b8c"
-    },
-    {
-      "id": "p020",
-      "type": "site",
-      "name": "P020",
-      "version": "1.0.1",
-      "minAppVersionCode": 44,
-      "manifest": "packages/p020/1.0.1/manifest.json",
-      "manifestSha256": "de298256b3c565144274dd7c3f921e422c0ad992f38ed005d8c09922d68e2fae"
-    },
-    {
-      "id": "r020",
-      "type": "resolver",
-      "name": "R020",
-      "version": "1.0.2",
-      "minAppVersionCode": 44,
-      "manifest": "packages/r020/1.0.2/manifest.json",
-      "manifestSha256": "5190e5f4cdcffc4e779f895272fdd13f6e47addba2991fdc4dcbbd60816628bb"
-    },
-    {
-      "id": "p020",
-      "type": "site",
-      "name": "P020",
-      "version": "1.0.2",
-      "minAppVersionCode": 44,
-      "manifest": "packages/p020/1.0.2/manifest.json",
-      "manifestSha256": "8a448dc06c8b7e08260d0eea6ce040714c5cdec40754615c7218264868dbe369"
-    },
-    {
-      "id": "r020",
-      "type": "resolver",
-      "name": "R020",
-      "version": "1.0.3",
-      "minAppVersionCode": 44,
-      "manifest": "packages/r020/1.0.3/manifest.json",
-      "manifestSha256": "62274533bdf6e9504f0b40a1b6b34c682068ed0764051609b3030a409ded3738"
-    },
-    {
-      "id": "p020",
-      "type": "site",
-      "name": "P020",
-      "version": "1.0.3",
-      "minAppVersionCode": 44,
-      "manifest": "packages/p020/1.0.3/manifest.json",
-      "manifestSha256": "e5c4788498299e657d1c375cc115ae0d67c098a9b375805c0736894e1271be27"
-    },
-    {
-      "id": "r021",
-      "type": "resolver",
-      "name": "R021",
-      "version": "1.0.0",
-      "minAppVersionCode": 45,
-      "manifest": "packages/r021/1.0.0/manifest.json",
-      "manifestSha256": "fcdfb1d9ea8123d65b0da194a16ec610d730c139fabcfc97f38a703d8f450b35"
+      "version": "2.0.0",
+      "minAppVersionCode": 47,
+      "manifest": "packages/p020/2.0.0/manifest.json",
+      "manifestSha256": "ef0cf06af2aa055331f25f7348c507ad65d011340dcc86c73887380cb4e7bce1"
     },
     {
       "id": "p021",
       "type": "site",
       "name": "P021",
-      "version": "1.0.1",
-      "minAppVersionCode": 45,
-      "manifest": "packages/p021/1.0.1/manifest.json",
-      "manifestSha256": "acab3c7d98932a683ab380c28430b4e7cabc27f0e9e25101f26c60eaad382083"
-    },
-    {
-      "id": "r022",
-      "type": "resolver",
-      "name": "R022",
-      "version": "1.0.0",
-      "minAppVersionCode": 45,
-      "manifest": "packages/r022/1.0.0/manifest.json",
-      "manifestSha256": "7737baa3ca2e412e2d38cda299babfd778126600c4d8202eaa8a89da59b961cc"
+      "version": "2.0.0",
+      "minAppVersionCode": 47,
+      "manifest": "packages/p021/2.0.0/manifest.json",
+      "manifestSha256": "fceee572a4aad9edaa9edddead852ba62e2b262a01f28e83711a3cf190aabea2"
     },
     {
       "id": "p022",
       "type": "site",
       "name": "P022",
-      "version": "1.0.0",
-      "minAppVersionCode": 45,
-      "manifest": "packages/p022/1.0.0/manifest.json",
-      "manifestSha256": "f5c49caf0be54deda4a5339be31f6609021a4bf761ce5f0a4ce94391435ed7ae"
-    },
-    {
-      "id": "p021",
-      "type": "site",
-      "name": "P021",
-      "version": "1.0.2",
-      "minAppVersionCode": 46,
-      "manifest": "packages/p021/1.0.2/manifest.json",
-      "manifestSha256": "cfcc0fcb9b302f624c331c782f0caf861b25b43bec4c9730d80ec560163e8fa7"
-    },
-    {
-      "id": "p008",
-      "type": "site",
-      "name": "P008 · Dizigom",
-      "version": "1.0.2",
-      "minAppVersionCode": 41,
-      "manifest": "packages/p008/1.0.2/manifest.json",
-      "manifestSha256": "dac0df42338a57cd1ef554458729e121369d3a15054ba73118b039eb90de566d"
-    },
-    {
-      "id": "p022",
-      "type": "site",
-      "name": "P022",
-      "version": "1.0.1",
-      "minAppVersionCode": 45,
-      "manifest": "packages/p022/1.0.1/manifest.json",
-      "manifestSha256": "5be23922727b4d123b3837a4f5989e6583459b283f038daf762fad93448b9454"
+      "version": "2.0.0",
+      "minAppVersionCode": 47,
+      "manifest": "packages/p022/2.0.0/manifest.json",
+      "manifestSha256": "7bb586f7a88b9fd186995d544684a292a5fe510c0a51e78a902f39ba7e3969ed"
     }
   ]
 }

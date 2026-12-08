@@ -1,0 +1,41 @@
+{
+  "id": "p006",
+  "type": "site",
+  "name": "P006",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.BuiltinEntry",
+  "minNetworkPolicyRevision": 1,
+  "site": {
+    "catalogAliases": [],
+    "cards": ".dizi-boxpost > a, .dizi-boxpost-cat > a",
+    "year": ".year",
+    "episodeSelector": "a[href*=\"-sezon-\"][href*=\"-bolum\"], a[href*=\"/bolum/\"], a.season-episode",
+    "detailTitle": ".breadcrumbX li:last-child, .dizi_content h1",
+    "description": "[itemprop=description], .movie-description",
+    "language": ".language",
+    "list": "/",
+    "title": "h2, h3, .title",
+    "contentPattern": "^/(diziler|izle)/\\d+/[a-z0-9.-]+(?:/sayfa-\\d+|/\\d+)?$",
+    "search": "/arama/",
+    "imdb": ".imdb",
+    "genres": "[itemprop=genre], a[rel~=category], a[href*=\"/tur/\"], a[href*=\"/kategori/\"]",
+    "name": "DDizi",
+    "seriesPath": "/",
+    "id": "ddizi",
+    "poster": "img",
+    "base": "https://www.ddizi.tel"
+  },
+  "schemaVersion": 2,
+  "platform": "android",
+  "runtime": "kotlin-dex-v2",
+  "sdkMin": 2,
+  "sdkMax": 3,
+  "version": "2.0.0",
+  "minAppVersionCode": 47,
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/p006/2.0.0/plugin.jar",
+    "size": 219492,
+    "sha256": "005cc7f963f437ba04777eb34744b5ea72a03d8cffc4fa999bef9050738db908"
+  }
+}

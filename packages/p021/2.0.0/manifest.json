@@ -1,0 +1,56 @@
+{
+  "id": "p021",
+  "type": "site",
+  "name": "P021",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.DizipalizmEntry",
+  "minNetworkPolicyRevision": 1,
+  "site": {
+    "id": "p021",
+    "name": "Dizipal",
+    "base": "https://dizipalizm.one",
+    "search": "/search?q=",
+    "list": "/filmler",
+    "seriesPath": "/diziler",
+    "contentPattern": "^/(?:(?:film|anime|koleksiyon)/[A-Za-z0-9-]+|dizi/[A-Za-z0-9-]+(?:/sezon-[0-9]+/bolum-[0-9]+)?)/?$",
+    "cards": "main .content-card a.card-link[href]",
+    "title": ".card-title",
+    "episodeSelector": "main [data-pal-season-panel] a.detail-episode-item[href]",
+    "catalogSections": {
+      "ANIMATION": [
+        {
+          "path": "/animeler",
+          "kinds": [
+            "SERIES"
+          ]
+        },
+        {
+          "path": "/filmler/animasyon",
+          "kinds": [
+            "MOVIE"
+          ]
+        }
+      ]
+    },
+    "browserPlaybackOrigin": "https://japierdolevid.com",
+    "embeddedPlayback": {
+      "profile": "jwplayer-hls-v1",
+      "mediaPathPrefix": "/hls/videos/",
+      "playlistQuery": "t",
+      "commonNetwork": true
+    }
+  },
+  "schemaVersion": 2,
+  "platform": "android",
+  "runtime": "kotlin-dex-v2",
+  "sdkMin": 2,
+  "sdkMax": 3,
+  "version": "2.0.0",
+  "minAppVersionCode": 47,
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/p021/2.0.0/plugin.jar",
+    "size": 219492,
+    "sha256": "005cc7f963f437ba04777eb34744b5ea72a03d8cffc4fa999bef9050738db908"
+  }
+}

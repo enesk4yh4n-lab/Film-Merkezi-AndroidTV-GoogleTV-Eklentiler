@@ -1,0 +1,32 @@
+{
+  "id": "p003",
+  "type": "site",
+  "name": "P003",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.pilot.PilotEntry",
+  "minNetworkPolicyRevision": 1,
+  "site": {
+    "id": "p003",
+    "name": "P003 · NOW",
+    "base": "https://www.nowtv.com.tr",
+    "search": "/arama",
+    "list": "/dizi-arsivi",
+    "cards": "section.videos .list-item",
+    "title": ".program-name",
+    "seriesPath": "/dizi-arsivi",
+    "contentPattern": "^/[^/]+/(?:izle|bolum/\\d+)$"
+  },
+  "schemaVersion": 2,
+  "platform": "android",
+  "runtime": "kotlin-dex-v2",
+  "sdkMin": 2,
+  "sdkMax": 3,
+  "version": "2.0.0",
+  "minAppVersionCode": 47,
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/p003/2.0.0/plugin.jar",
+    "size": 219492,
+    "sha256": "005cc7f963f437ba04777eb34744b5ea72a03d8cffc4fa999bef9050738db908"
+  }
+}

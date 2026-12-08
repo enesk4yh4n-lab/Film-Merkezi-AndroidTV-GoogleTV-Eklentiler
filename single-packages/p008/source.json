@@ -1,0 +1,26 @@
+{
+  "id": "p008",
+  "type": "site",
+  "name": "P008",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.BuiltinEntry",
+  "minNetworkPolicyRevision": 1,
+  "site": {
+    "search": "/ara?q=",
+    "list": "/filmler",
+    "seriesPath": "/dizi-izle/",
+    "cards": "main a:has(img)",
+    "title": "h2,h3,h4",
+    "contentPattern": "^/(?:film|diziler|anime)/[a-z0-9-]+/?$",
+    "detailTitle": "main h1",
+    "episodeSelector": "#bolumler a[href]",
+    "base": "https://dizigom2.biz",
+    "id": "p008",
+    "name": "Dizigom",
+    "catalogAliases": [
+      "www.dizigom.news",
+      "dizigom.news",
+      "www.dizigom2.biz"
+    ]
+  }
+}

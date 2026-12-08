@@ -21,6 +21,9 @@ class AddonSiteProvider(private val template:SiteSpec,private val network:WebTra
     @Volatile private var lastDetail:Pair<Long,Detail>?=null
     private val detailCacheLock=Any()
     private var trimGeneration=0L
+    private data class HdfdSearchToken(val value:String,val signature:String,val expiresAtMs:Long)
+    private val hdfdTokenMutex=Mutex()
+    @Volatile private var hdfdSearchToken:HdfdSearchToken?=null
     private suspend fun fetch(request:WebRequest):WebResponse {
         val url=site.catalogUrl(request.url)?:throw DataFailure(FailureKind.PARSE,"Site dışı katalog adresi","request")
         val headers=if(site.id=="hdfilmcehennemi")mapOf("Accept" to "application/json, text/html","X-Requested-With" to "fetch")+request.headers else request.headers
@@ -34,6 +37,7 @@ class AddonSiteProvider(private val template:SiteSpec,private val network:WebTra
         addressChanged()
         val q=TextKey.clean(query)
         if(q.length !in 1..100)throw DataFailure(FailureKind.PARSE,"Arama 1–100 karakter olmalı","search")
+        if(site.id=="hdfilmdelisi")return searchHdfd(q,next)
         val url=next?.also{validateCursor(it)}?.url?:when(site.id) {
             "dizibox"->site.base+"/"
             "fullhdfilmizlesene"->site.base+site.search+java.net.URLEncoder.encode(q,"UTF-8").replace("+","%20")
@@ -55,6 +59,36 @@ class AddonSiteProvider(private val template:SiteSpec,private val network:WebTra
             val response=fetch(request)
             withContext(parsing){FixFullSearch.project(site,response.body,request.url,q,AdultContent.listing(response.body,parser.list(response.body,request.url),site))}
         }else listRequest(request)
+    }
+    /** P009's current public search API requires a short-lived token from its own site. */
+    private suspend fun searchHdfd(query:String,next:PageCursor?):CatalogPage {
+        val url=next?.also{
+            validateCursor(it)
+            val parsed=it.url.toHttpUrl()
+            if(parsed.encodedPath!="/api/search"||parsed.queryParameter("q")!=query)
+                throw DataFailure(FailureKind.PARSE,"P009 arama devam adresi gecersiz","pagination")
+        }?.url?:site.base+site.search+java.net.URLEncoder.encode(query,"UTF-8")
+        val token=hdfdToken()
+        val response=fetch(WebRequest(url,site.base+"/",headers=mapOf(
+            "Accept" to "application/json",
+            "x-hdfd-j" to token.value,
+            "x-hdfd-s" to token.signature
+        ),timeoutMs=10000,byteLimit=1024*1024))
+        return withContext(parsing){AdultContent.listing(response.body,parser.list(response.body,url),site)}
+    }
+    private suspend fun hdfdToken():HdfdSearchToken=hdfdTokenMutex.withLock {
+        val now=System.currentTimeMillis()
+        hdfdSearchToken?.takeIf{it.expiresAtMs>now+1000}?.let{return@withLock it}
+        val response=fetch(WebRequest(site.base+"/api/arama/jeton",site.base+"/",headers=mapOf("Accept" to "application/json"),timeoutMs=8000,byteLimit=16*1024))
+        val data=runCatching{org.json.JSONObject(response.body)}.getOrElse{throw DataFailure(FailureKind.PARSE,"P009 arama oturumu yaniti bozuk","search-token",cause=it)}
+        val value=data.optString("j")
+        val expiresSeconds=data.optString("s").toLongOrNull()
+        val durationSeconds=data.optString("sure").toLongOrNull()
+        if(!value.matches(Regex("[A-Za-z0-9_-]{8,128}"))||expiresSeconds==null||expiresSeconds*1000L<=now+1000)
+            throw DataFailure(FailureKind.PARSE,"P009 arama oturumu gecersiz","search-token")
+        val ttlMs=(durationSeconds?.takeIf{it>0}?.coerceAtMost(900L)?.times(1000L)?:300_000L)
+        val expiresAt=minOf(expiresSeconds*1000L,now+ttlMs)-1000L
+        HdfdSearchToken(value,expiresSeconds.toString(),expiresAt).also{hdfdSearchToken=it}
     }
     override suspend fun browse(kind:ContentKind,next:PageCursor?):CatalogPage {
         addressChanged()
@@ -257,6 +291,6 @@ class AddonSiteProvider(private val template:SiteSpec,private val network:WebTra
         }}catch(e:TimeoutCancellationException){throw DataFailure(FailureKind.TIMEOUT,"Bölüm listesinin tamamı zamanında alınamadı","episodes",cause=e)}
         return out.distinctBy{"${it.number.season}:${it.number.number}"}.sortedWith(compareBy({it.number.season},{it.number.number}))
     }
-    fun trim(){synchronized(detailCacheLock){trimGeneration++;lastDetail=null}}
+    fun trim(){synchronized(detailCacheLock){trimGeneration++;lastDetail=null};hdfdSearchToken=null}
 }
 
