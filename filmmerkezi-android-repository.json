@@ -5,7 +5,7 @@
   "id": "film-merkezi-android-eklentiler",
   "name": "Film Merkezi Android Eklentiler",
   "publicKey": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAyLKJw9+q97QUKCs8HYDWTuNLBtKgaPKWX+yPfjV83IvQR9GmqUIzkX8kbcnrt8QvhsqZ1mXMgE3eonvMf2uTIvD643Jb1UvZbeS5ACwR+0Nl9DmhabmX2T0Kv2dDVeftbXQoxRYrXadjr0YLgvSTZ+qCWKYRs6/i9MpCpIaEg/PRvDPGjhXtthtlFlqZSv/a9tMmDeztDcoi7gZtL8lSC8DdnndGbKQOepD1AJv66ysl3vKNaNa1jmtwZ7QcJVJ+tkYgA8uP8QfqPiJYQzmcsuCx9/zH3qxG4CwT8weEG1YeV+kT+0CxRPWuYhxDaDZ/9z62FC2xlhCV7IKseWQXbkCUqHBsFD0OxZ5RUbdFUx3eU+H9x/iUhGWAK5R2wETV15Yhj8hOdrbHRy0qRkSgFrc5q/L5OrX5FCDDKnHtZdWjPRBsqk887oOi3sSTDUDykRpWTO1lkotLmvXqly3TLddiVleFVwsvnKut9I0Vz7Gvb0Dzdl23SseG10vur/IBAgMBAAE=",
-  "revision": 103,
+  "revision": 104,
   "networkPolicy": {
     "path": "network-policy/2/network-policy.json",
     "sha256": "c7114bd6a43c786ef4efe63a8be43b2b8d4e57da1e294202189a95493b7c5bf2",
@@ -35,10 +35,10 @@
       "id": "p004",
       "type": "site",
       "name": "P004",
-      "version": "2.0.0",
-      "minAppVersionCode": 47,
-      "manifest": "packages/p004/2.0.0/manifest.json",
-      "manifestSha256": "35ae81203a3aaa49de944e4c78cca22c3f3798df61b4c695ff61b50b92cb7623"
+      "version": "2.0.1",
+      "minAppVersionCode": 48,
+      "manifest": "packages/p004/2.0.1/manifest.json",
+      "manifestSha256": "11787f5a1852e3834e2b60798a80a3fe6135ad9307c4f565cce2debc87b62d21"
     },
     {
       "id": "p005",
@@ -80,10 +80,10 @@
       "id": "p009",
       "type": "site",
       "name": "P009",
-      "version": "2.0.0",
-      "minAppVersionCode": 47,
-      "manifest": "packages/p009/2.0.0/manifest.json",
-      "manifestSha256": "c60e1ed8be911cdd04908a01e1ae0848e0b57069f4b57377f03e5898dee92db2"
+      "version": "2.0.1",
+      "minAppVersionCode": 48,
+      "manifest": "packages/p009/2.0.1/manifest.json",
+      "manifestSha256": "e5f82e27d00f2f7a5634e998cbe42315307a0fdece3414dd3faa17ea4dd41b7d"
     },
     {
       "id": "p011",
@@ -98,10 +98,10 @@
       "id": "p012",
       "type": "site",
       "name": "P012",
-      "version": "2.0.0",
-      "minAppVersionCode": 47,
-      "manifest": "packages/p012/2.0.0/manifest.json",
-      "manifestSha256": "99b46f3b6d86d5f3780e56332b0b2c5781f6507381b3bf4fd32aa2c639432aaf"
+      "version": "2.0.1",
+      "minAppVersionCode": 48,
+      "manifest": "packages/p012/2.0.1/manifest.json",
+      "manifestSha256": "a740c932269108ca6bb2d7905554e633e4c13eb5ef925b186603a153874037c7"
     },
     {
       "id": "p013",

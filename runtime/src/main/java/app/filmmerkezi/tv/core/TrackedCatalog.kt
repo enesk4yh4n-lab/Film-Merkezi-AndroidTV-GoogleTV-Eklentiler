@@ -262,7 +262,17 @@ internal class TrackedCatalog(private val site: SiteSpec) {
             else -> episodePath.matchEntire(addressPath)
         } ?: return@mapNotNull null
         val (slug, seasonText, numberText) = match.destructured
-        if (slug.removeSuffix("-izle") != parentPath.substringAfterLast('/').removeSuffix("-izle")) return@mapNotNull null
+        if (site.id == "p012") {
+            // TRDizi archive URLs use names such as
+            // /diziler/alti-ustu-istanbul-son-bolum-izle-18/, while episode URLs
+            // use the shorter /alti-ustu-istanbul-24-bolum-.../ stem.
+            val archiveStem = parentPath.substringAfterLast('/')
+                .replace(Regex("-son-bolum-izle(?:-\\d+)?$", RegexOption.IGNORE_CASE), "")
+                .replace(Regex("-izle(?:-\\d+)?$", RegexOption.IGNORE_CASE), "")
+            if (slug != archiveStem) return@mapNotNull null
+        } else if (slug.removeSuffix("-izle") != parentPath.substringAfterLast('/').removeSuffix("-izle")) {
+            return@mapNotNull null
+        }
         val season = if (seasonText.isBlank() && site.id == "p012") 1 else seasonText.toIntOrNull() ?: return@mapNotNull null
         val number = numberText.toIntOrNull() ?: return@mapNotNull null
         if (season !in 1..1000 || number !in 1..100000) return@mapNotNull null

@@ -22,7 +22,7 @@
     "imdb": ".imdb",
     "genres": "[itemprop=genre], a[rel~=category], a[href*=\"/tur/\"], a[href*=\"/kategori/\"]",
     "name": "HDFilmDelisi",
-    "seriesPath": "/api/series/new?page=1",
+    "seriesPath": "/diziler",
     "id": "hdfilmdelisi",
     "poster": "img",
     "base": "https://hdfilmdelisi1.com"

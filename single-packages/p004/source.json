@@ -18,7 +18,7 @@
     "year": ".movie-release",
     "imdb": ".v100-imdb-tag, .v50-imdb-tag",
     "seriesPath": "/Kategori/dizi-izle/",
-    "contentPattern": "^/[a-z0-9-]+/(?:[1-9]\\d*/)?$",
+    "contentPattern": "^/[a-z0-9-]+(?:\\.htmls)?/(?:[1-9]\\d*/)?$",
     "catalogSections": {
       "ANIMATION": [
         {

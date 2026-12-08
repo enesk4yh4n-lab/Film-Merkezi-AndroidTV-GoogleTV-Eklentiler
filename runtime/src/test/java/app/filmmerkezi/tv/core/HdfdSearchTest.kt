@@ -12,6 +12,10 @@ class HdfdSearchTest {
         override suspend fun request(request:WebRequest):WebResponse {
             requests+=request
             return when {
+                request.url.endsWith("/diziler")-> {
+                    assertEquals("https://hdfilmdelisi1.com/",request.referer)
+                    WebResponse(request.url,"""<main><a class="poster" href="/dizi/vision-quest"><h2>Vision Quest</h2></a></main>""")
+                }
                 request.url.endsWith("/api/arama/jeton")->WebResponse(request.url,"""{"j":"fixtureToken123","s":${System.currentTimeMillis()/1000+600},"sure":1800}""")
                 request.url.contains("/api/search?")-> {
                     assertEquals("fixtureToken123",request.headers["x-hdfd-j"])
@@ -24,7 +28,8 @@ class HdfdSearchTest {
     }
 
     private fun provider(transport:FixtureTransport)=AddonSiteProvider(
-        SiteSpec("hdfilmdelisi","P009","https://hdfilmdelisi1.com","/api/search?q=","/","a.poster","h2",seriesPath="/api/series/new?page=1"),
+        SiteSpec("hdfilmdelisi","P009","https://hdfilmdelisi1.com","/api/search?q=","/","a.poster","h2",
+            contentPattern=Regex("^/(film|dizi)/[a-z0-9-]+(?:/sezon-\\d+/bolum-\\d+)?$"),seriesPath="/diziler"),
         transport,Dispatchers.Default)
 
     @Test fun searchGetsShortLivedTokenAndParsesMoviesAndSeries()=runBlocking {
@@ -40,5 +45,13 @@ class HdfdSearchTest {
         provider.search("matrix",null);provider.search("vision",null)
         assertEquals(1,transport.requests.count{it.url.endsWith("/api/arama/jeton")})
         assertEquals(2,transport.requests.count{it.url.contains("/api/search?")})
+    }
+
+    @Test fun seriesCatalogUsesTheCurrentPublicArchiveRoute()=runBlocking {
+        val transport=FixtureTransport()
+        val result=provider(transport).browse(ContentKind.SERIES)
+        assertEquals("https://hdfilmdelisi1.com/diziler",transport.requests.single().url)
+        assertEquals(listOf("Vision Quest"),result.cards.map{it.title})
+        assertEquals(listOf(ContentKind.SERIES),result.cards.map{it.ref.kind})
     }
 }

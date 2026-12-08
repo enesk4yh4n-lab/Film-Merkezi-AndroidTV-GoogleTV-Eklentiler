@@ -6,6 +6,8 @@ Film Merkezi 0.13.8 ve üzeri için imzalı tek paket site eklentileri.
 | --- | --- | --- |
 | P002–P009, P011–P022 | Her site tek P paketi | 0.13.8+ |
 
+P004, P009 ve P012'nin güncel düzeltme paketleri için Film Merkezi 0.13.9 veya üzeri gerekir.
+
 Eski P/R paket sistemi kullanımdan kaldırıldı ve eski eklentiler yeni sistemde çalışmaz. Yeni eklentileri kullanmak için Film Merkezi 0.13.8 veya daha güncel APK gerekir. Önce güncel APK'yı kurun, sonra Güncelleme Merkezi'nden eski P/R eklentilerini kaldırın, bu depoyu yenileyin ve kullanacağınız yeni P eklentilerini yükleyin. Listem, geçmiş ve izleme kayıtları eklenti kaldırma işleminden etkilenmez.
 
 ## Kurulum
