@@ -1,0 +1,1770 @@
+{
+  "schemaVersion": 1,
+  "revision": 4,
+  "rules": [
+    {
+      "id": "network-001",
+      "host": "blueflix.top",
+      "match": "subdomains",
+      "uses": [
+        "media"
+      ]
+    },
+    {
+      "id": "network-002",
+      "host": "centralodsseyproud.click",
+      "match": "subdomains",
+      "uses": [
+        "media"
+      ]
+    },
+    {
+      "id": "network-003",
+      "host": "googlevideo.com",
+      "match": "subdomains",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-004",
+      "host": "haccodavayup.shop",
+      "match": "subdomains",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-005",
+      "host": "merlincdn.net",
+      "match": "subdomains",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-006",
+      "host": "my.mail.ru",
+      "match": "subdomains",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-007",
+      "host": "pictureupfans.site",
+      "match": "subdomains",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-008",
+      "host": "upvm.online",
+      "match": "subdomains",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-009",
+      "host": "*.vidmoly.*",
+      "match": "suffix-wildcard",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-010",
+      "host": "*.vidmoly.*.*",
+      "match": "suffix-wildcard",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-011",
+      "host": "vixolity.com",
+      "match": "subdomains",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-012",
+      "host": "vmnow.online",
+      "match": "subdomains",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-013",
+      "host": "vmpx.online",
+      "match": "subdomains",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-014",
+      "host": "appservice.puhutv.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-015",
+      "host": "canliplayer.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-016",
+      "host": "cdnjs.cloudflare.com",
+      "match": "exact",
+      "uses": [
+        "script"
+      ],
+      "exactPaths": [
+        "/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"
+      ]
+    },
+    {
+      "id": "network-017",
+      "host": "cms-tabii-public-video.tabii.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-018",
+      "host": "code.jquery.com",
+      "match": "exact",
+      "uses": [
+        "script"
+      ],
+      "exactPaths": [
+        "/jquery-3.7.1.min.js"
+      ]
+    },
+    {
+      "id": "network-019",
+      "host": "delta.*.click",
+      "match": "label-wildcard",
+      "uses": [
+        "media"
+      ]
+    },
+    {
+      "id": "network-020",
+      "host": "diziboxum.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-021",
+      "host": "dizigom2.biz",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-022",
+      "host": "dizipalizm.one",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-023",
+      "host": "dizipalorjinal24.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-024",
+      "host": "dizipalorjinal26.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-025",
+      "host": "downloader.disk.yandex.com.tr",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-026",
+      "host": "downloader.disk.yandex.ru",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-027",
+      "host": "dygvideo.dygdigital.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-028",
+      "host": "dzen.ru",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-029",
+      "host": "epsilon.*.click",
+      "match": "label-wildcard",
+      "uses": [
+        "media"
+      ]
+    },
+    {
+      "id": "network-030",
+      "host": "eu{n}.tabii.com",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-031",
+      "host": "filmizle.ink",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-032",
+      "host": "filmizlebabam.click",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-033",
+      "host": "filmizlehell.net",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-034",
+      "host": "gamma.*.click",
+      "match": "label-wildcard",
+      "uses": [
+        "media"
+      ]
+    },
+    {
+      "id": "network-035",
+      "host": "hdfilmdelisi1.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-036",
+      "host": "hlszone.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-037",
+      "host": "hotstream.club",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-038",
+      "host": "hs{n}.nodedatastream.top",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-039",
+      "host": "hs{n}.storagegridlink.top",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-040",
+      "host": "i.ytimg.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-041",
+      "host": "image.tmdb.org",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-042",
+      "host": "img-puhutv.mncdn.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-043",
+      "host": "img.cdn77s.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-044",
+      "host": "img.hdfilmdelisi1.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-045",
+      "host": "japierdolevid.com",
+      "match": "exact",
+      "uses": [
+        "player",
+        "api",
+        "script"
+      ]
+    },
+    {
+      "id": "network-046",
+      "host": "ksdpictures.site",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-047",
+      "host": "liderfilmizle.vip",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-048",
+      "host": "mds.storage.yandex.net",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-049",
+      "host": "media.startv.com.tr",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-050",
+      "host": "mxzhxco8dft.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-051",
+      "host": "my.mail.ru",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-052",
+      "host": "n.{n}turk.space",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-053",
+      "host": "n.{n}turk.store",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-054",
+      "host": "n.1071.site",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-055",
+      "host": "n.1071media.sbs",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-056",
+      "host": "n.1071play.sbs",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-057",
+      "host": "n.mediaturka.sbs",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-058",
+      "host": "n.meyascope.sbs",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-059",
+      "host": "n.sharemedia.site",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-060",
+      "host": "n.sharemedia.space",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-061",
+      "host": "n.thorcdn.site",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-062",
+      "host": "n.vidproxy-{n}.site",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-063",
+      "host": "ok.ru",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-064",
+      "host": "ok{n}-{n}.vkuser.net",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-065",
+      "host": "p.playturka.space",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-066",
+      "host": "pictures.izmirgezisi.site",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-067",
+      "host": "pictures.spordunyasi.site",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-068",
+      "host": "pilavyer{n}.top",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-069",
+      "host": "pilavyerplay.top",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-070",
+      "host": "play.liderfilm.cc",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-071",
+      "host": "play{n}.pilavyerplay.top",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-072",
+      "host": "player-assets.dygdigital.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-073",
+      "host": "player.nadirfilm.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-074",
+      "host": "puhu-p{n}.mncdn.com",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-075",
+      "host": "puhu4k-p{n}.mncdn.com",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-076",
+      "host": "puhutv.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-077",
+      "host": "qp21.uk-traffic-076.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-078",
+      "host": "rapidvid.net",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-079",
+      "host": "rapidvid.org",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-080",
+      "host": "rtuk-p.mncdn.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-081",
+      "host": "s{n}-*.97bf1.com",
+      "match": "numbered-label",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-082",
+      "host": "s{n}-*.s1q2105.com",
+      "match": "numbered-label",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-083",
+      "host": "s{n}.cdnimage4487.shop",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-084",
+      "host": "s{n}.cdnstatic5675.shop",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-085",
+      "host": "s{n}.images9202.shop",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-086",
+      "host": "s{n}.imgcdn4936.shop",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-087",
+      "host": "s{n}.imgz.me",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-088",
+      "host": "seyret{n}.store",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-089",
+      "host": "seyret{n}.top",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-090",
+      "host": "speedtest.nodedatastream.top",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-091",
+      "host": "speedtest.storagegridlink.top",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-092",
+      "host": "spidypro.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-093",
+      "host": "ssl.p.jwpcdn.com",
+      "match": "exact",
+      "uses": [
+        "script"
+      ]
+    },
+    {
+      "id": "network-094",
+      "host": "startv-p{n}.mncdn.com",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-095",
+      "host": "storage{n}.storagedomain.cfd",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-096",
+      "host": "storage{n}.storagedomain{n}.cfd",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-097",
+      "host": "storagedomain.cfd",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-098",
+      "host": "storagedomain{n}.cfd",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-099",
+      "host": "streambox.xyz",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-100",
+      "host": "streambox{n}.xyz",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-101",
+      "host": "streamcorecdn.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-102",
+      "host": "tdywsbbzdx.erbvr.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-103",
+      "host": "tdywsbbzdx.fdc.ercdn.net",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-104",
+      "host": "tdywsbbzdx.fra.ercdn.net",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-105",
+      "host": "tv.rapidvid.org",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-106",
+      "host": "vd{n}.okcdn.ru",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-107",
+      "host": "vidara.to",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-108",
+      "host": "video.twimg.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-109",
+      "host": "videoplays.cfd",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-110",
+      "host": "vidload.top",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-111",
+      "host": "vidmoly.*",
+      "match": "suffix-wildcard",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-112",
+      "host": "vmcdn.ciner.com.tr",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-113",
+      "host": "www.avsarfilm.com.tr",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-114",
+      "host": "www.canlidizi14.org",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-115",
+      "host": "www.ddizi.re",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-116",
+      "host": "www.ddizi.tel",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-117",
+      "host": "www.dizigom.news",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-118",
+      "host": "www.filmifullizle.news",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-119",
+      "host": "www.fullhdfilmizlesene.now",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-120",
+      "host": "www.hdfilmcehennemi2.biz",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-121",
+      "host": "www.nadirfilm.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-122",
+      "host": "www.nowtv.com.tr",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-123",
+      "host": "www.startv.com.tr",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-124",
+      "host": "www.trdiziizle.tv",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-125",
+      "host": "www.youtube.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-126",
+      "host": "x.ag2m5.cfd",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "network-127",
+      "host": "yabancidizim.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player",
+        "script",
+        "api",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "p022-domain-27",
+      "host": "dizipalorjinal27.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "api",
+        "image",
+        "player",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "p023-domain-89",
+      "host": "dizi89.life",
+      "match": "exact",
+      "uses": [
+        "site",
+        "api",
+        "image"
+      ]
+    },
+    {
+      "id": "p023-hls-origin",
+      "host": "one.makesomthingup.click",
+      "match": "exact",
+      "uses": [
+        "media",
+        "subtitle"
+      ]
+    }
+  ]
+}

@@ -25,6 +25,7 @@ object SourceMenus {
             if(result.none{it.url==safe && it.fields==fields}) result.add(SourceOption(id.ifBlank{site.id+"-"+TextKey.hash(safe+fields)},content,TextKey.clean(label).take(100).ifBlank{"Kaynak ${result.size+1}"},safe,extractor,fields=fields))
         }
         when(site.id) {
+            "dizi89" -> return Dizi89Catalog.sources(site,d,content,pageUrl)
             "diziboxum" -> return DiziboxumParser.sources(site,d,content)
             "dizipal" -> return DizipalParser.sources(site,body,content,pageUrl)
             "filmizlebabam" -> {

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 2,
+  "revision": 4,
   "rules": [
     {
       "id": "network-001",
@@ -1743,6 +1743,25 @@
         "api",
         "image",
         "player",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "p023-domain-89",
+      "host": "dizi89.life",
+      "match": "exact",
+      "uses": [
+        "site",
+        "api",
+        "image"
+      ]
+    },
+    {
+      "id": "p023-hls-origin",
+      "host": "one.makesomthingup.click",
+      "match": "exact",
+      "uses": [
         "media",
         "subtitle"
       ]

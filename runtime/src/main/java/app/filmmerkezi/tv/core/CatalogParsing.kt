@@ -86,6 +86,7 @@ class CatalogParser(val site:SiteSpec) {
     fun list(body:String,page:String):CatalogPage {
         if(site.id in TrackedCatalog.sites)return TrackedCatalog(site).list(body,page)
         HtmlData.verify(body) // Reject challenge responses before schema-specific parsing.
+        if(site.id=="dizi89")return Dizi89Catalog.list(site,body,page)
         if(site.id=="dizipal")return DizipalParser.list(site,body,page)
         if(site.id=="diziboxum")return DiziboxumParser.list(site,body,page)
         if(site.id in setOf("filmcibaba","hdfilmcehennemi")) {
@@ -189,6 +190,7 @@ class CatalogParser(val site:SiteSpec) {
     }
     fun detail(body:String,card:Card):Detail {
         if(site.id in TrackedCatalog.sites)return TrackedCatalog(site).detail(body,card)
+        if(site.id=="dizi89")return Dizi89Catalog.detail(site,body,card)
         if(card.ref.kind==ContentKind.COLLECTION||CollectionParser.recognizes(body,card))return CollectionParser.detail(body,card)
         if(site.id=="diziboxum")return DiziboxumParser.detail(site,body,card)
         HtmlData.verify(body)
@@ -303,6 +305,7 @@ class CatalogParser(val site:SiteSpec) {
     }
     fun episodes(d:Document,parent:Card,seriesData:JSONObject?=null):List<Episode> {
         if(site.id in TrackedCatalog.sites)return TrackedCatalog(site).episodes(d,parent)
+        if(site.id=="dizi89")return Dizi89Catalog.detail(site,d.outerHtml(),parent).episodes
         if(site.id=="diziboxum")return DiziboxumParser.episodes(site,d,parent)
         if(site.id=="dizipal")return DizipalParser.episodes(site,d,parent)
         val base=d.baseUri().takeIf{site.catalogUrl(it)!=null}?:parent.ref.pageUrl

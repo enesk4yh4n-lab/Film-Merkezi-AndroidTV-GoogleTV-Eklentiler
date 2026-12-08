@@ -35,7 +35,7 @@ class BuiltinEntry:Plugin {
                     return@runBlocking JSONObject().put("cards",JSONArray(
                         DizipalParser.collections(site,page.body,page.url).map(Contracts::card))).toString()
                 }
-                val path=if(site.id=="p016")"/seckiler/" else "/"
+                val path=when(site.id){"p016"->"/seckiler/";"dizi89"->"/koleksiyonlar";else->"/"}
                 val home=network.request(WebRequest(site.base+path,site.base+"/"));var cards=CatalogParser(site).list(home.body,home.url).cards.filter{it.ref.kind==ContentKind.COLLECTION}
                 if(cards.isEmpty())cards=listOf("izleme sırası","top").flatMap{p.search(it).cards.filter{it.ref.kind==ContentKind.COLLECTION}}.distinctBy{it.ref.id}
                 JSONObject().put("cards",JSONArray(cards.map(Contracts::card)))
