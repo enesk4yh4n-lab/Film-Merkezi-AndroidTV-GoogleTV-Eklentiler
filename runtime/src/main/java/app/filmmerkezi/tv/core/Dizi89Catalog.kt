@@ -41,7 +41,7 @@ internal object Dizi89Catalog {
             if (title.isBlank()) return@mapNotNull null
             val poster = CatalogPosters.image(anchor, page)
             val rating = anchor.select("span").firstNotNullOfOrNull { node ->
-                if (node.selectFirst(".material-symbols-outlined")?.text()?.contains("star") == true || node.text().contains("star", true))
+                if (node.text().contains("imdb", true) || node.attr("title").contains("imdb", true))
                     node.text().replace(',', '.').let { Regex("10(?:\\.0)?|[1-9](?:\\.\\d{1,2})?").find(it)?.value?.toDoubleOrNull() }
                 else null
             }?.takeIf { it in 0.0..10.0 }
@@ -49,14 +49,17 @@ internal object Dizi89Catalog {
                 .firstOrNull { it in 1888..2100 }
             Card(ContentRef(site.id, url, kind), title, poster, year, rating)
         }.distinctBy { it.ref.id }
-        val currentPath = page.toHttpUrl().encodedPath
+        val currentUrl = page.toHttpUrl()
+        val currentPath = currentUrl.encodedPath
         if (cards.isEmpty() && currentPath !in setOf("/ara", "/filmler", "/diziler", "/koleksiyonlar", "/trend") &&
             !doc.text().contains("sonuç bulunamadı", true) && !doc.text().contains("sonuç bulunamadi", true)) {
             throw DataFailure(FailureKind.PARSE, "Dizi89 katalog sayfası tanınmadı", "catalog")
         }
         val next = doc.select("a[href]").firstNotNullOfOrNull { anchor ->
             val target = site.catalogUrl(anchor.attr("href"), page)?.toHttpUrl() ?: return@firstNotNullOfOrNull null
-            if (target.encodedPath != currentPath || target.queryParameterNames != setOf("page")) return@firstNotNullOfOrNull null
+            if (target.encodedPath != currentPath || target.queryParameterNames != currentUrl.queryParameterNames + "page") return@firstNotNullOfOrNull null
+            if (currentUrl.queryParameterNames.filter { it != "page" }.any { target.queryParameterValues(it) != currentUrl.queryParameterValues(it) }) return@firstNotNullOfOrNull null
+            if (target.queryParameterValues("page").size != 1) return@firstNotNullOfOrNull null
             val current = page.toHttpUrl().queryParameter("page")?.toIntOrNull() ?: 1
             val number = target.queryParameter("page")?.toIntOrNull() ?: return@firstNotNullOfOrNull null
             if (number != current + 1 || number !in 2..100000) return@firstNotNullOfOrNull null
@@ -73,7 +76,7 @@ internal object Dizi89Catalog {
         val doc = HtmlData.document(body, page)
         val canonical = doc.selectFirst("link[rel=canonical]")?.attr("href")?.takeIf(String::isNotBlank)
             ?.let { site.catalogUrl(it, page) }
-        if (canonical != null && canonical.trimEnd('/') != page.trimEnd()) invalid("Dizi89 sayfa kimliği eşleşmedi")
+        if (canonical != null && canonical.trimEnd('/') != page.trimEnd('/')) invalid("Dizi89 sayfa kimliği eşleşmedi")
 
         if (actualKind == ContentKind.COLLECTION) return collectionDetail(site, doc, seed, page)
 
@@ -94,7 +97,9 @@ internal object Dizi89Catalog {
             else -> emptyList()
         }.map(TextKey::clean).filter(String::isNotBlank).distinct().take(30)
         val year = year(schema.string("datePublished"))
-        val imdb = schema.optJSONObject("aggregateRating")?.opt("ratingValue")?.toString()
+        val rating = schema.optJSONObject("aggregateRating")
+        val imdb = rating?.takeIf { it.string("name").contains("imdb", true) || it.string("url").contains("imdb.com/") }
+            ?.opt("ratingValue")?.toString()
             ?.replace(',', '.')?.toDoubleOrNull()?.takeIf { it in 0.0..10.0 }
         val poster = publicUrl(schema.opt("image")?.let { if (it is JSONObject) it.optString("url") else it.toString() }.orEmpty(), page)
             .orEmpty().ifBlank { publicUrl(doc.selectFirst("meta[property=og:image]")?.attr("content").orEmpty(), page).orEmpty() }
@@ -106,6 +111,9 @@ internal object Dizi89Catalog {
         val coordinates = if (actualKind == ContentKind.EPISODE) {
             val match = episodePath.matchEntire(path) ?: return invalid("Dizi89 bölüm numarası URL ile eşleşmedi")
             val season = match.groupValues[2].toIntOrNull() ?: return invalid("Dizi89 sezon numarası geçersiz")
+            val declaredSeason = schema.optJSONObject("partOfSeason")?.optInt("seasonNumber")?.takeIf { it > 0 }
+            if (declaredSeason != null && declaredSeason != season) invalid("Dizi89 sezon metadata'sı URL ile çelişiyor")
+            if (parentUrl?.toHttpUrl()?.encodedPath?.trimEnd('/') != "/dizi/${match.groupValues[1]}") invalid("Dizi89 ana dizi bağlantısı URL ile çelişiyor")
             val number = schema.optInt("episodeNumber").takeIf { it > 0 } ?: match.groupValues[3].toIntOrNull()
                 ?: return invalid("Dizi89 bölüm numarası eksik")
             val routeNumber = match.groupValues[3].toIntOrNull()
@@ -185,18 +193,16 @@ internal object Dizi89Catalog {
     }
 
     fun sources(site: SiteSpec, doc: Document, content: ContentRef, page: String): List<SourceOption> {
-        val player = doc.select("iframe[src]").firstNotNullOfOrNull { frame ->
-            val url = publicUrl(frame.attr("src"), page) ?: return@firstNotNullOfOrNull null
-            val parsed = runCatching { url.toHttpUrl() }.getOrNull() ?: return@firstNotNullOfOrNull null
+        return doc.select("main iframe[src]").mapNotNull { frame ->
+            val url = publicUrl(frame.attr("src"), page) ?: return@mapNotNull null
+            val parsed = runCatching { url.toHttpUrl() }.getOrNull() ?: return@mapNotNull null
             url.takeIf { parsed.host == "dcdlc9f2bddfff97.xyz" &&
                 parsed.encodedPath.matches(Regex("/player/[A-Za-z0-9_-]{8,80}/?")) &&
                 parsed.encodedQuery == null && parsed.encodedFragment == null }
-        } ?: return emptyList()
-        val playerUri = player.toHttpUrl()
-        val id = playerUri.encodedPath.trimEnd('/').substringAfterLast('/')
-        val media = "https://one.makesomthingup.click/$id/master.m3u8"
-        return listOf(SourceOption("dizi89-ux-${TextKey.hash(player)}", content, "Dizi89 Player · HLS", media,
-            extractor = "uxplayer-hls", fields = mapOf("playerUrl" to player)))
+        }.distinct().map { player ->
+            SourceOption("dizi89-ux-${TextKey.hash(player)}", content, "Dizi89 Player · HLS", player,
+                extractor = "uxplayer-hls", fields = mapOf("playerUrl" to player))
+        }
     }
 
     private fun year(value: String): Int? = yearPattern.find(value)?.value?.toIntOrNull()?.takeIf { it in 1888..2100 }

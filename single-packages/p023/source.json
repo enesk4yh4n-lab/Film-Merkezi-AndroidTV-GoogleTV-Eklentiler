@@ -4,7 +4,7 @@
   "name": "P023",
   "minSdk": 23,
   "entryClass": "app.filmmerkezi.addon.BuiltinEntry",
-  "minNetworkPolicyRevision": 4,
+  "minNetworkPolicyRevision": 7,
   "site": {
     "id": "dizi89",
     "name": "Dizi89",

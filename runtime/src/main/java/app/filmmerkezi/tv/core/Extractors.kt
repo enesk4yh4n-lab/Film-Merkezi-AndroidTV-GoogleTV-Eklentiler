@@ -39,7 +39,7 @@ class AddonSourceResolver(private val network:WebTransport,private val youtube:Y
         result.copy(url=SiteAddresses.rebase(result.url,site),referer=SiteAddresses.rebase(result.referer,site),
             subtitles=(result.subtitles+listOfNotNull(caption?.let{Subtitle(it,"Türkçe","tr","srt")})).distinctBy{it.url}.map{it.copy(url=SiteAddresses.rebase(it.url,site))})
     }
-    private fun resolveUxPlayer(option:SourceOption):ResolvedSource {
+    private suspend fun resolveUxPlayer(option:SourceOption):ResolvedSource {
         if(option.content.siteId!="dizi89")throw DataFailure(FailureKind.UNSUPPORTED,"UXPlayer çözümleyicisi bu site için geçerli değil","uxplayer")
         val site=Sites.get("dizi89")
         if(site.catalogUrl(option.content.pageUrl)==null)
@@ -50,12 +50,26 @@ class AddonSourceResolver(private val network:WebTransport,private val youtube:Y
             ?:throw DataFailure(FailureKind.PARSE,"UXPlayer kimliği geçersiz","uxplayer")
         if(player.scheme!="https"||player.host!="dcdlc9f2bddfff97.xyz"||player.port!=443||player.query!=null||player.fragment!=null)
             throw DataFailure(FailureKind.ACCESS,"UXPlayer adresi doğrulanamadı","uxplayer")
-        val media=option.url.toHttpUrlOrNull()
-            ?:throw DataFailure(FailureKind.PARSE,"HLS adresi geçersiz","uxplayer")
-        if(media.scheme!="https"||media.host!="one.makesomthingup.click"||media.port!=443||media.encodedPath!="/$id/master.m3u8"||media.query!=null||media.fragment!=null)
+        if(option.url!=player.toString())throw DataFailure(FailureKind.PARSE,"P023 oynatıcı seçeneği güncel değil","uxplayer")
+        val response=network.request(WebRequest(player.toString(),option.content.pageUrl,
+            headers=mapOf("User-Agent" to SiteHttpPolicy.BROWSER_USER_AGENT),byteLimit=512*1024))
+        if(response.code !in 200..299)throw DataFailure(FailureKind.HTTP,"Player HTTP ${response.code}","uxplayer",response.code)
+        val body=UxPlayerData.decode(response.body)
+        val config=Regex("\\b(?:const|let|var)\\s+playerConfig\\s*=\\s*\\{").find(body)
+            ?:throw DataFailure(FailureKind.PARSE,"UXPlayer yayın ayarı bulunamadı","uxplayer")
+        val end=SeededDecoder.closingBrace(body,config.range.last)
+        if(end<0)throw DataFailure(FailureKind.PARSE,"UXPlayer yayın ayarı eksik","uxplayer")
+        val file=Literals.after(body.substring(config.range.last,end+1),"\\bfile\\s*:\\s*") as? String
+        val media=file?.toHttpUrlOrNull()
+            ?:throw DataFailure(FailureKind.PARSE,"UXPlayer HLS adresi bulunamadı","uxplayer")
+        val mediaHost=media.host
+        val allowedMediaHost=mediaHost.endsWith(".makesomthingup.click")&&
+            mediaHost.removeSuffix(".makesomthingup.click").matches(Regex("[a-z0-9-]{1,63}"))
+        if(media.scheme!="https"||!allowedMediaHost||media.port!=443||media.username.isNotEmpty()||media.password.isNotEmpty()||media.encodedPath!="/$id/master.m3u8"||media.fragment!=null)
             throw DataFailure(FailureKind.ACCESS,"HLS adresi oynatıcı kimliğiyle eşleşmiyor","uxplayer")
         return ResolvedSource(option.id,option.label,media.toString(),StreamType.HLS,
-            referer=player.toString(),userAgent=SiteHttpPolicy.BROWSER_USER_AGENT)
+            referer=player.toString(),userAgent=SiteHttpPolicy.BROWSER_USER_AGENT,
+            headers=mapOf("Origin" to "${player.scheme}://${player.host}"))
     }
     private fun source(option:SourceOption,url:String,referer:String,subtitles:List<Subtitle> = emptyList(),type:StreamType?=null,requirements:Set<String> = emptySet()):ResolvedSource {
         val safe=publicUrl(url,referer)?:throw DataFailure(FailureKind.PARSE,"Medya adresi geçersiz","decode")

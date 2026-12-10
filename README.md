@@ -10,6 +10,10 @@ P004, P009, P012 ve P023 için güncel paketler Film Merkezi 0.13.9 veya üzerin
 
 Eski P/R paket sistemi kullanımdan kaldırılmıştır. Yeni eklentiler için güncel APK'yı kurun; ardından Güncelleme Merkezi'nden eski P/R eklentilerini kaldırın, depoyu yenileyin ve kullanacağınız yeni P eklentilerini yükleyin. Listem, geçmiş ve izleme kayıtları eklenti kaldırma işleminden etkilenmez.
 
+## Son eklenti güncellemesi
+
+P023 2.0.1: Kaynak çözümleme ve arama sayfalaması düzeltildi; ortak CDN listesi güncellendi. Film Merkezi 0.13.9 veya üzeriyle Güncelleme Merkezi üzerinden yüklenebilir.
+
 ## Kurulum
 
 1. [Film Merkezi'nin güncel APK'sını](https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV/releases/latest) kurun.

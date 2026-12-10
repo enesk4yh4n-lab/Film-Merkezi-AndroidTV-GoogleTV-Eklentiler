@@ -5,12 +5,12 @@
   "id": "film-merkezi-android-eklentiler",
   "name": "Film Merkezi Android Eklentiler",
   "publicKey": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAyLKJw9+q97QUKCs8HYDWTuNLBtKgaPKWX+yPfjV83IvQR9GmqUIzkX8kbcnrt8QvhsqZ1mXMgE3eonvMf2uTIvD643Jb1UvZbeS5ACwR+0Nl9DmhabmX2T0Kv2dDVeftbXQoxRYrXadjr0YLgvSTZ+qCWKYRs6/i9MpCpIaEg/PRvDPGjhXtthtlFlqZSv/a9tMmDeztDcoi7gZtL8lSC8DdnndGbKQOepD1AJv66ysl3vKNaNa1jmtwZ7QcJVJ+tkYgA8uP8QfqPiJYQzmcsuCx9/zH3qxG4CwT8weEG1YeV+kT+0CxRPWuYhxDaDZ/9z62FC2xlhCV7IKseWQXbkCUqHBsFD0OxZ5RUbdFUx3eU+H9x/iUhGWAK5R2wETV15Yhj8hOdrbHRy0qRkSgFrc5q/L5OrX5FCDDKnHtZdWjPRBsqk887oOi3sSTDUDykRpWTO1lkotLmvXqly3TLddiVleFVwsvnKut9I0Vz7Gvb0Dzdl23SseG10vur/IBAgMBAAE=",
-  "revision": 105,
+  "revision": 106,
   "networkPolicy": {
-    "path": "network-policy/4/network-policy.json",
-    "sha256": "90203cca6b7ebef4862401573a85e815504e25c235a17003746b69947c6c17a5",
-    "size": 32719,
-    "revision": 4
+    "path": "network-policy/7/network-policy.json",
+    "size": 32716,
+    "sha256": "cc17beec2b395531dbc992e151d3c8a8755ccc366131c305126a0c42319df3d3",
+    "revision": 7
   },
   "packages": [
     {
@@ -197,10 +197,10 @@
       "id": "p023",
       "type": "site",
       "name": "P023",
-      "version": "2.0.0",
+      "version": "2.0.1",
       "minAppVersionCode": 48,
-      "manifest": "packages/p023/2.0.0/manifest.json",
-      "manifestSha256": "f68ec27d3988547bf5e82af0e4a07c98561ac259e7536e87e1ba4189d925b08a"
+      "manifest": "packages/p023/2.0.1/manifest.json",
+      "manifestSha256": "13021a0ea6ad9ca8e612378b55a2da2dfb308d9b7da866248cbc2b0456091369"
     }
   ]
 }

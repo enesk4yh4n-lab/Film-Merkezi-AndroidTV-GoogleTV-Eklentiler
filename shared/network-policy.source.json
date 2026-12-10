@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 4,
+  "revision": 7,
   "rules": [
     {
       "id": "network-001",
@@ -1758,9 +1758,9 @@
       ]
     },
     {
-      "id": "p023-hls-origin",
-      "host": "one.makesomthingup.click",
-      "match": "exact",
+      "id": "network-132",
+      "host": "makesomthingup.click",
+      "match": "subdomains",
       "uses": [
         "media",
         "subtitle"

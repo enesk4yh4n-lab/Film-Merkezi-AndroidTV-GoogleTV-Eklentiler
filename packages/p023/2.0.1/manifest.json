@@ -1,0 +1,32 @@
+{
+  "id": "p023",
+  "type": "site",
+  "name": "P023",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.BuiltinEntry",
+  "minNetworkPolicyRevision": 7,
+  "site": {
+    "id": "dizi89",
+    "name": "Dizi89",
+    "base": "https://dizi89.life",
+    "search": "/ara?q=",
+    "list": "/filmler",
+    "seriesPath": "/diziler",
+    "cards": "main a.group.block[href]",
+    "title": "div.font-display",
+    "contentPattern": "^/(?:film/[a-z0-9-]+|dizi/[a-z0-9-]+|dizi/[a-z0-9-]+/sezon/[1-9]\\d{0,2}/bolum/[1-9]\\d{0,4}|koleksiyon/[a-z0-9-]+)/?$"
+  },
+  "schemaVersion": 2,
+  "platform": "android",
+  "runtime": "kotlin-dex-v2",
+  "sdkMin": 2,
+  "sdkMax": 3,
+  "version": "2.0.1",
+  "minAppVersionCode": 48,
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/p023/2.0.1/plugin.jar",
+    "size": 229123,
+    "sha256": "8e0b46a15db3cc789dcf4dc851debcb2310f1ba8d6abbb1c17baf6b5a946f9a0"
+  }
+}
