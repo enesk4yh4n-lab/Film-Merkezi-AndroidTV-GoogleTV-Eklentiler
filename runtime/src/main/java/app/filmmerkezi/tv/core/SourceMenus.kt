@@ -25,6 +25,7 @@ object SourceMenus {
             if(result.none{it.url==safe && it.fields==fields}) result.add(SourceOption(id.ifBlank{site.id+"-"+TextKey.hash(safe+fields)},content,TextKey.clean(label).take(100).ifBlank{"Kaynak ${result.size+1}"},safe,extractor,fields=fields))
         }
         when(site.id) {
+            "izle7" -> return Izle7Catalog.sources(site,d,content,pageUrl)
             "dizi89" -> return Dizi89Catalog.sources(site,d,content,pageUrl)
             "diziboxum" -> return DiziboxumParser.sources(site,d,content)
             "dizipal" -> return DizipalParser.sources(site,body,content,pageUrl)
@@ -150,6 +151,12 @@ object SourceMenus {
             }
             "ddizi" -> {
                 val episodeId=EpisodePages.ddiziEpisodeId(site,pageUrl)?:return emptyList()
+                val parts=DdiziParts.pages(site,d,pageUrl)
+                if(parts!=null){
+                    DdiziParts.frame(site,d,pageUrl,1)
+                    add(pageUrl,"${parts.size+1} parça",id="ddizi-parts-$episodeId",extractor="ddizi-parts")
+                    return result
+                }
                 d.select(".video-g iframe, #content iframe").forEach { node ->
                     val raw=listOf("data-litespeed-src","data-frame-src","data-src","src")
                         .firstNotNullOfOrNull{node.attr(it).takeIf(String::isNotBlank)}?:return@forEach

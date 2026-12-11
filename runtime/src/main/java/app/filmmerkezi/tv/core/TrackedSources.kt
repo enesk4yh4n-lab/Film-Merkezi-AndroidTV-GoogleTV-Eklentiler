@@ -11,6 +11,16 @@ internal object TrackedSources {
     private val leaderEmbed = Regex("""^/embed-[a-z0-9]{8,32}\.html$""")
     private val leaderVod = Regex("""^/vod/[a-z0-9_-]{5,64}$""")
 
+    fun avsarFilmPlayerPage(site: SiteSpec, doc: Document, page: String): String? {
+        val current = page.toHttpUrl()
+        val expected = current.encodedPath.trimEnd('/') + "/izle"
+        if (!expected.matches(Regex("/(?:index[.]php/)?watch/[a-z0-9-]+/izle"))) return null
+        return doc.select("main a[href]").asSequence().mapNotNull { current.resolve(it.attr("href")) }
+            .firstOrNull { it.host == current.host && it.encodedPath.trimEnd('/') == expected &&
+                it.query == null && it.fragment == null && site.catalogUrl(it.toString()) != null }
+            ?.toString()
+    }
+
     fun options(site: SiteSpec, doc: Document, ref: ContentRef): List<SourceOption> {
         val rows = mutableListOf<SourceOption>()
         fun add(raw: String, label: String, extractor: String = "", fields: Map<String, String> = emptyMap()) {

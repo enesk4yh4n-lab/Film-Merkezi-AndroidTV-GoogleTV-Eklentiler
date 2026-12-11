@@ -4,17 +4,18 @@
   "name": "P022",
   "minSdk": 23,
   "entryClass": "app.filmmerkezi.addon.BuiltinEntry",
-  "minNetworkPolicyRevision": 1,
+  "minNetworkPolicyRevision": 12,
   "site": {
     "id": "dizipal",
     "name": "Dizipal Orijinal",
-    "base": "https://dizipalorjinal27.com",
+    "base": "https://dizipalorjinal30.com",
     "catalogAliases": [
       "dizipalorjinal19.com",
       "dizipalorjinal24.com",
       "dizipalorjinal25.com",
       "dizipalorjinal26.com",
       "www.dizipalorjinal26.com",
+      "dizipalorjinal27.com",
       "www.dizipalorjinal27.com"
     ],
     "search": "/api/v1/search?q=",

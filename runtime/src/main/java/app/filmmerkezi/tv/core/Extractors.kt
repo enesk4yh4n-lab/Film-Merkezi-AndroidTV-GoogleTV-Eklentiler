@@ -1,6 +1,7 @@
 package app.filmmerkezi.tv.core
 
 import app.filmmerkezi.tv.SiteHttpPolicy
+import app.filmmerkezi.tv.pluginapi.PluginException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withTimeout
 import okhttp3.HttpUrl
@@ -16,6 +17,7 @@ private val liderStreamCallback = Regex(
         """\.then\(\s*function\s*\(\s*(\w+)\s*\)\s*\{\s*if\s*\(\s*\2\.url\s*\)\s*\{\s*""" +
         """(?:\w+\s*=\s*)?new\s+Playerjs\(\s*\{\s*id\s*:\s*["']([A-Za-z0-9_-]{1,64})["'][^{}]{0,2048}?,\s*file\s*:\s*\2\.url\s*[,}]"""
 )
+private const val VIDEOPLAYS_USER_AGENT = "FilmMerkezi-Android/1"
 
 /** Shared native extractors. Only the selected option is resolved; no media preflight. */
 class AddonSourceResolver(private val network:WebTransport,private val youtube:YoutubeResolver=NewPipeYoutube(network)) {
@@ -25,8 +27,10 @@ class AddonSourceResolver(private val network:WebTransport,private val youtube:Y
             val site=Sites.get(option.content.siteId)
             option.copy(content=option.content.copy(pageUrl=site.catalogUrl(option.content.pageUrl)?:option.content.pageUrl),url=site.catalogUrl(option.url)?:option.url)
         }
+
         if(current.extractor=="uxplayer-hls")return@withTimeout resolveUxPlayer(current)
         val site=Sites.get(current.content.siteId)
+        if(current.extractor=="ddizi-parts"&&site.id=="ddizi")return@withTimeout resolveDdiziParts(site,current)
         val sourcePage=current.fields["sourcePage"]?.takeIf{
             EpisodePages.sameEpisodePage(site,current.content.pageUrl,it)
         }?:current.content.pageUrl
@@ -38,6 +42,32 @@ class AddonSourceResolver(private val network:WebTransport,private val youtube:Y
         val caption=current.fields["caption"]?.takeIf{site.catalogUrl(it)!=null&&it.toHttpUrl().encodedPath.endsWith(".srt",true)}
         result.copy(url=SiteAddresses.rebase(result.url,site),referer=SiteAddresses.rebase(result.referer,site),
             subtitles=(result.subtitles+listOfNotNull(caption?.let{Subtitle(it,"Türkçe","tr","srt")})).distinctBy{it.url}.map{it.copy(url=SiteAddresses.rebase(it.url,site))})
+    }
+    private suspend fun resolveDdiziParts(site: SiteSpec, option: SourceOption): ResolvedSource {
+        val canonical = option.content.pageUrl
+        fun pageMatches(requested: String, actual: String) = site.catalogUrl(actual) == requested
+        val first = network.request(WebRequest(canonical, site.base + "/"))
+        if (!pageMatches(canonical, first.url)) throw DataFailure(FailureKind.PARSE, "Bölüm adresi değişti", "episode-parts")
+        val firstDoc = HtmlData.document(first.body, first.url)
+        val pages = DdiziParts.pages(site, firstDoc, canonical)
+            ?: throw DataFailure(FailureKind.PARSE, "Bölümün parça listesi bulunamadı", "episode-parts")
+        val resolved = mutableListOf<ResolvedSource>()
+        for ((index, address) in (listOf(canonical) + pages).withIndex()) {
+            val document = if (index == 0) firstDoc else {
+                val response = network.request(WebRequest(address, canonical))
+                if (!pageMatches(address, response.url)) throw DataFailure(FailureKind.PARSE,
+                    "${index+1}. parça farklı sayfaya yönlendi", "episode-parts")
+                HtmlData.document(response.body, response.url)
+            }
+            val frame = DdiziParts.frame(site, document, address, index + 1)
+            val part = follow(option, frame, address, mutableSetOf(), 0)
+            if (part.type != StreamType.HLS || part.audioStreams.isNotEmpty() || part.variants.isNotEmpty() ||
+                part.expiresAt != null || resolved.any { it.url == part.url }) {
+                throw DataFailure(FailureKind.UNSUPPORTED, "${index+1}. parça sıralı HLS yayınına uygun değil", "episode-parts")
+            }
+            resolved.add(part)
+        }
+        return resolved.first().also { it.followingParts = resolved.drop(1) }
     }
     private suspend fun resolveUxPlayer(option:SourceOption):ResolvedSource {
         if(option.content.siteId!="dizi89")throw DataFailure(FailureKind.UNSUPPORTED,"UXPlayer çözümleyicisi bu site için geçerli değil","uxplayer")
@@ -79,6 +109,13 @@ class AddonSourceResolver(private val network:WebTransport,private val youtube:Y
             subtitles=subtitles.distinctBy{it.url},playbackRequirements=requirements,
             expiresAt=MediaExpiry.fromUrl(u))
     }
+    private suspend fun videoPlaysRequest(request: WebRequest, stage: String): WebResponse = try {
+        network.request(request.copy(headers = request.headers + ("User-Agent" to VIDEOPLAYS_USER_AGENT)))
+    } catch (error: DataFailure) {
+        throw DataFailure(error.kind, error.message, stage, error.httpCode, error)
+    } catch (error: PluginException) {
+        throw PluginException(error.kind, error.message ?: "VideoPlays isteği başarısız", stage, error.httpCode)
+    }
     private suspend fun follow(option:SourceOption,url:String,referer:String,visited:MutableSet<String>,depth:Int):ResolvedSource {
         val site=Sites.get(option.content.siteId)
         return followCurrent(option,SiteAddresses.rebase(url,site),SiteAddresses.rebase(referer,site),visited,depth)
@@ -106,7 +143,8 @@ class AddonSourceResolver(private val network:WebTransport,private val youtube:Y
             trDiziJw -> SiteHttpPolicy.BROWSER_USER_AGENT
             else -> SiteAddresses.userAgent(u)
         }
-        val response=network.request(WebRequest(u.toString(),referer,headers=mapOf("User-Agent" to userAgent)))
+        val request=WebRequest(u.toString(),referer,headers=mapOf("User-Agent" to userAgent))
+        val response=if(u.host=="videoplays.cfd")videoPlaysRequest(request,"videoplays-player") else network.request(request)
         val episodeId=EpisodePages.episodePageKey(site,u.toString())
         if(episodeId!=null&&EpisodePages.episodePageKey(site,response.url)!=episodeId)
             throw DataFailure(FailureKind.PARSE,"Kaynak sayfası başka bir bölüme yönlendi","resolve")
@@ -204,13 +242,13 @@ class AddonSourceResolver(private val network:WebTransport,private val youtube:Y
                 ?:throw DataFailure(FailureKind.PARSE,"VideoPlays video kimliği yok","decode")
             if(u.encodedPath!="/player.html"||HtmlData.document(body,url).getElementById("videojsMedia")==null||!body.contains("API.getVideo(videoId)"))throw DataFailure(FailureKind.PARSE,"VideoPlays ana oynatıcı bulunamadı","decode")
             val api=u.newBuilder().encodedPath("/api/videos/$id").query(null).build()
-            val data=JSONObject(network.request(WebRequest(api.toString(),url)).body)
+            val data=JSONObject(videoPlaysRequest(WebRequest(api.toString(),url),"videoplays-metadata").body)
             if(data.optLong("id").toString()!=id)throw DataFailure(FailureKind.PARSE,"VideoPlays video kimliği eşleşmiyor","decode")
             if(data.string("status")!="completed")throw DataFailure(FailureKind.UNSUPPORTED,"Video henüz hazır değil","decode")
             // The public player sends its actual parent page as embed_referrer.
             // No admin session, settings, ad endpoints or external metadata are used.
             val endpoint=api.newBuilder().addPathSegment("token").addQueryParameter("embed_referrer",referer).build()
-            val token=JSONObject(network.request(WebRequest(endpoint.toString(),url)).body)
+            val token=JSONObject(videoPlaysRequest(WebRequest(endpoint.toString(),url),"videoplays-token").body)
             if(token.optLong("video_id").toString()!=id||token.string("token").isBlank())throw DataFailure(FailureKind.PARSE,"VideoPlays token kimliği eşleşmiyor","decode")
             val media=publicUrl(token.string("playlist_url"))?.toHttpUrl()?:throw DataFailure(FailureKind.PARSE,"VideoPlays playlist adresi yok","decode")
             val storage=publicUrl(token.string("storage_base_url"))?.toHttpUrl()
@@ -220,7 +258,9 @@ class AddonSourceResolver(private val network:WebTransport,private val youtube:Y
                 val label=s.string("lang");val language=when(TextKey.fold(label)){"turkce","turkish","tur"->"tr";"english","ingilizce","eng"->"en";else->label}
                 Subtitle(sub,label,language,if(sub.substringBefore('?').endsWith(".srt"))"srt"else"vtt")
             }
-            return source(option,media.toString(),url,subs,StreamType.HLS,setOf("referer")).copy(expiresAt=token.optLong("expires_in").takeIf{it in 1..86400}?.let{System.currentTimeMillis()+it*1000})
+            return source(option,media.toString(),url,subs,StreamType.HLS,setOf("referer")).copy(
+                userAgent=VIDEOPLAYS_USER_AGENT,
+                expiresAt=token.optLong("expires_in").takeIf{it in 1..86400}?.let{System.currentTimeMillis()+it*1000})
         }
         if((u.host in setOf("vidara.to","gasobni.com")||option.content.siteId=="filmizlebabam"&&u.host=="mxzhxco8dft.com") && u.encodedPath.startsWith("/e/")) {
             val id=u.encodedPath.substringAfterLast('/')
@@ -374,7 +414,7 @@ class AddonSourceResolver(private val network:WebTransport,private val youtube:Y
 
     private suspend fun resolveLiderNestedPlayer(option: SourceOption, frame: HttpUrl, doc: org.jsoup.nodes.Document): ResolvedSource {
         val embeddedHost = "x.ag2m5.cfd"
-        val mediaHost = "qp21.uk-traffic-076.com"
+        val mediaHosts = setOf("qp21.uk-traffic-076.com", "o3zr.uk-traffic-076.com")
         val nested = doc.select("iframe[data-frame-src], iframe[src]").mapNotNull { node ->
             val address = node.attr("data-frame-src").ifBlank { node.attr("src") }
             publicUrl(address,frame.toString())?.toHttpUrl()?.takeIf {
@@ -413,9 +453,9 @@ class AddonSourceResolver(private val network:WebTransport,private val youtube:Y
         if (data.string("error") == "unauthorized") throw DataFailure(FailureKind.ACCESS,"Oynatma sunucusu erişimi reddetti","access")
         val media = publicUrl(data.string("url"))?.toHttpUrl()?.takeIf {
             data.string("error").isBlank() && it.scheme == "https" && it.port == 443 && it.fragment == null &&
-                it.encodedPath.endsWith(".m3u8",true) && (it.host == embeddedHost || it.host == mediaHost && it.encodedPath.startsWith("/hls2/"))
+                it.encodedPath.endsWith(".m3u8",true) && (it.host == embeddedHost || it.host in mediaHosts && it.encodedPath.startsWith("/hls2/"))
         } ?: throw DataFailure(FailureKind.UNSUPPORTED,"PlayerJS doğrulanmış bir HLS adresi sunmadı","decode")
-        val referer = if (media.host == mediaHost) "https://$embeddedHost/" else player.url
+        val referer = if (media.host in mediaHosts) "https://$embeddedHost/" else player.url
         return source(option,media.toString(),referer,type=StreamType.HLS)
     }
 

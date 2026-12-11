@@ -15,6 +15,9 @@ internal class TrackedCatalog(private val site: SiteSpec) {
         private val gomAnime = Regex("""^/anime/([a-z0-9-]+)/sezon-(\d+)/bolum-(\d+)/?$""")
         private val avsarEpisode = Regex("""^/watch/([a-z0-9-]+)/s(\d+)e(\d+)/?$""")
         private val trEpisode = Regex("""^/([a-z0-9-]+?)(?:-(\d+)-sezon)?-(\d+)-bolum(?:-[a-z0-9-]+)?/?$""")
+        private val trDatedPost = Regex("""^/([a-z0-9-]+)-(\d{1,2})-([a-z]+)-(20\d{2})-izle$""")
+        private val trMonths = listOf("ocak", "subat", "mart", "nisan", "mayis", "haziran",
+            "temmuz", "agustos", "eylul", "ekim", "kasim", "aralik")
         private val yearPattern = Regex("""\b((?:18|19|20)\d{2})\b""")
     }
 
@@ -118,6 +121,38 @@ internal class TrackedCatalog(private val site: SiteSpec) {
             .replace(Regex("""(?:\s+(?:son bölüm|izle|hd))+$""", RegexOption.IGNORE_CASE), "")
     )
 
+    private fun trArchiveStem(path: String) = path.substringAfterLast('/')
+        .replace(Regex("-son-bolum-izle(?:-\\d+)?$", RegexOption.IGNORE_CASE), "")
+        .replace(Regex("-izle(?:-\\d+)?$", RegexOption.IGNORE_CASE), "")
+
+    fun datedTrArchive(body: String, page: String): CatalogPage {
+        HtmlData.verify(body)
+        val archivePath = path(page)
+        if (!archivePath.matches(Regex("""^/diziler/[a-z0-9-]+$"""))) return CatalogPage(emptyList())
+        val doc = HtmlData.document(body, page)
+        val canonical = site.catalogUrl(doc.selectFirst("link[rel=canonical]")?.attr("href").orEmpty(), page)
+        if (canonical == null || path(canonical) != archivePath)
+            throw DataFailure(FailureKind.PARSE, "Tarihli arşiv adresi eşleşmedi", "episodes")
+        val title = seriesTitle(doc.selectFirst("#content h1, main h1")?.text().orEmpty())
+        val parent = ContentRef(site.id, page, ContentKind.SERIES)
+        val stem = trArchiveStem(archivePath)
+        val scope = doc.selectFirst("#content, main") ?: return CatalogPage(emptyList())
+        val dated = scope.select("a[href]").mapNotNull { link ->
+            if (link.closest("header,footer,nav,aside") != null) return@mapNotNull null
+            val address = site.catalogUrl(link.attr("href"), page) ?: return@mapNotNull null
+            if (address.toHttpUrl().query != null) return@mapNotNull null
+            val match = trDatedPost.matchEntire(path(address)) ?: return@mapNotNull null
+            val (postStem, day, month, year) = match.destructured
+            if (postStem != stem) return@mapNotNull null
+            val date = runCatching { java.time.LocalDate.of(year.toInt(), trMonths.indexOf(month) + 1, day.toInt()) }
+                .getOrNull() ?: return@mapNotNull null
+            val label = date.format(java.time.format.DateTimeFormatter.ofPattern("d MMMM uuuu", java.util.Locale.forLanguageTag("tr-TR")))
+            date to Card(ContentRef(site.id, address, ContentKind.EPISODE), listOf(title, label)
+                .filter(String::isNotBlank).joinToString(" · "), seriesRef = parent)
+        }
+        return CatalogPage(dated.sortedByDescending { it.first }.map { it.second }.distinctBy { it.ref.id }.take(80))
+    }
+
     private fun search19(body: String, url: String): CatalogPage {
         val data = JSONObject(body).optJSONArray("data")
             ?: throw DataFailure(FailureKind.PARSE, "Arama sonuçları okunamadı", "search")
@@ -179,7 +214,8 @@ internal class TrackedCatalog(private val site: SiteSpec) {
             }.singleOrNull()
         if (schema == null && (heading.isBlank() && seed.ref.kind != ContentKind.EPISODE || bound == null && site.id in setOf("p017", "p018", "p019")))
             throw DataFailure(FailureKind.PARSE, "İçerik sayfasının ana bilgisi bulunamadı", "detail")
-        val title = TextKey.title(schema?.string("name").orEmpty().substringBefore(" | ").ifBlank { heading }.ifBlank { seed.title })
+        val label = schema?.string("name").orEmpty().substringBefore(" | ").ifBlank { heading }.ifBlank { seed.title }
+        val title = if (site.id == "p012" && seed.ref.kind == ContentKind.SERIES) seriesTitle(label) else TextKey.title(label)
         val original = schema?.let { jsonNames(it.opt("alternateName")).firstOrNull() }.orEmpty()
             .ifBlank { text(doc, ".nf3-original-title, .movie-original-title") }.ifBlank { seed.originalTitle }
         val released = schema?.let {
@@ -266,9 +302,7 @@ internal class TrackedCatalog(private val site: SiteSpec) {
             // TRDizi archive URLs use names such as
             // /diziler/alti-ustu-istanbul-son-bolum-izle-18/, while episode URLs
             // use the shorter /alti-ustu-istanbul-24-bolum-.../ stem.
-            val archiveStem = parentPath.substringAfterLast('/')
-                .replace(Regex("-son-bolum-izle(?:-\\d+)?$", RegexOption.IGNORE_CASE), "")
-                .replace(Regex("-izle(?:-\\d+)?$", RegexOption.IGNORE_CASE), "")
+            val archiveStem = trArchiveStem(parentPath)
             if (slug != archiveStem) return@mapNotNull null
         } else if (slug.removeSuffix("-izle") != parentPath.substringAfterLast('/').removeSuffix("-izle")) {
             return@mapNotNull null

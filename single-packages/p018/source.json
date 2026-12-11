@@ -15,6 +15,13 @@
     "year": ".movie-year,.year",
     "episodeSelector": ".episode-grid .episode-card a.episode-info[href]",
     "base": "https://liderfilmizle.vip",
+    "browserPlaybackOrigin": "https://liderfilmizle.vip",
+    "embeddedPlayback": {
+      "profile": "interactive-episode-hls-v1",
+      "commonNetwork": true,
+      "mediaPathPrefix": "/hls2/",
+      "playlistQuery": "t"
+    },
     "id": "p018",
     "name": "LiderFilm"
   }

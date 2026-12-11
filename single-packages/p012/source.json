@@ -6,6 +6,7 @@
   "entryClass": "app.filmmerkezi.addon.BuiltinEntry",
   "minNetworkPolicyRevision": 1,
   "site": {
+    "episodeNumbering": "mixed",
     "search": "/?s=",
     "list": "/tum-bolumler/",
     "seriesPath": "/tum-bolumler/",

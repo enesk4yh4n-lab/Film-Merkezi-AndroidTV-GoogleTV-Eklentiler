@@ -7,3 +7,6 @@ packages/** -text
 filmmerkezi-android-repository.json -text
 filmmerkezi-android-repository.sig -text
 network-policy/** -text
+v3/** -text
+iptv/** -text
+*.zip binary

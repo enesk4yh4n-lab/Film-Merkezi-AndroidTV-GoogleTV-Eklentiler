@@ -1,0 +1,7 @@
+{
+  "mediaPathPrefix": "/cdn/manifest/video/",
+  "episodeNumbering": "continuous",
+  "entryPath": "/player/x7tmt.html",
+  "queryKeys": ["video", "embedder"],
+  "scriptFile": "prepare-v3.js"
+}

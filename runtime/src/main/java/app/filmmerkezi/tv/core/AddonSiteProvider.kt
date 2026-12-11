@@ -24,6 +24,14 @@ class AddonSiteProvider(private val template:SiteSpec,private val network:WebTra
     private data class HdfdSearchToken(val value:String,val signature:String,val expiresAtMs:Long)
     private val hdfdTokenMutex=Mutex()
     @Volatile private var hdfdSearchToken:HdfdSearchToken?=null
+    private val izle7IndexMutex=Mutex()
+    @Volatile private var izle7Index:Pair<Long,CatalogPage>?=null
+    private suspend fun izle7SeriesIndex():CatalogPage=izle7IndexMutex.withLock {
+        izle7Index?.takeIf{System.currentTimeMillis()-it.first<10*60*1000L}?.let{return@withLock it.second}
+        val value=listRequest(WebRequest(site.base+"/kanal7/diziler",site.base+"/"))
+        if(value.cards.isEmpty())throw DataFailure(FailureKind.PARSE,"P024 dizi indeksi boş","catalog")
+        value.also{izle7Index=System.currentTimeMillis() to it}
+    }
     private suspend fun fetch(request:WebRequest):WebResponse {
         val url=site.catalogUrl(request.url)?:throw DataFailure(FailureKind.PARSE,"Site dışı katalog adresi","request")
         val headers=if(site.id=="hdfilmcehennemi")mapOf("Accept" to "application/json, text/html","X-Requested-With" to "fetch")+request.headers else request.headers
@@ -37,6 +45,11 @@ class AddonSiteProvider(private val template:SiteSpec,private val network:WebTra
         addressChanged()
         val q=TextKey.clean(query)
         if(q.length !in 1..100)throw DataFailure(FailureKind.PARSE,"Arama 1–100 karakter olmalı","search")
+        if(site.id=="izle7") {
+            if(next!=null)throw DataFailure(FailureKind.PARSE,"P024 arama devam adresi geçersiz","pagination")
+            val words=TextKey.fold(q).split(' ').filter(String::isNotBlank)
+            return CatalogPage(izle7SeriesIndex().cards.filter{card->words.all{TextKey.fold(card.title).contains(it)}})
+        }
         if(site.id=="hdfilmdelisi")return searchHdfd(q,next)
         val url=next?.also{validateCursor(it)}?.url?:when(site.id) {
             "dizibox"->site.base+"/"
@@ -92,10 +105,17 @@ class AddonSiteProvider(private val template:SiteSpec,private val network:WebTra
     }
     override suspend fun browse(kind:ContentKind,next:PageCursor?):CatalogPage {
         addressChanged()
+        if(site.id=="izle7"&&kind==ContentKind.SERIES&&next==null)return izle7SeriesIndex()
         if(kind==ContentKind.EPISODE)throw DataFailure(FailureKind.PARSE,"Bölümleri dizi detayından alın","browse")
         if(kind==ContentKind.SERIES && site.seriesPath==null)return CatalogPage(emptyList())
         if(kind==ContentKind.MOVIE && !site.supports(kind))return CatalogPage(emptyList())
         val url=next?.also{validateCursor(it)}?.url?:site.base+(if(kind==ContentKind.SERIES)site.seriesPath?:site.list else site.list)
+        if (site.id == "p012" && kind == ContentKind.SERIES && next?.page == 1 && url.toHttpUrl().encodedPath.matches(Regex("""^/diziler/[a-z0-9-]+/?$"""))) {
+            val response = fetch(WebRequest(url, site.base + "/"))
+            if (response.url.toHttpUrl().encodedPath.trimEnd('/') != url.toHttpUrl().encodedPath.trimEnd('/'))
+                throw DataFailure(FailureKind.PARSE, "Tarihli arşiv başka bir adrese yönlendi", "episodes")
+            return withContext(parsing) { AdultContent.listing(response.body, TrackedCatalog(site).datedTrArchive(response.body, response.url), site) }
+        }
         if(kind==ContentKind.SERIES && site.id in setOf("ddizi","fixfullfilmizle","lovefilmizle")){
             val response=fetch(WebRequest(url,site.base+"/"))
             return withContext(parsing){parser.seriesIndex(response.body,url,next?.fields?.get("indexOffset")?.toIntOrNull()?:0)}
@@ -198,7 +218,7 @@ class AddonSiteProvider(private val template:SiteSpec,private val network:WebTra
         val episodeId=EpisodePages.episodePageKey(site,requested)
         val resolved=when {
             episodeId!=null -> {
-                if(EpisodePages.episodePageKey(site,response.url)!=episodeId)
+                if(!EpisodePages.sameEpisodePage(site,requested,response.url))
                     throw DataFailure(FailureKind.PARSE,"Yanıt başka bir bölüme yönlendi","detail")
                 current.copy(ref=current.ref.copy(pageUrl=response.url))
             }
@@ -223,6 +243,23 @@ class AddonSiteProvider(private val template:SiteSpec,private val network:WebTra
             value=value.copy(card=value.card.copy(ref=stable),options=value.options.map{
                 it.copy(content=stable,fields=it.fields+("sourcePage" to resolved.ref.pageUrl))
             })
+        }
+        if(site.id=="p017"&&value.card.ref.kind==ContentKind.MOVIE&&value.options.isEmpty()){
+            val playerPage=withContext(parsing){
+                TrackedSources.avsarFilmPlayerPage(site,HtmlData.document(response.body,response.url),response.url)
+            }
+            if(playerPage!=null){
+                val player=try{fetch(WebRequest(playerPage,response.url))}catch(e:DataFailure){
+                    return@withLock value.copy(options=listOf(SourceOption(value.card.ref.id+"|youtube",value.card.ref,
+                        "YouTube",playerPage,state=OptionState.ACCESS_REQUIRED,reason=e.message)))
+                }
+                if(player.url.toHttpUrl().encodedPath.trimEnd('/')==playerPage.toHttpUrl().encodedPath.trimEnd('/')){
+                    val options=withContext(parsing){
+                        TrackedSources.options(site,HtmlData.document(player.body,player.url),value.card.ref)
+                    }
+                    value=value.copy(options=options)
+                }
+            }
         }
         if(site.id=="p018"&&value.card.ref.kind==ContentKind.SERIES){
             value=value.copy(episodePages=withContext(parsing){
@@ -291,6 +328,6 @@ class AddonSiteProvider(private val template:SiteSpec,private val network:WebTra
         }}catch(e:TimeoutCancellationException){throw DataFailure(FailureKind.TIMEOUT,"Bölüm listesinin tamamı zamanında alınamadı","episodes",cause=e)}
         return out.distinctBy{"${it.number.season}:${it.number.number}"}.sortedWith(compareBy({it.number.season},{it.number.number}))
     }
-    fun trim(){synchronized(detailCacheLock){trimGeneration++;lastDetail=null};hdfdSearchToken=null}
+    fun trim(){synchronized(detailCacheLock){trimGeneration++;lastDetail=null};hdfdSearchToken=null;izle7Index=null}
 }
 

@@ -21,7 +21,7 @@ object EpisodePages {
         if(site.id=="ddizi")return ddiziEpisodeId(site,address)
         if(site.id!="p012")return null
         val path=site.catalogUrl(address)?.toHttpUrl()?.encodedPath?:return null
-        return Regex("""^/([a-z0-9-]+-\d+-bolum)-izle-(?:full-tek-parca|\d+)/?$""")
+        return Regex("""^/([a-z0-9-]+-\d+-bolum)(?:-izle-(?:full-tek-parca|\d+)|-full-izle-tek-parca)/?$""")
             .matchEntire(path)?.groupValues?.get(1)
     }
     fun ddiziNamedEpisodeKey(site:SiteSpec,address:String):String? {
@@ -44,6 +44,7 @@ object EpisodePages {
             else archive(a.encodedPath)==archive(b.encodedPath)
     }
     fun links(site:SiteSpec,d:Document,parent:Card,page:String):List<String> {
+        if(site.id=="izle7")return Izle7Catalog.episodePages(site,d,parent,page)
         val urls=linkedSetOf<String>()
         for(a in d.select("#seasons-list a[href], a[href*=\"?sezon=\"], a[href*=\"&sezon=\"], .pagination a[href], .wp-pagenavi a[href], a[rel=next]")){
             val url=site.catalogUrl(a.attr("href"),page)?:continue

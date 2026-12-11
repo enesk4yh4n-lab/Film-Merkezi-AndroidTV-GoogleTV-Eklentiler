@@ -1,0 +1,28 @@
+{
+  "id": "p024",
+  "type": "site",
+  "name": "P024",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.BuiltinEntry",
+  "minNetworkPolicyRevision": 8,
+  "site": {
+    "id": "izle7",
+    "name": "P024",
+    "base": "https://www.izle7.com",
+    "search": "/arama?q=",
+    "list": "/kanal7/diziler",
+    "seriesPath": "/kanal7/diziler",
+    "cards": "main a.category-item[href]",
+    "title": ".category-item-title",
+    "detailTitle": "main h1",
+    "description": ".detail-info",
+    "episodeSelector": ".episode-list-item[href], .pagination a[href]",
+    "contentPattern": "^/kanal7/(?:diziler|kategori/[a-z0-9-]+|izle-[0-9]+-[a-z0-9-]+\\.html)$",
+    "browserPlaybackOrigin": "https://geo.dailymotion.com",
+    "embeddedPlayback": {
+      "profile": "dailymotion-hls-v1",
+      "mediaPathPrefix": "/cdn/manifest/video/",
+      "commonNetwork": true
+    }
+  }
+}

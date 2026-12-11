@@ -1,0 +1,18 @@
+{
+  "id": "p025",
+  "type": "site",
+  "name": "P025",
+  "minSdk": 23,
+  "minNetworkPolicyRevision": 15,
+  "site": {
+    "id": "p025",
+    "name": "P025",
+    "base": "https://sinetopya.com",
+    "search": "/club/api/ara-onerileri?q=",
+    "list": "/club",
+    "seriesPath": "/club/api/ucretsiz-satir",
+    "cards": "main a[href]",
+    "title": "h2, h3",
+    "contentPattern": "^/club/(?:film/[0-9]+-[a-z0-9-]+|dizi/[0-9]+-[a-z0-9-]+(?:/sezon/[0-9]+(?:/bolum/[0-9]+)?)?|listeler/[0-9]+-[a-z0-9-]+|koleksiyon/[a-z0-9-]+)/?$"
+  }
+}

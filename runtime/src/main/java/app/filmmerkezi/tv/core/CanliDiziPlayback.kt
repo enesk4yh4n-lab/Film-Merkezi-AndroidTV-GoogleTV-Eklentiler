@@ -7,10 +7,12 @@ import org.jsoup.nodes.Element
 
 internal object CanliDiziPlayback {
     private val watchPath = Regex("^/[a-z0-9-]+\\.html$")
+    private val numberedHdSuffix = Regex("(-[0-9]+-bolum-izle)-hd\\.html$")
     private val alternate = Regex("/(?:[2-9]|[1-9]\\d+)$")
     private val embedId = Regex("[a-f0-9]{32}", RegexOption.IGNORE_CASE)
     private val marker = Regex("""\bFirePlayer\(\s*""")
     private val sitePlayerPath = Regex("/img/player/[A-Za-z0-9_-]{8,64}")
+    private val currentPlayerPath = Regex("/player/video/[a-fA-F0-9]{32}")
     private const val youtubeFramePath = "/wp-content/plugins/wp-fastest-cache-premium/pro/templates/youtube.html"
     private const val removedVideoPath = "/img/telif.php"
 
@@ -38,7 +40,10 @@ internal object CanliDiziPlayback {
         val (doc, content) = CanliDiziCatalog(site).main(response.body, response.url)
         val actual = site.catalogUrl(response.url)?.toHttpUrl() ?: invalid()
         val canonical = site.catalogUrl(doc.selectFirst("link[rel=canonical]")?.attr("href").orEmpty(), response.url)?.toHttpUrl() ?: invalid()
-        if (canonical.encodedPath.trimEnd('/') !in setOf(requested.encodedPath, page.encodedPath.trimEnd('/')) ||
+        val declaredPath = canonical.encodedPath.trimEnd('/')
+        val canonicalMatches = declaredPath == requested.encodedPath || declaredPath == page.encodedPath.trimEnd('/') ||
+            option.content.kind == ContentKind.EPISODE && sameEpisodePost(canonical, requested)
+        if (!canonicalMatches ||
             actual.encodedPath.trimEnd('/') != page.encodedPath.trimEnd('/')) invalid()
         val video = content.selectFirst(".inepisode .video video source[src], .inepisode .video video[src]")
         if (video != null) return media(option, video.attr("src"), response.url, emptyList(), false)
@@ -55,6 +60,9 @@ internal object CanliDiziPlayback {
             }
             if (sitePlayerPath.matches(embed.encodedPath) && embed.query == null && embed.fragment == null) {
                 return sitePlayer(option, actual, embed, network)
+            }
+            if (currentPlayerPath.matches(embed.encodedPath) && embed.query == null && embed.fragment == null) {
+                return currentSitePlayer(option, actual, embed, network, youtube)
             }
         }
         val id = embed.encodedPath.trimEnd('/').substringAfterLast('/')
@@ -116,6 +124,69 @@ internal object CanliDiziPlayback {
 
     private fun sameOrigin(page: HttpUrl, embed: HttpUrl): Boolean =
         page.scheme == embed.scheme && page.host == embed.host && page.port == embed.port
+
+    internal fun sameEpisodePost(first: HttpUrl, second: HttpUrl): Boolean {
+        if (!sameOrigin(first, second) || first.query != null || second.query != null) return false
+        return numberedHdSuffix.replace(first.encodedPath, "$1.html") ==
+            numberedHdSuffix.replace(second.encodedPath, "$1.html")
+    }
+
+    private suspend fun currentSitePlayer(option: SourceOption, page: HttpUrl, embed: HttpUrl,
+        network: WebTransport, youtube: YoutubeResolver): ResolvedSource {
+        val response = network.request(WebRequest(embed.toString(), page.toString()))
+        if (response.url.toHttpUrl() != embed) invalid()
+        HtmlData.verify(response.body)
+        val doc = HtmlData.document(response.body, response.url)
+        if (doc.getElementById("player") == null) unsupported("CanlıDizi oynatıcısı bulunamadı")
+        val script = doc.select("script:not([src])").map { it.data() }.singleOrNull {
+            it.contains("})(_d, _k)") && it.contains("desktopSources") && it.contains("JSON.parse(out)")
+        } ?: unsupported("CanlıDizi kaynak bildirimi bulunamadı")
+        val key = (Literals.after(script, """\bvar\s+_k\s*=\s*""") as? String)
+            ?.takeIf { it.length in 1..128 && it.all { ch -> ch.code in 33..126 } }
+            ?: unsupported("CanlıDizi kaynak bildirimi okunamadı")
+        val encoded = (Literals.after(script, """\bvar\s+_d\s*=\s*""") as? String)
+            ?.takeIf { it.length in 4..65536 } ?: unsupported("CanlıDizi kaynak bildirimi okunamadı")
+        val data = try {
+            val bytes = Literals.base64(encoded)
+            JSONObject(buildString(bytes.size) {
+                bytes.forEachIndexed { index, byte -> append(((byte.toInt() and 255) xor key[index % key.length].code).toChar()) }
+            })
+        } catch (e: Exception) {
+            throw DataFailure(FailureKind.PARSE, "CanlıDizi kaynak bildirimi okunamadı", "resolve", cause = e)
+        }
+        val sources = (data.optJSONArray("d")?.values().orEmpty() + data.optJSONArray("m")?.values().orEmpty())
+            .filterIsInstance<JSONObject>().take(40)
+        val candidate = sources.asSequence().flatMap { row ->
+            sequenceOf(row) + row.optJSONArray("sources")?.values().orEmpty().asSequence().filterIsInstance<JSONObject>()
+        }.firstNotNullOfOrNull { row ->
+            val address = publicUrl(row.optString("file"), response.url) ?: return@firstNotNullOfOrNull null
+            val type = when (row.optString("type").lowercase()) {
+                "hls", "application/vnd.apple.mpegurl" -> StreamType.HLS
+                "mp4", "video/mp4" -> StreamType.MP4
+                "iframe" -> null
+                else -> mimeType(address)
+            }
+            if (type == null || row.has("drm")) null else address to type
+        }
+        if (candidate == null) {
+            val frames = sources.asSequence().filter { it.optString("type") == "iframe" }
+                .mapNotNull { publicUrl(it.optString("file"), response.url)?.toHttpUrl() }
+                .filter { it.scheme == "https" && it.port == 443 }.distinct().toList()
+            val youtubeFrame = frames.firstNotNullOfOrNull { frame ->
+                YoutubeLinks.videoId(frame.toString())?.let { "https://www.youtube.com/embed/$it" }
+                    ?: if (sameOrigin(embed, frame) && frame.encodedPath == youtubeFramePath && frame.query == null) {
+                        val target = "https://www.youtube.com/embed/${frame.fragment.orEmpty().substringBefore('?')}"
+                        target.takeIf { YoutubeLinks.videoId(it) != null }
+                    } else null
+            }
+            if (youtubeFrame != null) return youtube.resolve(option, youtubeFrame)
+            if (frames.any { sameOrigin(embed, it) && it.encodedPath == removedVideoPath }) removed()
+            unsupported("CanlıDizi oynatılabilir medya bildirmedi")
+        }
+        val sendsReferer = doc.selectFirst("meta[name=referrer][content=no-referrer]") == null
+        val captions = tracks(JSONObject().put("tracks", data.optJSONArray("t")), response.url)
+        return media(option, candidate.first, response.url, captions, false, candidate.second, sendsReferer)
+    }
 
     private suspend fun sitePlayer(option: SourceOption, page: HttpUrl, embed: HttpUrl, network: WebTransport): ResolvedSource {
         val response = network.request(WebRequest(embed.toString(), page.toString()))

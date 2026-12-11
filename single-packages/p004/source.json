@@ -8,7 +8,8 @@
   "site": {
     "id": "filmcibaba",
     "name": "P004 · Filmci Baba",
-    "base": "https://filmizle.ink",
+    "base": "https://filmizleme.click",
+    "catalogAliases": ["filmizle.ink"],
     "search": "/?s=",
     "list": "/Kategori/en-populer-filmler/",
     "cards": "a.v100-card, .custom-card-wrapper, .v50-card",
@@ -18,7 +19,7 @@
     "year": ".movie-release",
     "imdb": ".v100-imdb-tag, .v50-imdb-tag",
     "seriesPath": "/Kategori/dizi-izle/",
-    "contentPattern": "^/[a-z0-9-]+(?:\\.htmls)?/(?:[1-9]\\d*/)?$",
+    "contentPattern": "^/[a-z0-9-]+(?:\\.htmls{1,2})?/(?:[1-9]\\d*/)?$",
     "catalogSections": {
       "ANIMATION": [
         {

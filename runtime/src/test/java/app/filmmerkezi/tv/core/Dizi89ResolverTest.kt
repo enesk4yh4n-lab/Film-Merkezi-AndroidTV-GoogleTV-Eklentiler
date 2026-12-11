@@ -1,4 +1,4 @@
-﻿package app.filmmerkezi.tv.core
+package app.filmmerkezi.tv.core
 
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
@@ -67,5 +67,22 @@ class Dizi89ResolverTest {
             val html="""<main><h1>Episode</h1></main><script type="application/ld+json">{"@type":"TVEpisode","name":"Episode","url":"$page","episodeNumber":1,"partOfSeries":{"url":"https://dizi89.life/dizi/${pair.first}"},"partOfSeason":{"seasonNumber":${pair.second}}}</script>"""
             assertThrows(DataFailure::class.java){Dizi89Catalog.detail(site,html,Card(option.content,"Episode"))}
         }
+    }
+    @Test fun encryptedEnvelopeResolvesOfflineWithoutLiveSiteOrScripts()=runBlocking {
+        setup()
+        val password="fixture-password-123";val salt="salt1234".toByteArray()
+        var material=byteArrayOf();var previous=byteArrayOf()
+        while(material.size<48){previous=java.security.MessageDigest.getInstance("MD5").digest(previous+password.toByteArray()+salt);material+=previous}
+        val cipher=javax.crypto.Cipher.getInstance("AES/CBC/PKCS5Padding").apply {
+            init(javax.crypto.Cipher.ENCRYPT_MODE,javax.crypto.spec.SecretKeySpec(material.copyOfRange(0,32),"AES"),javax.crypto.spec.IvParameterSpec(material.copyOfRange(32,48)))
+        }
+        val encrypted=java.util.Base64.getEncoder().encodeToString("Salted__".toByteArray()+salt+cipher.doFinal(config(path="/$id/master.m3u8?remove-me").toByteArray()))
+        fun encode(s:String)=java.util.Base64.getEncoder().encodeToString(s.toByteArray()).reversed()
+        val envelope="""var decode=function(s){return atob(s.split('').reverse().join(''))};
+            var marker=["?remove","-me"].join(''); var ciphertext=decode("${encode(encrypted)}");
+            var password=decode("${encode(password)}"); var replacement=decode(""); document.write(result);"""
+        val result=resolver(envelope).resolve(option)
+        assertEquals("https://cdn5.makesomthingup.click/$id/master.m3u8",result.url)
+        assertEquals(player,result.referer)
     }
 }

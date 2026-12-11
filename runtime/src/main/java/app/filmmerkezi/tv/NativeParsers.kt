@@ -26,7 +26,14 @@ object NativeParsers {
         if (s.isEmpty() || Regex("^(javascript|data|blob|file):", RegexOption.IGNORE_CASE).containsMatchIn(s)) ""
         else URI(base).resolve(s.replace(" ", "%20")).normalize().toASCIIString().substringBefore('#').let { if (it.startsWith("https://") || it.startsWith("http://")) it else "" }
     } catch (_: Exception) { "" }
-    private fun safe(v: String?, page: String = "$FILM/"): String = url(v, page).let { s -> try { val u = URI(s); if ("${u.scheme}://${u.rawAuthority}" == FILM && u.userInfo == null) s else "" } catch (_: Exception) { "" } }
+    private fun safe(v: String?, page: String): String = url(v, page).let { s ->
+        try {
+            val origin = URI(page)
+            val link = URI(s)
+            s.takeIf { origin.scheme == "https" && origin.host != null && origin.userInfo == null &&
+                link.scheme == origin.scheme && link.rawAuthority == origin.rawAuthority && link.userInfo == null }.orEmpty()
+        } catch (_: Exception) { "" }
+    }
     private fun hdfUrl(v: String?, page: String) = url(v, page).let { if (Regex("^https://(www\\.)?hdfilmcehennemi\\.nl/", RegexOption.IGNORE_CASE).containsMatchIn(it)) it else "" }
     private fun number(v: String): Any? = Regex("\\d+(?:[.,]\\d+)?").find(v)?.value?.replace(',', '.')?.toDoubleOrNull()
     private fun nullable(v: Any?) = v ?: JSONObject.NULL
@@ -116,12 +123,13 @@ object NativeParsers {
         if (u.isNotEmpty() && sort != null && !u.contains(Regex("[?&]sort="))) u += (if (u.contains('?')) "&" else "?") + "sort=$sort"
         return objectOf("cards" to filmCards(d, page, hint), "next" to if (u.isNotEmpty() && u != page) objectOf("kind" to "url", "url" to u) else null, "options" to JSONObject())
     }
-    private fun filmHome(body: String): JSONObject {
-        val d = envelope(body).doc; val cards = filmCards(d, "$FILM/", null).objects(); val genres = JSONArray(); val seen = HashSet<String>()
-        d.select("a.v100-view-all").forEach { a -> val u = safe(a.attr("href")); if (u.contains("/Kategori/tur/") && seen.add(u)) genres.put(objectOf("value" to u, "label" to text(a.parent(), "h3").ifEmpty { text(a) })) }
+    private fun filmHome(body: String, page: String): JSONObject {
+        val d = envelope(body).doc; val cards = filmCards(d, page, null).objects(); val genres = JSONArray(); val seen = HashSet<String>()
+        d.select("a.v100-view-all").forEach { a -> val u = safe(a.attr("href"), page); if (u.contains("/Kategori/tur/") && seen.add(u)) genres.put(objectOf("value" to u, "label" to text(a.parent(), "h3").ifEmpty { text(a) })) }
         check(cards.isNotEmpty()) { "Filmizle katalog biçimi tanınamadı." }
+        val popular = safe("/Kategori/en-populer-filmler/", page)
         return objectOf("hero" to cards[0], "movies" to arr(cards.filter { it.optString("type") == "movie" }.take(30)), "series" to arr(cards.filter { it.optString("type") == "series" }.take(18)), "genres" to genres,
-            "links" to objectOf("new" to "$FILM/Kategori/en-populer-filmler/", "recommended" to "$FILM/Kategori/en-populer-filmler/?sort=views", "rated" to "$FILM/Kategori/en-populer-filmler/?sort=imdb", "liked" to "$FILM/Kategori/en-populer-filmler/?sort=comments"))
+            "links" to objectOf("new" to popular, "recommended" to "$popular?sort=views", "rated" to "$popular?sort=imdb", "liked" to "$popular?sort=comments"))
     }
     private fun filmDetail(body: String, card: JSONObject): JSONObject {
         val page = card.getString("pageUrl"); val d = envelope(body).doc
@@ -216,7 +224,7 @@ object NativeParsers {
         val a = request.getJSONArray("args"); val body = a.getString(0)
         return when (request.getString("site") + ":" + request.getString("method")) {
             "filmizle:list" -> filmList(body, a.getString(1), if (a.length() > 2 && !a.isNull(2)) a.getString(2) else null)
-            "filmizle:home" -> filmHome(body)
+            "filmizle:home" -> filmHome(body, a.optString(1, "$FILM/"))
             "filmizle:detail" -> filmDetail(body, a.getJSONObject(1))
             "hdf:list" -> hdfList(body, a.getString(1), a.optJSONObject(2))
             "hdf:home" -> hdfHome(body, a.getString(1))

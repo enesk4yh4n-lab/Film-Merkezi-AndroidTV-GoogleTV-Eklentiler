@@ -122,7 +122,11 @@ internal class CanliDiziCatalog(private val site: SiteSpec) {
                 ?.text()?.trimStart(' ', ',').orEmpty()
             return Detail(card, description, genres, tags(metadata(info, "oyuncular")), episodes = episodes)
         }
-        if (ref.kind !in setOf(ContentKind.EPISODE, ContentKind.MOVIE) || postAddress(canonical, url) != ref.pageUrl) mismatch()
+        val declared = postAddress(canonical, url) ?: mismatch()
+        val actual = postAddress(url, url) ?: mismatch()
+        fun samePost(address: String): Boolean = address == ref.pageUrl || ref.kind == ContentKind.EPISODE &&
+            CanliDiziPlayback.sameEpisodePost(address.toHttpUrl(), ref.pageUrl.toHttpUrl())
+        if (ref.kind !in setOf(ContentKind.EPISODE, ContentKind.MOVIE) || !samePost(declared) || !samePost(actual)) mismatch()
         val base = ref.pageUrl.toHttpUrl()
         if (episodePath.containsMatchIn(base.encodedPath) != (ref.kind == ContentKind.EPISODE)) mismatch()
         val parent = scope.select(".infocontent a[rel~=category][href], a[rel~=category][href]").firstNotNullOfOrNull {
@@ -137,7 +141,8 @@ internal class CanliDiziCatalog(private val site: SiteSpec) {
             yearHint = titleYear.find(doc.title())?.groupValues?.get(1)?.toIntOrNull().takeIf { ref.kind == ContentKind.MOVIE } ?: seed.yearHint)
         val description = scope.selectFirst(".inepisode .entry-content, .inepisode .desc, .inepisode .description")?.text().orEmpty()
             .ifBlank { doc.selectFirst("meta[name=description]")?.attr("content").orEmpty() }
-        return Detail(card, description, options = CanliDiziPlayback.options(site, scope, ref, url))
+        // Preserve the library ID while binding alternates to the page actually served.
+        return Detail(card, description, options = CanliDiziPlayback.options(site, scope, ref.copy(pageUrl = actual), url))
     }
 
     fun explicitEpisode(label: String): EpisodeNumber? = number(label)?.takeIf { it.second }?.first

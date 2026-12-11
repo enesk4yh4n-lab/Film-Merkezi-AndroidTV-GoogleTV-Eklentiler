@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 7,
+  "revision": 20,
   "rules": [
     {
       "id": "network-001",
@@ -1764,6 +1764,227 @@
       "uses": [
         "media",
         "subtitle"
+      ]
+    },
+    {
+      "id": "network-128",
+      "host": "izle7.com",
+      "match": "subdomains",
+      "uses": [
+        "site",
+        "api"
+      ]
+    },
+    {
+      "id": "network-129",
+      "host": "haber7.net",
+      "match": "subdomains",
+      "uses": [
+        "image"
+      ]
+    },
+    {
+      "id": "network-130",
+      "host": "dailymotion.com",
+      "match": "subdomains",
+      "uses": [
+        "player",
+        "script",
+        "api",
+        "media"
+      ]
+    },
+    {
+      "id": "network-131",
+      "host": "dmcdn.net",
+      "match": "subdomains",
+      "uses": [
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "youtube-metadata-api",
+      "host": "youtubei.googleapis.com",
+      "match": "exact",
+      "uses": [
+        "api"
+      ]
+    },
+    {
+      "id": "p004-catalog-origin",
+      "host": "filmizleme.click",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "api",
+        "player"
+      ]
+    },
+    {
+      "id": "p011-rapidvid-cdnimgs",
+      "host": "s{n}.cdnimgs9087.shop",
+      "match": "numbered",
+      "uses": [
+        "media"
+      ]
+    },
+    {
+      "id": "p011-rapidvid-static",
+      "host": "s{n}.static6737.shop",
+      "match": "numbered",
+      "uses": [
+        "media"
+      ]
+    },
+    {
+      "id": "vidmoly-vmptp-media",
+      "host": "vmptp.online",
+      "match": "subdomains",
+      "uses": [
+        "media"
+      ]
+    },
+    {
+      "id": "p020-hlszone-media",
+      "host": "bplayer{n}.site",
+      "match": "numbered",
+      "uses": [
+        "media"
+      ]
+    },
+    {
+      "id": "p022-catalog-origin",
+      "host": "dizipalorjinal30.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "api",
+        "image",
+        "player"
+      ]
+    },
+    {
+      "id": "p023-uxplayer-origin",
+      "host": "dcdlc9f2bddfff97.xyz",
+      "match": "exact",
+      "uses": [
+        "player"
+      ]
+    },
+    {
+      "id": "p022-streamcore-storage",
+      "host": "storage{n}.stream-storage.com",
+      "match": "numbered",
+      "uses": [
+        "media"
+      ]
+    },
+    {
+      "id": "ddizi-duhnet-media",
+      "host": "media.duhnet.tv",
+      "match": "exact",
+      "uses": [
+        "media"
+      ]
+    },
+    {
+      "id": "network-133",
+      "host": "o3zr.uk-traffic-076.com",
+      "match": "exact",
+      "uses": [
+        "media"
+      ]
+    },
+    {
+      "id": "p018-preroll",
+      "host": "diziroom.com",
+      "match": "exact",
+      "uses": [
+        "player"
+      ]
+    },
+    {
+      "id": "p018-player-assets",
+      "host": "content.jwplatform.com",
+      "match": "exact",
+      "uses": [
+        "script"
+      ]
+    },
+    {
+      "id": "p018-player-license",
+      "host": "entitlements.jwplayer.com",
+      "match": "exact",
+      "uses": [
+        "api"
+      ]
+    },
+    {
+      "id": "p018-player-dependency",
+      "host": "cdn.jsdelivr.net",
+      "match": "exact",
+      "uses": [
+        "script"
+      ]
+    },
+    {
+      "id": "p018-preroll-player",
+      "host": "cd.connatix.com",
+      "match": "exact",
+      "uses": [
+        "script"
+      ]
+    },
+    {
+      "id": "p018-preroll-ima",
+      "host": "imasdk.googleapis.com",
+      "match": "exact",
+      "uses": [
+        "script"
+      ]
+    },
+    {
+      "id": "qa-p018-connatix-assets",
+      "host": "cds.connatix.com",
+      "match": "exact",
+      "uses": [
+        "script"
+      ]
+    },
+    {
+      "id": "qa-p018-jwplayer-request",
+      "host": "prd.jwpltx.com",
+      "match": "exact",
+      "uses": [
+        "api"
+      ]
+    },
+    {
+      "id": "qa-p018-observed-playback-transport",
+      "host": "frosty-mud-2ac9.innfaz04.workers.dev",
+      "match": "exact",
+      "uses": [
+        "api"
+      ]
+    },
+    {
+      "id": "p025-club",
+      "host": "sinetopya.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "api",
+        "image"
+      ]
+    },
+    {
+      "id": "p025-poster",
+      "host": "image.tmdb.org",
+      "match": "exact",
+      "uses": [
+        "image"
       ]
     }
   ]

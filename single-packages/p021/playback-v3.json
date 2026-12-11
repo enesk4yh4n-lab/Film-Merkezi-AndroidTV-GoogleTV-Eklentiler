@@ -1,0 +1,10 @@
+{
+  "mediaPathPrefix": "/hls/videos/",
+  "playlistQuery": "t",
+  "entryPath": "/v/",
+  "pathIsPrefix": true,
+  "queryKeys": [],
+  "playlistFile": "master.m3u8",
+  "sameOriginPostSuffix": "/stream",
+  "scriptFile": "prepare-v3.js"
+}
