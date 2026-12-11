@@ -1,5 +1,5 @@
-# Film Merkezi Canlı TV eklentileri
+# IPTV deposu taşındı
 
-Canlı TV paketleri IPTV SDK v1 biçimini kullanır. Film Merkezi 0.13.10 veya üzerinde **Güncelleme Merkezi → Adresle depo ekle** yolundan [imzalı IPTV depo adresini](https://raw.githubusercontent.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV-Eklentiler/main/iptv/filmmerkezi-android-repository.json) ekleyin.
+Yeni kurulum ve güncellemeler [Film Merkezi IPTV deposundan](https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV-Eklentiler-IPTV) yapılır.
 
-`iptv001` paketini yükledikten sonra **Canlı TV** sekmesini açın. [IPTV SDK v1 sözleşmesi](https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV/blob/main/iptv-sdk/README.md)
+Bu dizin daha önce eklenen depo adresi için çevrimiçi kalır. Güncellemeleri almak için **Güncelleme Merkezi → Depolarım → Adresi değiştir** yolundan [yeni imzalı indeks adresini](https://raw.githubusercontent.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV-Eklentiler-IPTV/main/filmmerkezi-android-repository.json) girin.
