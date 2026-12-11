@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "platform": "android",
+  "runtime": "iptv-m3u-v1",
+  "id": "iptv001",
+  "name": "iptv001",
+  "type": "iptv",
+  "version": "3.0.0",
+  "minAppVersionCode": 54,
+  "sdkMin": 1,
+  "sdkMax": 2,
+  "minSdk": 23,
+  "minNetworkPolicyRevision": 1,
+  "artifact": {
+    "path": "packages/iptv001/3.0.0/channels.zip",
+    "sha256": "df7bfc2c59690240e1a74df9b2ce3a06b63cee5fe013dc3f41ec3cef29dd0f9c",
+    "size": 315
+  }
+}

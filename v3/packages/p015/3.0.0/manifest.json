@@ -1,0 +1,41 @@
+{
+  "id": "p015",
+  "type": "site",
+  "name": "P015",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.StandaloneEntry",
+  "minNetworkPolicyRevision": 1,
+  "site": {
+    "catalogAliases": [],
+    "cards": ".movie-box",
+    "year": ".film-yil",
+    "episodeSelector": "a[href*=\"-sezon-\"][href*=\"-bolum\"], a[href*=\"/bolum/\"], a.season-episode",
+    "detailTitle": "h1",
+    "description": "#film-aciklama",
+    "language": ".film-dil",
+    "list": "/",
+    "title": ".film-ismi",
+    "contentPattern": "^/film/[a-z0-9-]+\\.html$",
+    "search": "/?s=",
+    "imdb": ".imdb",
+    "genres": "[itemprop=genre], a[rel~=category], a[href*=\"/tur/\"], a[href*=\"/kategori/\"]",
+    "name": "Filmi Full İzle",
+    "seriesPath": null,
+    "id": "filmifullizle",
+    "poster": "img",
+    "base": "https://www.filmifullizle.news"
+  },
+  "schemaVersion": 3,
+  "platform": "android",
+  "runtime": "kotlin-dex-v3",
+  "sdkMin": 3,
+  "sdkMax": 4,
+  "minAppVersionCode": 54,
+  "version": "3.0.0",
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/p015/3.0.0/plugin.jar",
+    "sha256": "c2cdbf4e628e1e5bf78489a7b50ec41314ac227e365b9c746d8453be90d3339c",
+    "size": 2288702
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "p008",
+  "type": "site",
+  "name": "P008",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.StandaloneEntry",
+  "minNetworkPolicyRevision": 1,
+  "site": {
+    "search": "/ara?q=",
+    "list": "/filmler",
+    "seriesPath": "/dizi-izle/",
+    "cards": "main a:has(img)",
+    "title": "h2,h3,h4",
+    "contentPattern": "^/(?:film|diziler|anime)/[a-z0-9-]+/?$",
+    "detailTitle": "main h1",
+    "episodeSelector": "#bolumler a[href]",
+    "base": "https://dizigom2.biz",
+    "id": "p008",
+    "name": "Dizigom",
+    "catalogAliases": [
+      "www.dizigom.news",
+      "dizigom.news",
+      "www.dizigom2.biz"
+    ]
+  },
+  "schemaVersion": 3,
+  "platform": "android",
+  "runtime": "kotlin-dex-v3",
+  "sdkMin": 3,
+  "sdkMax": 4,
+  "minAppVersionCode": 54,
+  "version": "3.0.0",
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/p008/3.0.0/plugin.jar",
+    "sha256": "c2cdbf4e628e1e5bf78489a7b50ec41314ac227e365b9c746d8453be90d3339c",
+    "size": 2288702
+  }
+}

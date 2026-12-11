@@ -1,0 +1,41 @@
+{
+  "id": "p017",
+  "type": "site",
+  "name": "P017",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.StandaloneEntry",
+  "minNetworkPolicyRevision": 1,
+  "site": {
+    "search": "/ara?search=",
+    "list": "/film",
+    "seriesPath": "/dizi",
+    "cards": ".movie-item",
+    "title": ".movie-title a",
+    "contentPattern": "^/watch/[a-z0-9-]+(?:/s[1-9][0-9]*e[1-9][0-9]*)?/?$",
+    "year": ".movie-year",
+    "episodeSelector": "[data-season-panel] a.av-episode[href]",
+    "base": "https://www.avsarfilm.com.tr",
+    "id": "p017",
+    "name": "Avşar Film"
+  },
+  "schemaVersion": 3,
+  "platform": "android",
+  "runtime": "kotlin-dex-v3",
+  "sdkMin": 3,
+  "sdkMax": 4,
+  "minAppVersionCode": 54,
+  "version": "3.0.0",
+  "dependencies": [
+    {
+      "publisher": "d31d23cccc49043e3846a9b799e1cea9464f8cd29e04daa55dd5d05c1a96fc1f",
+      "id": "component-youtube",
+      "minVersion": "0.0.1",
+      "maxVersion": "0.1.0"
+    }
+  ],
+  "artifact": {
+    "path": "packages/p017/3.0.0/plugin.jar",
+    "sha256": "c2cdbf4e628e1e5bf78489a7b50ec41314ac227e365b9c746d8453be90d3339c",
+    "size": 2288702
+  }
+}

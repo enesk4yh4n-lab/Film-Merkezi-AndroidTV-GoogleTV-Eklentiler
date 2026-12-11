@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "revision": 1,
+  "rules": [
+    {
+      "id": "iptv-1",
+      "host": "tv-trtbelgesel.medya.trt.com.tr",
+      "match": "exact",
+      "uses": [
+        "media"
+      ]
+    }
+  ]
+}

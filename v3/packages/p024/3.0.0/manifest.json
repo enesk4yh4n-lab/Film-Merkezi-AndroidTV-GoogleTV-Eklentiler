@@ -1,0 +1,50 @@
+{
+  "id": "p024",
+  "type": "site",
+  "name": "P024",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.StandaloneEntry",
+  "minNetworkPolicyRevision": 8,
+  "site": {
+    "id": "izle7",
+    "name": "P024",
+    "base": "https://www.izle7.com",
+    "search": "/arama?q=",
+    "list": "/kanal7/diziler",
+    "seriesPath": "/kanal7/diziler",
+    "cards": "main a.category-item[href]",
+    "title": ".category-item-title",
+    "detailTitle": "main h1",
+    "description": ".detail-info",
+    "episodeSelector": ".episode-list-item[href], .pagination a[href]",
+    "contentPattern": "^/kanal7/(?:diziler|kategori/[a-z0-9-]+|izle-[0-9]+-[a-z0-9-]+\\.html)$",
+    "browserPlaybackOrigin": "https://geo.dailymotion.com",
+    "embeddedPlayback": {
+      "profile": "browser-hls-v1",
+      "commonNetwork": true,
+      "mediaPathPrefix": "/cdn/manifest/video/",
+      "recipe": {
+        "entryPath": "/player/x7tmt.html",
+        "queryKeys": [
+          "video",
+          "embedder"
+        ],
+        "script": "(function () {\n    if (document.readyState === 'loading' || window.__fmPrepared) return;\n    var query = new URL(location.href).searchParams;\n    var video = query.get('video');\n    var embedder = query.get('embedder');\n    if (!video || !/^[A-Za-z0-9_-]{6,80}$/.test(video) || !embedder ||\n        !/^https:\\/\\/www\\.izle7\\.com\\/kanal7\\/izle-[0-9]+-[a-z0-9-]+\\.html$/.test(embedder)) return;\n    window.__fmPrepared = true;\n    var metadata = 'https://www.dailymotion.com/player/metadata/video/' + video +\n        '?embedder=' + encodeURIComponent(embedder) + '&locale=tr-TR&client_info=dm-web-v1';\n    fetch(metadata, {credentials: 'include', headers: {'Accept': 'application/json'}})\n        .then(function (response) { if (response.ok) return response.json(); })\n        .then(function (data) {\n            if (!data || data.access_id !== video || !data.qualities ||\n                !Array.isArray(data.qualities.auto)) return;\n            var rows = data.qualities.auto;\n            for (var i = 0; i < rows.length; i++) {\n                if (!rows[i] || typeof rows[i].url !== 'string') continue;\n                var address = new URL(rows[i].url);\n                if (address.protocol !== 'https:' || !/(^|\\.)dailymotion\\.com$/.test(address.hostname) ||\n                    !/^\\/cdn\\/manifest\\/video\\/[A-Za-z0-9_-]+\\.m3u8$/.test(address.pathname)) continue;\n                return fetch(address.toString(), {credentials: 'include'});\n            }\n        }).catch(function () {});\n})();\n"
+      }
+    },
+    "episodeNumbering": "continuous"
+  },
+  "schemaVersion": 3,
+  "platform": "android",
+  "runtime": "kotlin-dex-v3",
+  "sdkMin": 3,
+  "sdkMax": 4,
+  "minAppVersionCode": 54,
+  "version": "3.0.0",
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/p024/3.0.0/plugin.jar",
+    "sha256": "c2cdbf4e628e1e5bf78489a7b50ec41314ac227e365b9c746d8453be90d3339c",
+    "size": 2288702
+  }
+}

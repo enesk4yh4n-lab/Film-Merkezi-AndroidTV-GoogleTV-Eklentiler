@@ -1,0 +1,33 @@
+{
+  "id": "p019",
+  "type": "site",
+  "name": "P019",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.StandaloneEntry",
+  "minNetworkPolicyRevision": 1,
+  "site": {
+    "search": "/api/search?q=",
+    "list": "/filmler/",
+    "seriesPath": "/dizi-izle/",
+    "cards": "main.hdf-site-main article",
+    "title": "h3",
+    "contentPattern": "^/(?:dizi/[a-z0-9-]+(?:/sezon-[1-9][0-9]*/bolum-[1-9][0-9]*)?|[a-z0-9-]+-izle(?:-[a-z0-9-]+)?)/?$",
+    "episodeSelector": "main.hdf-site-main a[href*='/sezon-'][href*='/bolum-']",
+    "base": "https://www.hdfilmcehennemi2.biz",
+    "id": "p019",
+    "name": "HDFilmCehennemi 2"
+  },
+  "schemaVersion": 3,
+  "platform": "android",
+  "runtime": "kotlin-dex-v3",
+  "sdkMin": 3,
+  "sdkMax": 4,
+  "minAppVersionCode": 54,
+  "version": "3.0.0",
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/p019/3.0.0/plugin.jar",
+    "sha256": "c2cdbf4e628e1e5bf78489a7b50ec41314ac227e365b9c746d8453be90d3339c",
+    "size": 2288702
+  }
+}

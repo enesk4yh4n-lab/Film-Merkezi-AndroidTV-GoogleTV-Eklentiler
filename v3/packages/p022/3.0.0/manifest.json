@@ -1,0 +1,52 @@
+{
+  "id": "p022",
+  "type": "site",
+  "name": "P022",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.StandaloneEntry",
+  "minNetworkPolicyRevision": 12,
+  "site": {
+    "id": "dizipal",
+    "name": "Dizipal Orijinal",
+    "base": "https://dizipalorjinal30.com",
+    "catalogAliases": [
+      "dizipalorjinal19.com",
+      "dizipalorjinal24.com",
+      "dizipalorjinal25.com",
+      "dizipalorjinal26.com",
+      "www.dizipalorjinal26.com",
+      "dizipalorjinal27.com",
+      "www.dizipalorjinal27.com"
+    ],
+    "search": "/api/v1/search?q=",
+    "list": "/filmler",
+    "seriesPath": "/diziler",
+    "cards": "main a.group.block[href]",
+    "title": "h3",
+    "contentPattern": "^/(?:filmler|diziler|bolumler)/[a-z0-9-]+/?$",
+    "catalogSections": {
+      "ANIMATION": [
+        {
+          "path": "/tur/animasyon",
+          "kinds": [
+            "MOVIE",
+            "SERIES"
+          ]
+        }
+      ]
+    }
+  },
+  "schemaVersion": 3,
+  "platform": "android",
+  "runtime": "kotlin-dex-v3",
+  "sdkMin": 3,
+  "sdkMax": 4,
+  "minAppVersionCode": 54,
+  "version": "3.0.0",
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/p022/3.0.0/plugin.jar",
+    "sha256": "c2cdbf4e628e1e5bf78489a7b50ec41314ac227e365b9c746d8453be90d3339c",
+    "size": 2288702
+  }
+}

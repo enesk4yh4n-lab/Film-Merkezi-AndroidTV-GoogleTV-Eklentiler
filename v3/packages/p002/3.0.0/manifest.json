@@ -1,0 +1,32 @@
+{
+  "id": "p002",
+  "type": "site",
+  "name": "P002",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.StandaloneEntry",
+  "minNetworkPolicyRevision": 1,
+  "site": {
+    "id": "p002",
+    "name": "P002 · PuhuTV",
+    "base": "https://puhutv.com",
+    "search": "/",
+    "list": "/",
+    "cards": "a",
+    "title": "h2",
+    "seriesPath": "/dizi",
+    "contentPattern": "^/[^/]+$"
+  },
+  "schemaVersion": 3,
+  "platform": "android",
+  "runtime": "kotlin-dex-v3",
+  "sdkMin": 3,
+  "sdkMax": 4,
+  "minAppVersionCode": 54,
+  "version": "3.0.0",
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/p002/3.0.0/plugin.jar",
+    "sha256": "c2cdbf4e628e1e5bf78489a7b50ec41314ac227e365b9c746d8453be90d3339c",
+    "size": 2288702
+  }
+}

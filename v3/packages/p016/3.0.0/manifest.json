@@ -1,0 +1,37 @@
+{
+  "id": "p016",
+  "type": "site",
+  "name": "P016",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.StandaloneEntry",
+  "minNetworkPolicyRevision": 1,
+  "site": {
+    "search": "/?s=",
+    "list": "/filmler/",
+    "cards": ".nf2-film-grid article.nf2-card",
+    "title": ".nf2-card-title",
+    "contentPattern": "^/[a-z0-9-]+-izle/?$",
+    "year": ".nf2-card-facts",
+    "imdb": ".nf2-rating-chip--imdb strong",
+    "language": ".nf-film-language-badge",
+    "detailTitle": ".nf3-film-intro h1, .nf3-film-page h1",
+    "description": ".nf3-synopsis",
+    "genres": ".nf3-film-intro a[href*='/kategori/']",
+    "base": "https://www.nadirfilm.com",
+    "id": "p016",
+    "name": "NadirFilm"
+  },
+  "schemaVersion": 3,
+  "platform": "android",
+  "runtime": "kotlin-dex-v3",
+  "sdkMin": 3,
+  "sdkMax": 4,
+  "minAppVersionCode": 54,
+  "version": "3.0.0",
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/p016/3.0.0/plugin.jar",
+    "sha256": "c2cdbf4e628e1e5bf78489a7b50ec41314ac227e365b9c746d8453be90d3339c",
+    "size": 2288702
+  }
+}

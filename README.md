@@ -1,31 +1,24 @@
 # Film Merkezi Android TV Eklentileri
 
-Film Merkezi Android TV ve Google TV için imzalı tek paket site eklentileri.
+Film Merkezi Android TV ve Google TV için imzalı eklentiler.
 
-| Eklentiler | Paket biçimi | Gerekli uygulama |
+| Eklentiler | Depo | Gerekli uygulama |
 | --- | --- | --- |
-| P002–P009, P011–P023 | Her site tek P paketi | 0.13.8+ |
+| P002–P009, P011–P025 | [Site eklentileri v3](v3/filmmerkezi-android-repository.json) | 0.13.10+ |
+| iptv001 | [Canlı TV](iptv/) | 0.13.10+ |
+| P002–P009, P011–P023 | [Önceki site eklentileri](filmmerkezi-android-repository.json) | 0.13.8+ |
 
-P004, P009, P012 ve P023 için güncel paketler Film Merkezi 0.13.9 veya üzerini gerektirir.
+Film Merkezi 0.13.10’a geçtikten sonra Güncelleme Merkezi’nde mevcut site deponuzu yenileyin. Ardından P paketlerini güncelleyin. İlk kurulum için [güncel APK’yı](https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV/releases/latest) kullanabilirsiniz.
 
-Eski P/R paket sistemi kullanımdan kaldırılmıştır. Yeni eklentiler için güncel APK'yı kurun; ardından Güncelleme Merkezi'nden eski P/R eklentilerini kaldırın, depoyu yenileyin ve kullanacağınız yeni P eklentilerini yükleyin. Listem, geçmiş ve izleme kayıtları eklenti kaldırma işleminden etkilenmez.
-
-## Son eklenti güncellemesi
-
-P023 2.0.1: Kaynak çözümleme ve arama sayfalaması düzeltildi; ortak CDN listesi güncellendi. Film Merkezi 0.13.9 veya üzeriyle Güncelleme Merkezi üzerinden yüklenebilir.
-
-## Kurulum
-
-1. [Film Merkezi'nin güncel APK'sını](https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV/releases/latest) kurun.
-2. **Seçenekler → Güncelleme Merkezi → Depo ekle** yolundan bu depoyu ekleyin. [İmzalı indeks](filmmerkezi-android-repository.json).
-3. Yayıncı parmak izini kontrol edin ve kullanacağınız P eklentilerini kurun.
+Canlı TV için **Adresle depo ekle** bölümünden [IPTV depo adresini](https://raw.githubusercontent.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV-Eklentiler/main/iptv/filmmerkezi-android-repository.json) ekleyin ve `iptv001` paketini kurun.
 
 <!-- film-merkezi-android-repository: filmmerkezi-android-repository.json -->
 
-Yayıncı RSA SPKI SHA-256 parmak izi:
+## Yayıncı parmak izi
 
 ```text
+text
 d31d23cccc49043e3846a9b799e1cea9464f8cd29e04daa55dd5d05c1a96fc1f
 ```
 
-[Android eklenti SDK'sı](https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV/blob/main/docs/android-plugin-sdk.md) · [Yayın kuralları](https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV/blob/main/docs/github-yayin-kurallari.md)
+[Kotlin/DEX SDK v3](https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV/blob/main/docs/android-plugin-sdk-v3.md) · [IPTV SDK v1](https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV/blob/main/iptv-sdk/README.md)

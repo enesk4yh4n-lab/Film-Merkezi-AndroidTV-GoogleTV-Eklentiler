@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "platform": "android",
+  "runtime": "iptv-m3u-v1",
+  "id": "film-merkezi-iptv",
+  "name": "Film Merkezi Canlı TV",
+  "publicKey": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAyLKJw9+q97QUKCs8HYDWTuNLBtKgaPKWX+yPfjV83IvQR9GmqUIzkX8kbcnrt8QvhsqZ1mXMgE3eonvMf2uTIvD643Jb1UvZbeS5ACwR+0Nl9DmhabmX2T0Kv2dDVeftbXQoxRYrXadjr0YLgvSTZ+qCWKYRs6/i9MpCpIaEg/PRvDPGjhXtthtlFlqZSv/a9tMmDeztDcoi7gZtL8lSC8DdnndGbKQOepD1AJv66ysl3vKNaNa1jmtwZ7QcJVJ+tkYgA8uP8QfqPiJYQzmcsuCx9/zH3qxG4CwT8weEG1YeV+kT+0CxRPWuYhxDaDZ/9z62FC2xlhCV7IKseWQXbkCUqHBsFD0OxZ5RUbdFUx3eU+H9x/iUhGWAK5R2wETV15Yhj8hOdrbHRy0qRkSgFrc5q/L5OrX5FCDDKnHtZdWjPRBsqk887oOi3sSTDUDykRpWTO1lkotLmvXqly3TLddiVleFVwsvnKut9I0Vz7Gvb0Dzdl23SseG10vur/IBAgMBAAE=",
+  "revision": 1,
+  "networkPolicy": {
+    "path": "network-policy/1/network-policy.json",
+    "sha256": "51f876d241794a5514ac8f95cd8480a068f4655bcde92da177171c62ee008330",
+    "size": 207,
+    "revision": 1
+  },
+  "packages": [
+    {
+      "id": "iptv001",
+      "name": "iptv001",
+      "type": "iptv",
+      "version": "3.0.0",
+      "minAppVersionCode": 54,
+      "manifest": "packages/iptv001/3.0.0/manifest.json",
+      "manifestSha256": "e6ed0c1178e73c77c531dc911d70fb7bbdd042f0cb6cb9cb5cb3a8f5f17633b6"
+    }
+  ]
+}

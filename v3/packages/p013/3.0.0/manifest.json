@@ -1,0 +1,52 @@
+{
+  "id": "p013",
+  "type": "site",
+  "name": "P013",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.StandaloneEntry",
+  "minNetworkPolicyRevision": 1,
+  "site": {
+    "catalogAliases": [
+      "www.filmizlebabam.com",
+      "filmizlebabam.com",
+      "www.filmizlebabam.icu"
+    ],
+    "cards": "a.group.block",
+    "year": "p",
+    "episodeSelector": "a[href*=\"-sezon-\"][href*=\"-bolum\"], a[href*=\"/bolum/\"], a.season-episode",
+    "detailTitle": "h1",
+    "description": "[itemprop=description]",
+    "language": ".badge-language",
+    "list": "/film-izle/",
+    "title": "h3",
+    "contentPattern": "^/(?:[a-z0-9-]+/|(?:dizi|bolum)/[a-z0-9-]+/)$",
+    "search": "/ara?q=",
+    "imdb": ".badge-rating",
+    "genres": "[itemprop=genre], a[rel~=category], a[href*=\"/tur/\"], a[href*=\"/kategori/\"]",
+    "name": "Film İzle Babam",
+    "seriesPath": "/yabanci-dizi-izle/",
+    "id": "filmizlebabam",
+    "poster": "img",
+    "base": "https://filmizlebabam.click"
+  },
+  "schemaVersion": 3,
+  "platform": "android",
+  "runtime": "kotlin-dex-v3",
+  "sdkMin": 3,
+  "sdkMax": 4,
+  "minAppVersionCode": 54,
+  "version": "3.0.0",
+  "dependencies": [
+    {
+      "publisher": "d31d23cccc49043e3846a9b799e1cea9464f8cd29e04daa55dd5d05c1a96fc1f",
+      "id": "component-youtube",
+      "minVersion": "0.0.1",
+      "maxVersion": "0.1.0"
+    }
+  ],
+  "artifact": {
+    "path": "packages/p013/3.0.0/plugin.jar",
+    "sha256": "c2cdbf4e628e1e5bf78489a7b50ec41314ac227e365b9c746d8453be90d3339c",
+    "size": 2288702
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "id": "p021",
+  "type": "site",
+  "name": "P021",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.StandaloneEntry",
+  "minNetworkPolicyRevision": 1,
+  "site": {
+    "id": "p021",
+    "name": "Dizipal",
+    "base": "https://dizipalizm.one",
+    "search": "/search?q=",
+    "list": "/filmler",
+    "seriesPath": "/diziler",
+    "contentPattern": "^/(?:(?:film|anime|koleksiyon)/[A-Za-z0-9-]+|dizi/[A-Za-z0-9-]+(?:/sezon-[0-9]+/bolum-[0-9]+)?)/?$",
+    "cards": "main .content-card a.card-link[href]",
+    "title": ".card-title",
+    "episodeSelector": "main [data-pal-season-panel] a.detail-episode-item[href]",
+    "catalogSections": {
+      "ANIMATION": [
+        {
+          "path": "/animeler",
+          "kinds": [
+            "SERIES"
+          ]
+        },
+        {
+          "path": "/filmler/animasyon",
+          "kinds": [
+            "MOVIE"
+          ]
+        }
+      ]
+    },
+    "browserPlaybackOrigin": "https://japierdolevid.com",
+    "embeddedPlayback": {
+      "profile": "browser-hls-v1",
+      "commonNetwork": true,
+      "mediaPathPrefix": "/hls/videos/",
+      "playlistQuery": "t",
+      "recipe": {
+        "entryPath": "/v/",
+        "pathIsPrefix": true,
+        "queryKeys": [],
+        "playlistFile": "master.m3u8",
+        "sameOriginPostSuffix": "/stream",
+        "script": "(function () {\r\n    function installTransport() {\r\n        var path = location.pathname + '/stream';\r\n        function streamRequest(method, url) {\r\n            var target = new URL(url, location.href);\r\n            return typeof method === 'string' && method.toUpperCase() === 'POST' &&\r\n                target.origin === location.origin && target.pathname === path && !target.search && !target.hash;\r\n        }\r\n        var fetch = window.fetch;\r\n        window.fetch = function (input, options) {\r\n            var url = input instanceof Request ? input.url : input;\r\n            var method = options && options.method || (input instanceof Request ? input.method : 'GET');\r\n            if (!streamRequest(method, url)) return fetch.apply(this, arguments);\r\n            var request = new Request(input, options);\r\n            return request.text().then(function (body) {\r\n                var headers = new Headers(request.headers);\r\n                headers.set('X-Fm-Prepare-Body', encodeURIComponent(body));\r\n                return fetch.call(window, request.url, {\r\n                    headers: headers,\r\n                    credentials: request.credentials,\r\n                    signal: request.signal\r\n                });\r\n            });\r\n        };\r\n        var open = XMLHttpRequest.prototype.open;\r\n        var send = XMLHttpRequest.prototype.send;\r\n        var capture = new WeakSet();\r\n        XMLHttpRequest.prototype.open = function (method, url) {\r\n            var args = Array.prototype.slice.call(arguments);\r\n            capture.delete(this);\r\n            if (streamRequest(method, url)) {\r\n                args[0] = 'GET';\r\n                capture.add(this);\r\n            }\r\n            return open.apply(this, args);\r\n        };\r\n        XMLHttpRequest.prototype.send = function (body) {\r\n            if (!capture.has(this)) return send.apply(this, arguments);\r\n            if (body instanceof URLSearchParams) body = body.toString();\r\n            if (body != null && typeof body !== 'string') throw new TypeError('Unsupported request payload');\r\n            this.setRequestHeader('X-Fm-Prepare-Body', encodeURIComponent(body || ''));\r\n            return send.call(this, null);\r\n        };\r\n    }\r\n    if (!window.__fmPostWrapped) {\r\n        window.__fmPostWrapped = true;\r\n        installTransport();\r\n    }\r\n    if (window.__fmPrepared) return;\r\n    var button = document.querySelector('.jw-display-icon-display .jw-icon, .jw-display-icon-container .jw-icon-display');\r\n    if (!button || !button.getClientRects().length || getComputedStyle(button).visibility !== 'visible') return;\r\n    window.__fmPrepared = true;\r\n    button.click();\r\n})();\r\n"
+      }
+    }
+  },
+  "schemaVersion": 3,
+  "platform": "android",
+  "runtime": "kotlin-dex-v3",
+  "sdkMin": 3,
+  "sdkMax": 4,
+  "minAppVersionCode": 54,
+  "version": "3.0.0",
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/p021/3.0.0/plugin.jar",
+    "sha256": "c2cdbf4e628e1e5bf78489a7b50ec41314ac227e365b9c746d8453be90d3339c",
+    "size": 2288702
+  }
+}

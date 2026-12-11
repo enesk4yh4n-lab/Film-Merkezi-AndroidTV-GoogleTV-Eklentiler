@@ -1,0 +1,42 @@
+{
+  "id": "p012",
+  "type": "site",
+  "name": "P012",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.StandaloneEntry",
+  "minNetworkPolicyRevision": 1,
+  "site": {
+    "episodeNumbering": "mixed",
+    "search": "/?s=",
+    "list": "/tum-bolumler/",
+    "seriesPath": "/tum-bolumler/",
+    "cards": ".listepisodes",
+    "title": "[id=dizi-ismi]",
+    "contentPattern": "^/(?:diziler/[a-z0-9-]+|[a-z0-9-]+-[1-9][0-9]*-bolum[a-z0-9-]*)/?$",
+    "detailTitle": "main h1, #content h1",
+    "episodeSelector": ".custom-scrollbar .bolumust a[href]",
+    "base": "https://www.trdiziizle.tv",
+    "id": "p012",
+    "name": "TRDiziİzle"
+  },
+  "schemaVersion": 3,
+  "platform": "android",
+  "runtime": "kotlin-dex-v3",
+  "sdkMin": 3,
+  "sdkMax": 4,
+  "minAppVersionCode": 54,
+  "version": "3.0.0",
+  "dependencies": [
+    {
+      "publisher": "d31d23cccc49043e3846a9b799e1cea9464f8cd29e04daa55dd5d05c1a96fc1f",
+      "id": "component-youtube",
+      "minVersion": "0.0.1",
+      "maxVersion": "0.1.0"
+    }
+  ],
+  "artifact": {
+    "path": "packages/p012/3.0.0/plugin.jar",
+    "sha256": "c2cdbf4e628e1e5bf78489a7b50ec41314ac227e365b9c746d8453be90d3339c",
+    "size": 2288702
+  }
+}
