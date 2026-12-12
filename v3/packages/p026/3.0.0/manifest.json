@@ -1,0 +1,28 @@
+{
+  "id": "p026",
+  "type": "site",
+  "name": "P026",
+  "minSdk": 23,
+  "minNetworkPolicyRevision": 21,
+  "site": {
+    "id": "p026",
+    "name": "P026",
+    "base": "https://ardaspor43.top",
+    "liveCatalog": true,
+    "catalogSections": {}
+  },
+  "schemaVersion": 3,
+  "platform": "android",
+  "runtime": "kotlin-dex-v3",
+  "sdkMin": 3,
+  "sdkMax": 4,
+  "minAppVersionCode": 55,
+  "version": "3.0.0",
+  "entryClass": "app.filmmerkezi.addon.StandaloneEntry",
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/p026/3.0.0/plugin.jar",
+    "size": 2294417,
+    "sha256": "3706768aeec19ad16b532fdf718facf720a50080d2abbaac5246932ce96e634b"
+  }
+}

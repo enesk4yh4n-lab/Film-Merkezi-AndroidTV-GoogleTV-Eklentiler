@@ -1,0 +1,14 @@
+{
+  "id": "p026",
+  "type": "site",
+  "name": "P026",
+  "minSdk": 23,
+  "minNetworkPolicyRevision": 21,
+  "site": {
+    "id": "p026",
+    "name": "P026",
+    "base": "https://ardaspor43.top",
+    "liveCatalog": true,
+    "catalogSections": {}
+  }
+}

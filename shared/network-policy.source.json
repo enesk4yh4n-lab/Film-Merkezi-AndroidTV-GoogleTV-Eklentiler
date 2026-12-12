@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 20,
+  "revision": 21,
   "rules": [
     {
       "id": "network-001",
@@ -1985,6 +1985,37 @@
       "match": "exact",
       "uses": [
         "image"
+      ]
+    },
+    {
+      "id": "p026-live-site",
+      "host": "ardaspor43.top",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image"
+      ]
+    },
+    {
+      "id": "p026-match-api",
+      "host": "streamsport365.com",
+      "match": "exact",
+      "exactPaths": [
+        "/cinema"
+      ],
+      "uses": [
+        "api"
+      ]
+    },
+    {
+      "id": "p026-trt1-playlist",
+      "host": "tv-trt1.medya.trt.com.tr",
+      "match": "exact",
+      "exactPaths": [
+        "/master_720.m3u8"
+      ],
+      "uses": [
+        "media"
       ]
     }
   ]

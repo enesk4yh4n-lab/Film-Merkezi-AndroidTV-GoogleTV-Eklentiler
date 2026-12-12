@@ -26,6 +26,7 @@ class StandaloneEntry : Plugin {
                 "p002", "p003", "filmcibaba", "p005" -> PilotEntry()
                 "p020" -> CanliDiziEntry()
                 "p021" -> DizipalizmEntry()
+                "p026" -> ArdaSporEntry()
                 "p025" -> SinetopyaEntry()
                 else -> BuiltinEntry()
             }.also { selected ->
