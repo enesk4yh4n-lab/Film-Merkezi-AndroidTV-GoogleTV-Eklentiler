@@ -13,6 +13,18 @@
     "list": "/dizi",
     "cards": "a",
     "title": "h2",
+    "liveChannels": [
+      {
+        "id": "live",
+        "name": "Star TV",
+        "kind": "channel",
+        "logo": "https://media.startv.com.tr/star-tv/images/favicon-96x96.png",
+        "guidePage": "https://www.startv.com.tr/canli-yayin",
+        "guideFormat": "dated-schedule",
+        "mode": "media",
+        "url": "https://dogus.daioncdn.net/startv/startv.m3u8?ce=3&app=a20ac41e-bdc3-4aa1-934d-26b484480ac9"
+      }
+    ],
     "seriesPath": "/dizi",
     "contentPattern": "^/dizi/[^/]+(?:/bolumler/[^/]+)?$"
   }

@@ -13,6 +13,19 @@
     "list": "/dizi-arsivi",
     "cards": "section.videos .list-item",
     "title": ".program-name",
+    "liveChannels": [
+      {
+        "id": "live",
+        "name": "NOW",
+        "kind": "channel",
+        "logo": "https://tpsbayxekmes.merlincdn.net/img/logos/logo.svg",
+        "guidePage": "https://www.nowtv.com.tr/canli-yayin",
+        "guideFormat": "broadcast-event",
+        "mode": "media",
+        "url": "https://nowtv.daioncdn.net/nowtv/nowtv.m3u8",
+        "playlistPage": "https://www.nowtv.com.tr/canli-yayin"
+      }
+    ],
     "seriesPath": "/dizi-arsivi",
     "contentPattern": "^/[^/]+/(?:izle|bolum/\\d+)$"
   }
