@@ -1,5 +1,6 @@
 {
   "id": "p016",
+  "retired": true,
   "type": "site",
   "name": "P016",
   "minSdk": 23,

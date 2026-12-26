@@ -31,3 +31,4 @@ data class SiteSpec(
         ContentKind.COLLECTION->true
     }
 }
+

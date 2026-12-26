@@ -1,4 +1,4 @@
-package app.filmmerkezi.tv.core
+﻿package app.filmmerkezi.tv.core
 
 import org.json.*
 
@@ -12,8 +12,8 @@ object PluginWire {
     fun ref(o:JSONObject)=ContentRef(o.getString("siteId"),o.getString("pageUrl"),ContentKind.valueOf(o.getString("kind").uppercase()))
     fun cursor(o:JSONObject)=PageCursor(o.getString("siteId"),o.getString("url"),o.optInt("page",2),o.map("fields"))
     fun option(o:JSONObject)=SourceOption(o.getString("id"),ref(o.getJSONObject("content")),o.getString("label"),o.getString("url"),o.optString("extractor"),OptionState.valueOf(o.optString("state","available").uppercase()),o.optString("reason"),o.map("fields"))
-    fun query(q:CatalogQuery)=JSONObject().put("kind",q.kind.name).put("genre",q.genre).put("year",q.year?:JSONObject.NULL).put("language",q.language).put("minRating",q.minRating).put("order",q.order.name)
-    fun query(o:JSONObject)=CatalogQuery(ContentKind.valueOf(o.getString("kind")),o.optString("genre"),if(o.isNull("year"))null else o.getInt("year"),o.optString("language"),o.optDouble("minRating",0.0),CatalogOrder.valueOf(o.optString("order","DEFAULT")))
+    fun query(q:CatalogQuery)=JSONObject().put("kind",q.kind.name).put("genre",q.genre).put("year",q.year?:JSONObject.NULL).put("language",q.language).put("minRating",q.minRating).put("order",q.order.name).put("origin",q.origin?.name?:JSONObject.NULL)
+    fun query(o:JSONObject)=CatalogQuery(ContentKind.valueOf(o.getString("kind")),o.optString("genre"),if(o.isNull("year"))null else o.getInt("year"),o.optString("language"),o.optDouble("minRating",0.0),CatalogOrder.valueOf(o.optString("order","DEFAULT")),o.optString("origin").ifBlank{null}?.let{runCatching{CatalogOrigin.valueOf(it)}.getOrNull()})
     fun options(v:FilterOptions)=JSONObject().put("values",JSONObject().apply{v.values.forEach{(k,rows)->put(k,JSONArray(rows.map{JSONObject().put("value",it.value).put("label",it.label)}))}})
     fun options(o:JSONObject):FilterOptions {val v=o.getJSONObject("values");return FilterOptions(v.keys().asSequence().associateWith{k->v.items(k).map{FilterValue(it.getString("value"),it.getString("label"))}})}
     fun page(v:CatalogPage)=JSONObject().put("cards",JSONArray(v.cards.map(Contracts::card))).put("next",v.next?.let(Contracts::cursor)?:JSONObject.NULL).apply{v.coverage?.let{put("coverage",JSONObject().put("siteId",it.siteId).put("remote",JSONArray(it.remote.toList())).put("local",JSONArray(it.local.toList())).put("checked",it.checked).put("omitted",it.omitted))}}

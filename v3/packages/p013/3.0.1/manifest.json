@@ -1,0 +1,70 @@
+{
+  "id": "p013",
+  "type": "site",
+  "name": "P013",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.StandaloneEntry",
+  "minNetworkPolicyRevision": 22,
+  "site": {
+    "catalogAliases": [
+      "www.filmizlebabam.com",
+      "filmizlebabam.com",
+      "www.filmizlebabam.icu",
+      "filmizlebabam.click"
+    ],
+    "cards": "a.poster-card",
+    "year": "p",
+    "episodeSelector": "a[href*=\"-sezon-\"][href*=\"-bolum\"], a[href*=\"/bolum/\"], a.season-episode",
+    "detailTitle": "h1",
+    "description": "[data-overview]",
+    "language": ".badge-language",
+    "list": "/filmler",
+    "title": ".poster-title",
+    "contentPattern": "^/(?:film/[a-z0-9-]+|dizi/[a-z0-9-]+(?:/sezon-[0-9]+/bolum-[1-9]\\d*)?|seriler/[a-z0-9-]+)/?$",
+    "search": "/api/public/search?q=",
+    "imdb": ".badge-rating",
+    "genres": "[itemprop=genre], a[rel~=category], a[href*=\"/tur/\"], a[href*=\"/kategori/\"]",
+    "name": "P013",
+    "seriesPath": "/diziler",
+    "id": "filmizlebabam",
+    "poster": "img",
+    "base": "https://dizifilmnow.com",
+    "catalogSections": {
+      "ANIMATION": [
+        {
+          "path": "/filmler?genre=Animasyon",
+          "kinds": [
+            "MOVIE"
+          ],
+          "pageParameter": "page"
+        },
+        {
+          "path": "/diziler?genre=Animasyon",
+          "kinds": [
+            "SERIES"
+          ],
+          "pageParameter": "page"
+        }
+      ]
+    },
+    "iptvResolveHosts": [
+      "vixolity.com",
+      "imglink.info",
+      "imglink.pro",
+      "imagehub.pics"
+    ]
+  },
+  "schemaVersion": 3,
+  "platform": "android",
+  "runtime": "kotlin-dex-v3",
+  "sdkMin": 3,
+  "sdkMax": 4,
+  "minAppVersionCode": 58,
+  "version": "3.0.1",
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/p013/3.0.1/plugin.jar",
+    "size": 2310531,
+    "sha256": "c02aff22b8e0e8701feb9c2d0fcfb01bd7d8b3b7a98166fc08460547a03534b1"
+  }
+}

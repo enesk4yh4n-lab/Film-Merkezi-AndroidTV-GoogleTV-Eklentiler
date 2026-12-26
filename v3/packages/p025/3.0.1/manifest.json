@@ -1,0 +1,39 @@
+{
+  "id": "p025",
+  "type": "site",
+  "name": "P025",
+  "minSdk": 23,
+  "minNetworkPolicyRevision": 22,
+  "site": {
+    "id": "p025",
+    "name": "P025",
+    "base": "https://sinetopya.com",
+    "search": "/club/api/ara-onerileri?q=",
+    "list": "/club",
+    "seriesPath": "/club/api/ucretsiz-satir",
+    "cards": "main a[href]",
+    "title": "h2, h3",
+    "contentPattern": "^/club/(?:film/[0-9]+-[a-z0-9-]+|dizi/[0-9]+-[a-z0-9-]+(?:/sezon/[0-9]+(?:/bolum/[0-9]+)?)?|listeler/[0-9]+-[a-z0-9-]+|koleksiyon/[a-z0-9-]+)/?$"
+  },
+  "schemaVersion": 3,
+  "platform": "android",
+  "runtime": "kotlin-dex-v3",
+  "sdkMin": 3,
+  "sdkMax": 4,
+  "minAppVersionCode": 58,
+  "version": "3.0.1",
+  "entryClass": "app.filmmerkezi.addon.StandaloneEntry",
+  "dependencies": [
+    {
+      "publisher": "d31d23cccc49043e3846a9b799e1cea9464f8cd29e04daa55dd5d05c1a96fc1f",
+      "id": "component-youtube",
+      "minVersion": "0.0.1",
+      "maxVersion": "0.1.0"
+    }
+  ],
+  "artifact": {
+    "path": "packages/p025/3.0.1/plugin.jar",
+    "size": 2310531,
+    "sha256": "c02aff22b8e0e8701feb9c2d0fcfb01bd7d8b3b7a98166fc08460547a03534b1"
+  }
+}

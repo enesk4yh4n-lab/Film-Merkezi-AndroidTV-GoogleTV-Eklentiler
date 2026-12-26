@@ -22,14 +22,13 @@ internal class ArdaSporEntry : Plugin {
         val base = site.getString("base").toHttpUrl()
         fun fetch(url: HttpUrl, referer: HttpUrl, body: JSONObject? = null, liveMedia: Boolean = false): String {
             if (host.cancelled()) throw CancellationException()
-            // This broadcaster returns a long media playlist. The SDK's normal signed
-            // network policy permits a bounded read for this exact playlist.
-            val longPlaylist = liveMedia && url.host == "tv-trt1.medya.trt.com.tr" &&
+            // Use the signed, exact TRT playlist rule on hosts with a smaller live-media limit.
+            val trtPlaylist = liveMedia && url.host == "tv-trt1.medya.trt.com.tr" &&
                 url.encodedPath == "/master_720.m3u8"
-            val byteLimit = if (longPlaylist) 2 * 1024 * 1024 else 512 * 1024
+            val byteLimit = if (liveMedia) 1024 * 1024 else 512 * 1024
             val requestData = JSONObject().put("url", url.toString())
                 .put("referer", referer.toString()).put("byteLimit", byteLimit).put("timeoutMs", 3500)
-            if (liveMedia && !longPlaylist) requestData.put("liveMedia", true)
+            if (liveMedia && !trtPlaylist) requestData.put("liveMedia", true)
             if (body != null) requestData.put("method", "POST").put("body", body.toString())
                 .put("headers", JSONObject().put("Content-Type", "application/json")
                     .put("Origin", referer.newBuilder().encodedPath("/").query(null).build().toString().trimEnd('/')))

@@ -3,6 +3,14 @@ import okhttp3.HttpUrl.Companion.toHttpUrl
 import org.json.JSONArray
 /** Wire formats copied from inspected provider contracts, with real option values from each site. */
 object SiteFilters {
+    // Provider categories used by Tizen 2.4.0; these are real catalogue routes, not title guesses.
+    private fun dubbedPath(site:SiteSpec,kind:ContentKind):String?=when(site.id){
+        "diziboxum"->"/diziler/?dil=dublaj".takeIf{kind==ContentKind.SERIES}
+        "filmizlehell"->"/filmler?language=tr-dub".takeIf{kind==ContentKind.MOVIE}
+        "filmifullizle"->"/turkce-dublaj-filmler-izle".takeIf{kind==ContentKind.MOVIE}
+        "p019"->"/turkce-dublaj/".takeIf{kind==ContentKind.MOVIE}
+        else->null
+    }
     private val fields=mapOf(
         "hdfilmcehennemi" to mapOf("genre" to "genres[]","year" to "years","language" to "lang[]","rating" to "imdb"),
         "dizibox" to mapOf("genre" to "tur[]","year" to "yil","rating" to "imdb"),
@@ -11,7 +19,7 @@ object SiteFilters {
         "filmizlehell" to mapOf("genre" to "category","rating" to "imdb"),
         "sinemacc" to mapOf("genre" to "genres","year" to "years","language" to "lang","rating" to "imdb"))
     private val genreLinks=setOf("filmcibaba","fixfullfilmizle","turkcefilmler","hdfilmdelisi","dizipal")
-    fun hasOptions(site:SiteSpec)=site.id in fields||site.id in genreLinks
+    fun hasOptions(site:SiteSpec)=site.id in fields||site.id in genreLinks||site.id in setOf("diziboxum","p019")
     fun optionsPath(site:SiteSpec)=when(site.id){"hdfilmcehennemi"->"/film-robotu-1/";"dizibox"->"/dizi-arsivi/";"sinemacc"->"/film-arsivi/";"filmizlehell"->"/filmler";else->"/"}
     fun options(site:SiteSpec,body:String):FilterOptions{
         val d=HtmlData.document(body,site.base+optionsPath(site));val result=linkedMapOf<String,List<FilterValue>>()
@@ -33,6 +41,14 @@ object SiteFilters {
     data class Plan(val request:WebRequest?,val coverage:FilterCoverage)
     fun plan(site:SiteSpec,q:CatalogQuery,options:FilterOptions,next:PageCursor?=null):Plan{
         val requested=buildSet{if(q.genre.isNotBlank())add("genre");if(q.year!=null)add("year");if(q.language.isNotBlank())add("language");if(q.minRating>0)add("rating")}
+        if(next!=null&&next.fields["_query"]?.let{it!=q.signature}==true)throw DataFailure(FailureKind.PARSE,"Devam sayfası başka filtreye ait","pagination")
+        val dubbed=TextKey.fold(q.language) in setOf("dublaj","turkce dublaj")
+        val category=if(dubbed)dubbedPath(site,q.kind)else null
+        if(category!=null){
+            val address=next?.url?:site.base+category
+            require(site.catalogUrl(address)!=null)
+            return Plan(WebRequest(address,site.base+"/"),FilterCoverage(site.id,setOf("language"),requested-"language"))
+        }
         // Other sites' filter endpoints are film archives, even when their menus
         // now advertise series. Keep their series index and label local coverage.
         val localSeries=q.kind==ContentKind.SERIES&&site.id !in setOf("hdfilmcehennemi","dizibox","dizipal")

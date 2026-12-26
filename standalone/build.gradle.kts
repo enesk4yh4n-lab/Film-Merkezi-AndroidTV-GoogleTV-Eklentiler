@@ -40,6 +40,7 @@ tasks.named("preBuild") { dependsOn(relocateSources) }
 val desugarImplementation by configurations.creating { isTransitive = false }
 val desugarConfiguration by configurations.creating { isTransitive = false }
 dependencies {
+    testImplementation("junit:junit:4.13.2")
     compileOnly(project(":pluginApi"))
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
     implementation("com.squareup.okhttp3:okhttp:5.5.1")

@@ -1,4 +1,4 @@
-package app.filmmerkezi.tv.core
+﻿package app.filmmerkezi.tv.core
 
 import org.json.JSONObject
 import java.net.URI
@@ -18,7 +18,8 @@ data class Card(
     val imdb: Double? = null, val language: String = "", val originalTitle: String = "",
     val imdbId: String = "", val aliases: List<String> = emptyList(),
     val seriesIdentity:String = "", val episodeNumber:EpisodeNumber?=null,
-    val seriesRef:ContentRef?=null, val workId:String="", val identityEvidence:IdentityEvidence?=null, val genres:List<String> = emptyList(),val yearHint:Int?=null,val sourceSeason:Int?=null,val adultEvidence:AdultEvidence?=null
+    val seriesRef:ContentRef?=null, val workId:String="", val identityEvidence:IdentityEvidence?=null, val genres:List<String> = emptyList(),val yearHint:Int?=null,val sourceSeason:Int?=null,val adultEvidence:AdultEvidence?=null,
+    val productionCountries:List<String> = emptyList(),val catalogCategories:List<String> = emptyList(),val identityCategories:List<String> = emptyList()
 )
 data class Episode(val card: Card, val series: ContentRef, val number: EpisodeNumber, val description: String = "",val alternatives:List<Card> = emptyList())
 data class SeriesEpisodes(val episodes:List<Episode>,val failures:List<SiteFailure> = emptyList(),val unverifiedParts:Int=0,val seasons:List<Int> = episodes.map{it.number.season}.distinct().sorted()){val complete:Boolean get()=failures.isEmpty()}
@@ -37,7 +38,7 @@ data class SourceOption(
     val reason: String = "", val fields: Map<String, String> = emptyMap()
 )
 enum class StreamType { HLS, MP4, DASH, WEBM }
-data class Subtitle(val url: String, val label: String = "Altyazı", val language: String = "", val format: String = "vtt")
+data class Subtitle(val url: String, val label: String = "AltyazÄ±", val language: String = "", val format: String = "vtt")
 data class MediaProfile(val videoCodec: String? = null, val audioCodec: String? = null, val width: Int? = null, val height: Int? = null)
 data class MediaAudio(val url:String,val language:String="",val label:String="",val mimeType:String="audio/mp4")
 data class MediaVariant(val id:String,val url:String,val height:Int,val width:Int=0,val audio:List<MediaAudio> = emptyList(),val codec:String="",val fps:Int=0,val mimeType:String="video/mp4"){
@@ -67,9 +68,11 @@ data class UnifiedPage(val items: List<UnifiedItem>, val next: Map<String, PageC
 
 object TextKey {
     fun clean(value: String) = value.replace(Regex("\\s+"), " ").trim()
-    fun fold(value: String): String = Normalizer.normalize(value.replace('İ', 'i').replace('ı', 'i')
-        .replace('ş', 's').replace('Ş', 's').replace('ğ', 'g').replace('Ğ', 'g'), Normalizer.Form.NFD)
+    fun fold(value: String): String = Normalizer.normalize(value.replace('\u0130', 'i').replace('\u0131', 'i')
+        .replace('\u015f', 's').replace('\u015e', 's').replace('\u011f', 'g').replace('\u011e', 'g'), Normalizer.Form.NFD)
         .replace(Regex("\\p{M}+"), "").lowercase(Locale.ROOT).replace(Regex("[^a-z0-9]+"), " ").trim()
     fun title(value: String): String = clean(value).replace(Regex("\\s+(?:full\\s+(?:hd\\s+)?film(?:\\s+hd)?|full\\s+hd|hd\\s+film|türkçe\\s+dublaj|türkçe\\s+altyazılı)?\\s*izle$", RegexOption.IGNORE_CASE), "").trim()
     fun hash(value: String) = MessageDigest.getInstance("SHA-256").digest(value.toByteArray(Charsets.UTF_8)).take(12).joinToString("") { "%02x".format(it.toInt() and 255) }
 }
+
+

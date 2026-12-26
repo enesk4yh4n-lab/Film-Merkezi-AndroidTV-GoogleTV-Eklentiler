@@ -8,12 +8,21 @@
   "site": {
     "id": "dizi89",
     "name": "Dizi89",
-    "base": "https://dizi89.life",
+    "base": "https://dizi91.life",
     "search": "/ara?q=",
     "list": "/filmler",
     "seriesPath": "/diziler",
     "cards": "main a.group.block[href]",
     "title": "div.font-display",
-    "contentPattern": "^/(?:film/[a-z0-9-]+|dizi/[a-z0-9-]+|dizi/[a-z0-9-]+/sezon/[1-9]\\d{0,2}/bolum/[1-9]\\d{0,4}|koleksiyon/[a-z0-9-]+)/?$"
+    "contentPattern": "^/(?:film/[a-z0-9-]+|dizi/[a-z0-9-]+|dizi/[a-z0-9-]+/sezon/[1-9]\\d{0,2}/bolum/[1-9]\\d{0,4}|koleksiyon/[a-z0-9-]+)/?$",
+    "catalogAliases": [
+      "dizi89.life"
+    ],
+    "iptvResolveHosts": [
+      "vixolity.com",
+      "imglink.info",
+      "imglink.pro",
+      "imagehub.pics"
+    ]
   }
 }

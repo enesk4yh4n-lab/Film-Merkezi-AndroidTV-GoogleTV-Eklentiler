@@ -17,6 +17,12 @@ class BuiltinEntry:Plugin {
             val headers=raw.optJSONObject("headers")?:JSONObject()
             return WebResponse(raw.getString("url"),raw.getString("body"),raw.optInt("code",200),headers.keys().asSequence().associateWith{headers.getString(it)})
         }}
+        if(operation=="iptvResolve") {
+            val address=publicUrl(o.getString("url"))?:throw DataFailure(FailureKind.PARSE,"IPTV kaynak adresi geçersiz","resolve")
+            val option=SourceOption("iptv-source",ContentRef(site.id,address,ContentKind.MOVIE),"IPTV",address)
+            return@runBlocking Contracts.source(AddonSourceResolver(network).resolve(option)).toString()
+        }
+        if(DiziFilmNow.accepts(site))return@runBlocking DiziFilmNow(site,network).call(operation,o).toString()
         val p=providers.getOrPut(site.id+site.base){AddonSiteProvider(site,network,PluginGateway.parsing)}
         val next=o.optJSONObject("next")?.let(PluginWire::cursor)
         val value:Any=when(operation){

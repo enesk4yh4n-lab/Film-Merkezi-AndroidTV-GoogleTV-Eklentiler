@@ -8,8 +8,11 @@
   "site": {
     "id": "filmcibaba",
     "name": "P004 · Filmci Baba",
-    "base": "https://filmizleme.click",
-    "catalogAliases": ["filmizle.ink"],
+    "base": "https://filmizlefull.click",
+    "catalogAliases": [
+      "filmizle.ink",
+      "filmizleme.click"
+    ],
     "search": "/?s=",
     "list": "/Kategori/en-populer-filmler/",
     "cards": "a.v100-card, .custom-card-wrapper, .v50-card",
@@ -38,6 +41,12 @@
           ]
         }
       ]
-    }
+    },
+    "iptvResolveHosts": [
+      "vixolity.com",
+      "imglink.info",
+      "imglink.pro",
+      "imagehub.pics"
+    ]
   }
 }

@@ -7,3 +7,4 @@ interface SiteProvider {
     suspend fun detail(card:Card):Detail
     suspend fun episodes(card:Card):List<Episode>
 }
+

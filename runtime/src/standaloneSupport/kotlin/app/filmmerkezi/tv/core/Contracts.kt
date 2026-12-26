@@ -1,4 +1,4 @@
-package app.filmmerkezi.tv.core
+﻿package app.filmmerkezi.tv.core
 
 import org.json.JSONObject
 import org.json.JSONArray
@@ -12,7 +12,9 @@ object Contracts {
         .put("year",v.year?:JSONObject.NULL).put("imdb",v.imdb?:JSONObject.NULL).put("language",v.language)
         .put("originalTitle",v.originalTitle).put("imdbId",v.imdbId).put("aliases",JSONArray(v.aliases)).put("seriesIdentity",v.seriesIdentity)
         .put("episode",v.episodeNumber?.let{JSONObject().put("season",it.season).put("number",it.number)}?:JSONObject.NULL)
-        .put("workId",v.workId).put("yearHint",v.yearHint?:JSONObject.NULL).put("sourceSeason",v.sourceSeason?:JSONObject.NULL).put("genres",JSONArray(v.genres)).apply{v.identityEvidence?.let{e->put("identityEvidence",evidence(e))};v.seriesRef?.let{put("seriesRef",ref(it))};v.adultEvidence?.let{put("adultEvidence",JSONObject().put("page",it.page).put("reason",it.reason).put("confirmed",it.confirmed))}}
+        .put("workId",v.workId).put("yearHint",v.yearHint?:JSONObject.NULL).put("sourceSeason",v.sourceSeason?:JSONObject.NULL).put("genres",JSONArray(v.genres))
+        .put("productionCountries",JSONArray(v.productionCountries)).put("catalogCategories",JSONArray(v.catalogCategories)).put("identityCategories",JSONArray(v.identityCategories))
+        .apply{v.identityEvidence?.let{e->put("identityEvidence",evidence(e))};v.seriesRef?.let{put("seriesRef",ref(it))};v.adultEvidence?.let{put("adultEvidence",JSONObject().put("page",it.page).put("reason",it.reason).put("confirmed",it.confirmed))}}
     fun evidence(e:IdentityEvidence)=JSONObject().put("pageUrl",e.pageUrl).put("kind",e.kind?.name).put("year",e.year?:JSONObject.NULL)
         .put("imdbId",e.imdbId).put("originalTitle",e.originalTitle).put("title",e.title).put("aliases",JSONArray(e.aliases.take(8)))
         .put("typeVerified",e.typeVerified).put("yearVerified",e.yearVerified).put("detailChecked",e.detailChecked).put("imdbConflict",e.imdbConflict)
@@ -32,7 +34,8 @@ object Contracts {
                 val s=Sites.forRecord(r.getString("siteId"),r.getString("pageUrl"));val url=s.catalogUrl(r.getString("pageUrl"))
                     ?:throw DataFailure(FailureKind.STORAGE,"Dizi adresi bozuk","storage")
                 ContentRef(s.id,url,ContentKind.SERIES)
-            },o.string("workId"),o.optJSONObject("identityEvidence")?.let(::readEvidence),o.optJSONArray("genres")?.values()?.map{it.toString()}?:emptyList(),o.optInt("yearHint").takeIf{it in 1888..2100},o.optInt("sourceSeason").takeIf{it in 1..1000},o.optJSONObject("adultEvidence")?.let{AdultEvidence(it.string("page"),it.string("reason"),it.optBoolean("confirmed"))})
+            },o.string("workId"),o.optJSONObject("identityEvidence")?.let(::readEvidence),o.optJSONArray("genres")?.values()?.map{it.toString()}?:emptyList(),o.optInt("yearHint").takeIf{it in 1888..2100},o.optInt("sourceSeason").takeIf{it in 1..1000},o.optJSONObject("adultEvidence")?.let{AdultEvidence(it.string("page"),it.string("reason"),it.optBoolean("confirmed"))},
+            o.optJSONArray("productionCountries")?.values()?.map{it.toString()}?:emptyList(),o.optJSONArray("catalogCategories")?.values()?.map{it.toString()}?:emptyList(),o.optJSONArray("identityCategories")?.values()?.map{it.toString()}?:emptyList())
     }
     fun option(v:SourceOption)=JSONObject().put("id",v.id).put("content",ref(v.content)).put("label",v.label).put("url",v.url)
         .put("extractor",v.extractor).put("state",v.state.name.lowercase(Locale.ROOT)).put("reason",v.reason).put("fields",JSONObject(v.fields))

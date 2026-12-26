@@ -26,14 +26,14 @@ class StandaloneEntry : Plugin {
                 "p002", "p003", "filmcibaba", "p005" -> PilotEntry()
                 "p020" -> CanliDiziEntry()
                 "p021" -> DizipalizmEntry()
-                "p026" -> ArdaSporEntry()
                 "p025" -> SinetopyaEntry()
+                "p026" -> ArdaSporEntry()
                 else -> BuiltinEntry()
             }.also { selected ->
                 siteId = site.id
                 implementation = selected
             }
-            val result = entry.call(operation, payload, makeHost(host, site.id))
+            val result = (if(operation=="iptvResolve")BuiltinEntry()else entry).call(operation, payload, makeHost(host, site.id))
             if (operation == "detail" && site.id in setOf("ddizi", "p012")) {
                 val detail = PluginWire.detail(JSONObject(result))
                 return PluginWire.detail(detail.copy(options = YoutubeStreams.withHlsOptions(detail.options))).toString()

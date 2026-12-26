@@ -149,6 +149,10 @@ class AddonSiteProvider(private val template:SiteSpec,private val network:WebTra
         for(raw in page.cards){
             if(raw.ref.kind!=q.kind&&!(raw.ref.kind==ContentKind.COLLECTION&&q.kind==ContentKind.MOVIE&&!q.filtered))continue
             var c=raw
+            if("language" in plan.coverage.remote && TextKey.fold(q.language) in setOf("dublaj","turkce dublaj") &&
+                !TextKey.fold(c.language).contains("dublaj")) {
+                c=c.copy(language=if(TextKey.fold(c.language).contains("altyazi"))"Dublaj & Altyazılı"else"Türkçe Dublaj")
+            }
             if(!q.accepts(c,plan.coverage.remote)&&plan.coverage.local.isNotEmpty()&&check()){
                 inspected++;try{c=detail(c).card}catch(e:CancellationException){throw e}catch(_:Exception){}
             }

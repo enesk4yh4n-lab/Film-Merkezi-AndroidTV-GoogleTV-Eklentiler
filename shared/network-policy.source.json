@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 21,
+  "revision": 22,
   "rules": [
     {
       "id": "network-001",
@@ -2016,6 +2016,206 @@
       ],
       "uses": [
         "media"
+      ]
+    },
+    {
+      "id": "release-22-001",
+      "host": "nowtv.daioncdn.net",
+      "match": "exact",
+      "uses": [
+        "media"
+      ]
+    },
+    {
+      "id": "release-22-002",
+      "host": "nowtv-live.daioncdn.net",
+      "match": "exact",
+      "uses": [
+        "media"
+      ]
+    },
+    {
+      "id": "release-22-003",
+      "host": "dogus.daioncdn.net",
+      "match": "exact",
+      "uses": [
+        "media"
+      ]
+    },
+    {
+      "id": "release-22-004",
+      "host": "dogus-live.daioncdn.net",
+      "match": "exact",
+      "uses": [
+        "media"
+      ]
+    },
+    {
+      "id": "release-22-005",
+      "host": "tpsbayxekmes.merlincdn.net",
+      "match": "exact",
+      "uses": [
+        "image"
+      ]
+    },
+    {
+      "id": "release-22-006",
+      "host": "d25pwazpy47gdh.cloudfront.net",
+      "match": "exact",
+      "uses": [
+        "media"
+      ]
+    },
+    {
+      "id": "release-22-007",
+      "host": "ds.s6e1tss9e06100.help",
+      "match": "exact",
+      "uses": [
+        "media"
+      ]
+    },
+    {
+      "id": "release-22-008",
+      "host": "tayland.s6e1tss9e06100.help",
+      "match": "exact",
+      "uses": [
+        "media"
+      ]
+    },
+    {
+      "id": "release-22-009",
+      "host": "tv-trt1.medya.trt.com.tr",
+      "match": "exact",
+      "uses": [
+        "media"
+      ]
+    },
+    {
+      "id": "release-22-010",
+      "host": "edge4.xmediaget.com",
+      "match": "exact",
+      "uses": [
+        "media"
+      ]
+    },
+    {
+      "id": "release-22-011",
+      "host": "filmizlefull.click",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "api",
+        "player",
+        "script",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "release-22-012",
+      "host": "www.filmizlefull.click",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "api",
+        "player",
+        "script",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "release-22-013",
+      "host": "dizifilmnow.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "api",
+        "player",
+        "script",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "release-22-014",
+      "host": "www.dizifilmnow.com",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "api",
+        "player",
+        "script",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "release-22-015",
+      "host": "dizi91.life",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "api",
+        "player",
+        "script",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "release-22-016",
+      "host": "www.dizi91.life",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "api",
+        "player",
+        "script",
+        "media",
+        "subtitle"
+      ]
+    },
+    {
+      "id": "release-22-017",
+      "host": "imglink.info",
+      "match": "subdomains",
+      "uses": [
+        "site",
+        "player",
+        "api",
+        "script",
+        "image"
+      ]
+    },
+    {
+      "id": "release-22-018",
+      "host": "imglink.pro",
+      "match": "subdomains",
+      "uses": [
+        "site",
+        "player",
+        "api",
+        "script",
+        "image"
+      ]
+    },
+    {
+      "id": "release-22-019",
+      "host": "imagehub.pics",
+      "match": "subdomains",
+      "uses": [
+        "site",
+        "player",
+        "api",
+        "script",
+        "image"
       ]
     }
   ]

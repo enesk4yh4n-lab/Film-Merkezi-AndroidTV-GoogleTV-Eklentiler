@@ -1,0 +1,43 @@
+{
+  "id": "p009",
+  "type": "site",
+  "name": "P009",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.StandaloneEntry",
+  "minNetworkPolicyRevision": 22,
+  "site": {
+    "catalogAliases": [
+      "hdfilmdelisi1.com"
+    ],
+    "cards": "a.poster",
+    "year": ".year",
+    "episodeSelector": "a[href*=\"-sezon-\"][href*=\"-bolum\"], a[href*=\"/bolum/\"], a.season-episode",
+    "detailTitle": "h1",
+    "description": ".description, [itemprop=description]",
+    "language": ".language",
+    "list": "/",
+    "title": "h2, h3",
+    "contentPattern": "^/(film|dizi)/[a-z0-9-]+(?:/sezon-\\d+/bolum-\\d+)?$",
+    "search": "/api/search?q=",
+    "imdb": ".imdb",
+    "genres": "[itemprop=genre], a[rel~=category], a[href*=\"/tur/\"], a[href*=\"/kategori/\"]",
+    "name": "HDFilmDelisi",
+    "seriesPath": "/diziler",
+    "id": "hdfilmdelisi",
+    "poster": "img",
+    "base": "https://hdfilmdelisi1.com"
+  },
+  "schemaVersion": 3,
+  "platform": "android",
+  "runtime": "kotlin-dex-v3",
+  "sdkMin": 3,
+  "sdkMax": 4,
+  "minAppVersionCode": 58,
+  "version": "3.0.1",
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/p009/3.0.1/plugin.jar",
+    "size": 2310531,
+    "sha256": "c02aff22b8e0e8701feb9c2d0fcfb01bd7d8b3b7a98166fc08460547a03534b1"
+  }
+}

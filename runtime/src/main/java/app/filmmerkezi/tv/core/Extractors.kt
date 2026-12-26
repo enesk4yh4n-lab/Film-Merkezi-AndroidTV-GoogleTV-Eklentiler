@@ -386,6 +386,7 @@ class AddonSourceResolver(private val network:WebTransport,private val youtube:Y
         if(decodedVix!=null)return follow(option,decodedVix,url,visited,depth+1)
         val jw=jw(body,url)
         if(jw!=null){
+            P015VidmolyIdentity.validate(option,url,body,jw.url)
             val resolved=source(option,jw.url,response.url,jw.subtitles,jw.type,
                 requirements=if(jw.type!=StreamType.MP4&&jw.url.contains(".txt"))setOf("extensionless-hls")else emptySet())
             val headers = if (trDiziJw) resolved.copy(userAgent = userAgent) else resolved

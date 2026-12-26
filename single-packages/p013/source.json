@@ -9,24 +9,50 @@
     "catalogAliases": [
       "www.filmizlebabam.com",
       "filmizlebabam.com",
-      "www.filmizlebabam.icu"
+      "www.filmizlebabam.icu",
+      "filmizlebabam.click"
     ],
-    "cards": "a.group.block",
+    "cards": "a.poster-card",
     "year": "p",
     "episodeSelector": "a[href*=\"-sezon-\"][href*=\"-bolum\"], a[href*=\"/bolum/\"], a.season-episode",
     "detailTitle": "h1",
-    "description": "[itemprop=description]",
+    "description": "[data-overview]",
     "language": ".badge-language",
-    "list": "/film-izle/",
-    "title": "h3",
-    "contentPattern": "^/(?:[a-z0-9-]+/|(?:dizi|bolum)/[a-z0-9-]+/)$",
-    "search": "/ara?q=",
+    "list": "/filmler",
+    "title": ".poster-title",
+    "contentPattern": "^/(?:film/[a-z0-9-]+|dizi/[a-z0-9-]+(?:/sezon-[0-9]+/bolum-[1-9]\\d*)?|seriler/[a-z0-9-]+)/?$",
+    "search": "/api/public/search?q=",
     "imdb": ".badge-rating",
     "genres": "[itemprop=genre], a[rel~=category], a[href*=\"/tur/\"], a[href*=\"/kategori/\"]",
-    "name": "Film İzle Babam",
-    "seriesPath": "/yabanci-dizi-izle/",
+    "name": "P013",
+    "seriesPath": "/diziler",
     "id": "filmizlebabam",
     "poster": "img",
-    "base": "https://filmizlebabam.click"
-  }
+    "base": "https://dizifilmnow.com",
+    "catalogSections": {
+      "ANIMATION": [
+        {
+          "path": "/filmler?genre=Animasyon",
+          "kinds": [
+            "MOVIE"
+          ],
+          "pageParameter": "page"
+        },
+        {
+          "path": "/diziler?genre=Animasyon",
+          "kinds": [
+            "SERIES"
+          ],
+          "pageParameter": "page"
+        }
+      ]
+    },
+    "iptvResolveHosts": [
+      "vixolity.com",
+      "imglink.info",
+      "imglink.pro",
+      "imagehub.pics"
+    ]
+  },
+  "requiresYoutube": false
 }
