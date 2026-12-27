@@ -1,0 +1,66 @@
+{
+  "id": "p007",
+  "type": "site",
+  "name": "P007",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.StandaloneEntry",
+  "minNetworkPolicyRevision": 23,
+  "site": {
+    "catalogAliases": [
+      "www.diziboxum.com"
+    ],
+    "cards": "a.r-card, .single-item",
+    "year": ".year",
+    "episodeSelector": "a[href*=\"-sezon-\"][href*=\"-bolum\"], a[href*=\"/bolum/\"], a.season-episode",
+    "detailTitle": "h1",
+    "description": "[itemprop=description], .movie-description",
+    "language": ".language",
+    "list": "/diziler/",
+    "title": ".r-cap-t, .categorytitle",
+    "contentPattern": "^/(?:dizi/[a-z0-9-]+/|[a-z0-9-]+-\\d+-sezon-\\d+-bolum(?:-[a-z0-9-]+)?/(?:[1-9]\\d*/)?)$",
+    "search": "/?s=",
+    "imdb": ".imdb",
+    "genres": "[itemprop=genre], a[rel~=category], a[href*=\"/tur/\"], a[href*=\"/kategori/\"]",
+    "name": "DiziBoxum",
+    "seriesPath": "/diziler/",
+    "id": "diziboxum",
+    "poster": "img",
+    "base": "https://diziboxum.com",
+    "catalogSections": {
+      "DRAMA_SHORT": [
+        {
+          "path": "/asya-dizileri/"
+        }
+      ]
+    },
+    "imageHeaders": {
+      "User-Agent": "Mozilla/5.0"
+    }
+  },
+  "extensionApi": {
+    "version": 1,
+    "requires": {
+      "network": 1,
+      "media": 1
+    },
+    "operations": {
+      "catalog.section": 35000
+    },
+    "catalogSections": [
+      "DRAMA_SHORT"
+    ]
+  },
+  "schemaVersion": 3,
+  "platform": "android",
+  "runtime": "kotlin-dex-v3",
+  "sdkMin": 3,
+  "sdkMax": 4,
+  "minAppVersionCode": 60,
+  "version": "3.0.2",
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/p007/3.0.2/plugin.jar",
+    "size": 2315338,
+    "sha256": "18ec29df12233c89bd4cb8ffa7c152817dc1bdcda1bddcf7a48937b80788ad1b"
+  }
+}

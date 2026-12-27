@@ -1,8 +1,18 @@
 (function () {
     if (document.readyState === 'loading' || window.__fmPrepared) return;
-    var query = new URL(location.href).searchParams;
-    var video = query.get('video');
-    var embedder = query.get('embedder');
+    var query = new URL(location.href).search.substring(1).split('&');
+    function parameter(name) {
+        var values = [];
+        for (var i = 0; i < query.length; i++) {
+            var at = query[i].indexOf('=');
+            if (at < 0 || query[i].substring(0, at) !== name) continue;
+            try { values.push(decodeURIComponent(query[i].substring(at + 1).replace(/\+/g, ' '))); }
+            catch (error) { return null; }
+        }
+        return values.length === 1 ? values[0] : null;
+    }
+    var video = parameter('video');
+    var embedder = parameter('embedder');
     if (!video || !/^[A-Za-z0-9_-]{6,80}$/.test(video) || !embedder ||
         !/^https:\/\/www\.izle7\.com\/kanal7\/izle-[0-9]+-[a-z0-9-]+\.html$/.test(embedder)) return;
     window.__fmPrepared = true;

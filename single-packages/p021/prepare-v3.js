@@ -7,7 +7,7 @@
                 target.origin === location.origin && target.pathname === path && !target.search && !target.hash;
         }
         var fetch = window.fetch;
-        window.fetch = function (input, options) {
+        if (typeof fetch === 'function' && typeof Request !== 'undefined' && typeof Headers !== 'undefined') window.fetch = function (input, options) {
             var url = input instanceof Request ? input.url : input;
             var method = options && options.method || (input instanceof Request ? input.method : 'GET');
             if (!streamRequest(method, url)) return fetch.apply(this, arguments);
@@ -36,7 +36,7 @@
         };
         XMLHttpRequest.prototype.send = function (body) {
             if (!capture.has(this)) return send.apply(this, arguments);
-            if (body instanceof URLSearchParams) body = body.toString();
+            if (typeof URLSearchParams !== 'undefined' && body instanceof URLSearchParams) body = body.toString();
             if (body != null && typeof body !== 'string') throw new TypeError('Unsupported request payload');
             this.setRequestHeader('X-Fm-Prepare-Body', encodeURIComponent(body || ''));
             return send.call(this, null);

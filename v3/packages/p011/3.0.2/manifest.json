@@ -1,0 +1,51 @@
+{
+  "id": "p011",
+  "type": "site",
+  "name": "P011",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.StandaloneEntry",
+  "minNetworkPolicyRevision": 23,
+  "site": {
+    "catalogAliases": [],
+    "cards": ".film",
+    "year": ".film-yil",
+    "episodeSelector": "a[href*=\"-sezon-\"][href*=\"-bolum\"], a[href*=\"/bolum/\"], a.season-episode",
+    "detailTitle": "h1",
+    "description": ".ozet, .film-ozet",
+    "language": ".trz",
+    "list": "/",
+    "title": ".film-title",
+    "contentPattern": "^/film/[a-z0-9-]+/$",
+    "search": "/arama/",
+    "imdb": ".imdb",
+    "genres": "[itemprop=genre], a[rel~=category], a[href*=\"/tur/\"], a[href*=\"/kategori/\"]",
+    "name": "FullHDFilmizlesene",
+    "seriesPath": null,
+    "id": "fullhdfilmizlesene",
+    "poster": "img",
+    "base": "https://www.fullhdfilmizlesene.now",
+    "imageHeaders": {
+      "User-Agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+    }
+  },
+  "extensionApi": {
+    "version": 1,
+    "requires": {
+      "network": 1,
+      "media": 1
+    }
+  },
+  "schemaVersion": 3,
+  "platform": "android",
+  "runtime": "kotlin-dex-v3",
+  "sdkMin": 3,
+  "sdkMax": 4,
+  "minAppVersionCode": 60,
+  "version": "3.0.2",
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/p011/3.0.2/plugin.jar",
+    "size": 2315338,
+    "sha256": "18ec29df12233c89bd4cb8ffa7c152817dc1bdcda1bddcf7a48937b80788ad1b"
+  }
+}

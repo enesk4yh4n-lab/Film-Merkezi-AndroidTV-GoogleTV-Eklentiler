@@ -1,0 +1,54 @@
+{
+  "id": "p005",
+  "type": "site",
+  "name": "P005",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.StandaloneEntry",
+  "minNetworkPolicyRevision": 23,
+  "site": {
+    "id": "p005",
+    "name": "P005 · Star TV",
+    "base": "https://www.startv.com.tr",
+    "search": "/dizi",
+    "list": "/dizi",
+    "cards": "a",
+    "title": "h2",
+    "liveChannels": [
+      {
+        "id": "live",
+        "name": "Star TV",
+        "kind": "channel",
+        "logo": "https://media.startv.com.tr/star-tv/images/favicon-96x96.png",
+        "guidePage": "https://www.startv.com.tr/canli-yayin",
+        "guideFormat": "dated-schedule",
+        "mode": "media",
+        "url": "https://dogus.daioncdn.net/startv/startv.m3u8?ce=3&app=a20ac41e-bdc3-4aa1-934d-26b484480ac9"
+      }
+    ],
+    "seriesPath": "/dizi",
+    "contentPattern": "^/dizi/[^/]+(?:/bolumler/[^/]+)?$",
+    "imageHeaders": {
+      "User-Agent": "Mozilla/5.0"
+    }
+  },
+  "extensionApi": {
+    "version": 1,
+    "requires": {
+      "network": 1,
+      "media": 1
+    }
+  },
+  "schemaVersion": 3,
+  "platform": "android",
+  "runtime": "kotlin-dex-v3",
+  "sdkMin": 3,
+  "sdkMax": 4,
+  "minAppVersionCode": 60,
+  "version": "3.0.3",
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/p005/3.0.3/plugin.jar",
+    "size": 2315338,
+    "sha256": "18ec29df12233c89bd4cb8ffa7c152817dc1bdcda1bddcf7a48937b80788ad1b"
+  }
+}

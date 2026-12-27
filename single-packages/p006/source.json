@@ -23,6 +23,9 @@
     "seriesPath": "/",
     "id": "ddizi",
     "poster": "img",
-    "base": "https://www.ddizi.tel"
+    "base": "https://www.ddizi.tel",
+    "imageHeaders": {
+      "User-Agent": "Mozilla/5.0"
+    }
   }
 }

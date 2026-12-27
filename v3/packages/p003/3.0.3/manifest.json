@@ -1,0 +1,55 @@
+{
+  "id": "p003",
+  "type": "site",
+  "name": "P003",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.StandaloneEntry",
+  "minNetworkPolicyRevision": 23,
+  "site": {
+    "id": "p003",
+    "name": "P003 · NOW",
+    "base": "https://www.nowtv.com.tr",
+    "search": "/arama",
+    "list": "/dizi-arsivi",
+    "cards": "section.videos .list-item",
+    "title": ".program-name",
+    "liveChannels": [
+      {
+        "id": "live",
+        "name": "NOW",
+        "kind": "channel",
+        "logo": "https://tpsbayxekmes.merlincdn.net/img/logos/logo.svg",
+        "guidePage": "https://www.nowtv.com.tr/canli-yayin",
+        "guideFormat": "broadcast-event",
+        "mode": "media",
+        "url": "https://nowtv.daioncdn.net/nowtv/nowtv.m3u8",
+        "playlistPage": "https://www.nowtv.com.tr/canli-yayin"
+      }
+    ],
+    "seriesPath": "/dizi-arsivi",
+    "contentPattern": "^/[^/]+/(?:izle|bolum/\\d+)$",
+    "imageHeaders": {
+      "User-Agent": "Mozilla/5.0"
+    }
+  },
+  "extensionApi": {
+    "version": 1,
+    "requires": {
+      "network": 1,
+      "media": 1
+    }
+  },
+  "schemaVersion": 3,
+  "platform": "android",
+  "runtime": "kotlin-dex-v3",
+  "sdkMin": 3,
+  "sdkMax": 4,
+  "minAppVersionCode": 60,
+  "version": "3.0.3",
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/p003/3.0.3/plugin.jar",
+    "size": 2315338,
+    "sha256": "18ec29df12233c89bd4cb8ffa7c152817dc1bdcda1bddcf7a48937b80788ad1b"
+  }
+}

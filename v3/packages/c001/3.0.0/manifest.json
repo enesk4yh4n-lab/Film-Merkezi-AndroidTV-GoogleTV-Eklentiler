@@ -1,0 +1,38 @@
+{
+  "id": "c001",
+  "type": "site",
+  "name": "C001",
+  "minSdk": 23,
+  "minNetworkPolicyRevision": 23,
+  "site": {
+    "id": "c001",
+    "name": "C001",
+    "base": "https://ardaspor.live",
+    "liveCatalog": true,
+    "catalogSections": {},
+    "imageHeaders": {
+      "User-Agent": "Mozilla/5.0"
+    }
+  },
+  "schemaVersion": 3,
+  "platform": "android",
+  "runtime": "kotlin-dex-v3",
+  "sdkMin": 3,
+  "sdkMax": 4,
+  "minAppVersionCode": 60,
+  "version": "3.0.0",
+  "entryClass": "app.filmmerkezi.addon.StandaloneEntry",
+  "extensionApi": {
+    "version": 1,
+    "requires": {
+      "network": 1,
+      "media": 1
+    }
+  },
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/c001/3.0.0/plugin.jar",
+    "size": 2318481,
+    "sha256": "ddfa90220543d48d02acd4b10bd99720a436cc03ce8be618f577743269122e96"
+  }
+}

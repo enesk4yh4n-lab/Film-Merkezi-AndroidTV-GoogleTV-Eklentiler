@@ -40,6 +40,9 @@
       ],
       "mediaPathPrefix": "/hls/videos/",
       "playlistQuery": "t"
+    },
+    "imageHeaders": {
+      "User-Agent": "Mozilla/5.0"
     }
   }
 }

@@ -23,6 +23,9 @@
     "seriesPath": null,
     "id": "filmifullizle",
     "poster": "img",
-    "base": "https://www.filmifullizle.news"
+    "base": "https://www.filmifullizle.news",
+    "imageHeaders": {
+      "User-Agent": "Mozilla/5.0"
+    }
   }
 }

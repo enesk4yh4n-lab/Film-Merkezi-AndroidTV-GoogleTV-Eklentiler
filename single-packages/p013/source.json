@@ -52,7 +52,10 @@
       "imglink.info",
       "imglink.pro",
       "imagehub.pics"
-    ]
+    ],
+    "imageHeaders": {
+      "User-Agent": "Mozilla/5.0"
+    }
   },
   "requiresYoutube": false
 }

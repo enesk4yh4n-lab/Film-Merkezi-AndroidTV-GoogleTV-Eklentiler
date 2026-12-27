@@ -1,0 +1,28 @@
+{
+  "id": "component-youtube",
+  "type": "resolver",
+  "name": "YouTube",
+  "schemaVersion": 3,
+  "platform": "android",
+  "runtime": "kotlin-dex-v3",
+  "sdkMin": 3,
+  "sdkMax": 4,
+  "minSdk": 23,
+  "minAppVersionCode": 60,
+  "minNetworkPolicyRevision": 8,
+  "version": "0.0.14",
+  "entryClass": "app.filmmerkezi.addon.YoutubeComponent",
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/component-youtube/0.0.14/plugin.jar",
+    "size": 3505755,
+    "sha256": "1434e7a1c9342712f7df02a208dbf2363497e3f27f11fe3e8e55331ccde2abd7"
+  },
+  "extensionApi": {
+    "version": 1,
+    "requires": {
+      "network": 1,
+      "media": 1
+    }
+  }
+}

@@ -26,6 +26,9 @@
       }
     ],
     "seriesPath": "/dizi",
-    "contentPattern": "^/dizi/[^/]+(?:/bolumler/[^/]+)?$"
+    "contentPattern": "^/dizi/[^/]+(?:/bolumler/[^/]+)?$",
+    "imageHeaders": {
+      "User-Agent": "Mozilla/5.0"
+    }
   }
 }

@@ -61,11 +61,11 @@ object YoutubeStreams {
                 ?:throw DataFailure(FailureKind.UNSUPPORTED,
                     if (hlsOnly) "YouTube bu video için HLS manifesti sunmadı" else "YouTube: uygun video kaynağı bulunamadı", "youtube")
             return ResolvedSource(option.id,option.label,manifest,StreamType.HLS,"https://www.youtube.com/",USER_AGENT,
-                subtitles=subtitles.take(8),playbackRequirements=setOf("youtube"))
+                subtitles=subtitles.take(8),playbackRequirements=setOf("youtube","http1-api-max-25"))
         }
         val expires=choices.mapNotNull{it.url.toHttpUrlOrNull()?.queryParameter("expire")?.toLongOrNull()?.times(1000)}.minOrNull()
         return ResolvedSource(option.id,option.label,best.url,if(best.mimeType=="video/webm")StreamType.WEBM else StreamType.MP4,"https://www.youtube.com/",USER_AGENT,
-            subtitles=subtitles.take(8),playbackRequirements=setOf("youtube"),mediaProfile=MediaProfile(best.codec,null,best.width,best.height),
+            subtitles=subtitles.take(8),playbackRequirements=setOf("youtube","http1-api-max-25"),mediaProfile=MediaProfile(best.codec,null,best.width,best.height),
             expiresAt=expires,audioStreams=best.audio,variants=choices)
     }
 }

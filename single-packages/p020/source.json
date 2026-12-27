@@ -21,6 +21,9 @@
     "title": ".categorytitle, .serie-name, .episode-name",
     "episodeSelector": "#scrollbar-container .bolumust a[href]",
     "detailTitle": "main h1",
-    "description": ".cat_ozet"
+    "description": ".cat_ozet",
+    "imageHeaders": {
+      "User-Agent": "Mozilla/5.0"
+    }
   }
 }

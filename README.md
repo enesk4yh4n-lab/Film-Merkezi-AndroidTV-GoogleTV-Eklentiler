@@ -1,24 +1,20 @@
 # Film Merkezi Android TV Eklentileri
 
-Film Merkezi Android TV ve Google TV için imzalı, tek P paketinden oluşan site eklentileri.
+Film Merkezi Android TV ve Google TV için imzalı P ve C eklentileri.
 
 | Yayımdaki eklentiler | Depo | Gerekli uygulama |
 | --- | --- | --- |
-| P002–P009, P011–P015, P019–P021, P023–P025 | [Site eklentileri v3](v3/filmmerkezi-android-repository.json) | **1.0.1+** |
+| P002, P003, P005–P009, P011–P015, P019–P021, P024, C001 | [Site eklentileri v3](v3/filmmerkezi-android-repository.json) | **2.0.0+** |
 
 ## Son güncelleme
 
-- P026 yayından kaldırıldı.
+- P ve C eklentileri bağımsız eklenti hizmetlerini kullanıyor.
+- C001’in canlı kanal listesi CANLI bölümünde. Bazı yayınların MP2 sesi cihaz desteği gerektiriyor.
+- P001, P004, P010, P016–P018, P022, P023, P025 ve P026 için yayından kaldırma kararı imzalı indekste yer alıyor.
 
-- P004, P013 ve P023 güncellendi.
-- Ortak eklenti altyapısı ve CDN izin listesi yenilendi.
-- P016, P017, P018 ve P022 yayından kaldırıldı; kodları yeniden kullanılmayacak.
+Önce [2.0.0 veya üzerini](https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV/releases/latest) kurun. **Seçenekler → Güncelleme Merkezi** üzerinden site deponuzu yenileyin ve eklentilerinizi güncelleyin.
 
-Önce [güncel APK’yı](https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV/releases/latest) kurun. Ardından **Seçenekler → Güncelleme Merkezi** üzerinden site deponuzu yenileyip P paketlerini güncelleyin. Listem, geçmiş ve izleme kayıtları korunur.
-
-Önceki P/R paketleri kullanımdan kaldırılmıştır. Eski P/R kurulumu kullanıyorsanız bunları kaldırıp güncel P eklentilerini yükleyin.
-
-Canlı TV site yayınları destekleyen P eklentilerinde CANLI ekranında görünür. IPTV paketleri [ayrı IPTV deposunda](https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV-Eklentiler-IPTV) yayımlanır.
+IPTV paketleri [ayrı IPTV deposunda](https://github.com/enesk4yh4n-lab/Film-Merkezi-AndroidTV-GoogleTV-Eklentiler-IPTV) yayımlanır.
 
 <!-- film-merkezi-android-repository: v3/filmmerkezi-android-repository.json -->
 

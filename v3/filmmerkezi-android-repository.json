@@ -5,201 +5,228 @@
   "id": "film-merkezi-android-eklentiler",
   "name": "Film Merkezi Android Eklentiler",
   "publicKey": "MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAyLKJw9+q97QUKCs8HYDWTuNLBtKgaPKWX+yPfjV83IvQR9GmqUIzkX8kbcnrt8QvhsqZ1mXMgE3eonvMf2uTIvD643Jb1UvZbeS5ACwR+0Nl9DmhabmX2T0Kv2dDVeftbXQoxRYrXadjr0YLgvSTZ+qCWKYRs6/i9MpCpIaEg/PRvDPGjhXtthtlFlqZSv/a9tMmDeztDcoi7gZtL8lSC8DdnndGbKQOepD1AJv66ysl3vKNaNa1jmtwZ7QcJVJ+tkYgA8uP8QfqPiJYQzmcsuCx9/zH3qxG4CwT8weEG1YeV+kT+0CxRPWuYhxDaDZ/9z62FC2xlhCV7IKseWQXbkCUqHBsFD0OxZ5RUbdFUx3eU+H9x/iUhGWAK5R2wETV15Yhj8hOdrbHRy0qRkSgFrc5q/L5OrX5FCDDKnHtZdWjPRBsqk887oOi3sSTDUDykRpWTO1lkotLmvXqly3TLddiVleFVwsvnKut9I0Vz7Gvb0Dzdl23SseG10vur/IBAgMBAAE=",
-  "revision": 111,
+  "revision": 112,
   "networkPolicy": {
-    "path": "network-policy/22/network-policy.json",
-    "size": 39140,
-    "sha256": "bd6d27c889dea427452cf562d908b2e4c6857ec33fa452e2ae331a17bec7afc3",
-    "revision": 22
+    "path": "network-policy/23/network-policy.json",
+    "size": 40004,
+    "sha256": "e0b394bf03e11ce7acdad4919adfcb99bad68acdfe8f5947c6d32b1d7926834e",
+    "revision": 23
   },
   "packages": [
+    {
+      "id": "c001",
+      "name": "C001",
+      "type": "site",
+      "version": "3.0.0",
+      "minAppVersionCode": 60,
+      "manifest": "packages/c001/3.0.0/manifest.json",
+      "manifestSha256": "91e6d3c5fdc85b8a9baf3c0742ce28197348b3b1c9645f059d5715b3191ae8bd"
+    },
     {
       "id": "component-youtube",
       "name": "YouTube",
       "type": "resolver",
-      "version": "0.0.13",
-      "minAppVersionCode": 54,
-      "manifest": "packages/component-youtube/0.0.13/manifest.json",
-      "manifestSha256": "b10c155c3cc58d7e93358475b367edad87fca4259c0aa5063a15f643252690e5"
+      "version": "0.0.14",
+      "minAppVersionCode": 60,
+      "manifest": "packages/component-youtube/0.0.14/manifest.json",
+      "manifestSha256": "81dcead24a3aa461bef8d75a28960b6e02594fe2cfd3078547bf2fa6854d559b"
     },
     {
       "id": "p002",
       "name": "P002",
       "type": "site",
-      "version": "3.0.1",
-      "minAppVersionCode": 58,
-      "manifest": "packages/p002/3.0.1/manifest.json",
-      "manifestSha256": "2ea7659667fded7d54406aef007649a0e581dc1e54eba8aac6d58f35d24cea56"
+      "version": "3.0.2",
+      "minAppVersionCode": 60,
+      "manifest": "packages/p002/3.0.2/manifest.json",
+      "manifestSha256": "953ce7f7746de73ba815d39db99ba860cb1e58bc77b77b8677d92091323d14a2"
     },
     {
       "id": "p003",
       "name": "P003",
       "type": "site",
-      "version": "3.0.2",
-      "minAppVersionCode": 58,
-      "manifest": "packages/p003/3.0.2/manifest.json",
-      "manifestSha256": "a59dd8e7af0e6eae812679b7d192522f839d905340e47a9e5a36d88547931656"
-    },
-    {
-      "id": "p004",
-      "name": "P004",
-      "type": "site",
-      "version": "3.0.1",
-      "minAppVersionCode": 58,
-      "manifest": "packages/p004/3.0.1/manifest.json",
-      "manifestSha256": "f273fc0f5b561f46666eb2b777739698bdde4101771bc4cd1ee2a665e2dcf15d"
+      "version": "3.0.3",
+      "minAppVersionCode": 60,
+      "manifest": "packages/p003/3.0.3/manifest.json",
+      "manifestSha256": "885d7be660721373c6e2939d2af9ae34456952dc8d392a09675fc48d4b3033d0"
     },
     {
       "id": "p005",
       "name": "P005",
       "type": "site",
-      "version": "3.0.2",
-      "minAppVersionCode": 58,
-      "manifest": "packages/p005/3.0.2/manifest.json",
-      "manifestSha256": "e5138e04f5389a673402d8cc98cbbf0ca607d17a1cf3b6ff9fb319cd6a720c6c"
+      "version": "3.0.3",
+      "minAppVersionCode": 60,
+      "manifest": "packages/p005/3.0.3/manifest.json",
+      "manifestSha256": "e80f13b665adffe0e214836423fac05a67da81a548f0080f8a3396096e3b7f15"
     },
     {
       "id": "p006",
       "name": "P006",
       "type": "site",
-      "version": "3.0.1",
-      "minAppVersionCode": 58,
-      "manifest": "packages/p006/3.0.1/manifest.json",
-      "manifestSha256": "7fa6e87cd249c4066dde82481e7499346d14623fd52492fbf59e57a1939f65b9"
+      "version": "3.0.2",
+      "minAppVersionCode": 60,
+      "manifest": "packages/p006/3.0.2/manifest.json",
+      "manifestSha256": "b7f6627fdce7af57c0bce26d7d8f5cd92a1a87108906772cbf66d3c64a625b0b"
     },
     {
       "id": "p007",
       "name": "P007",
       "type": "site",
-      "version": "3.0.1",
-      "minAppVersionCode": 58,
-      "manifest": "packages/p007/3.0.1/manifest.json",
-      "manifestSha256": "1b26e166b89ddb7b514359a59c0c0f53e136d00216e818cdc852720dcd15d6b0"
+      "version": "3.0.2",
+      "minAppVersionCode": 60,
+      "manifest": "packages/p007/3.0.2/manifest.json",
+      "manifestSha256": "10b510a96cd428a446ddbd4895870d773500e0261e3cdb6e27d22e5cd96f07f2"
     },
     {
       "id": "p008",
       "name": "P008",
       "type": "site",
-      "version": "3.0.1",
-      "minAppVersionCode": 58,
-      "manifest": "packages/p008/3.0.1/manifest.json",
-      "manifestSha256": "b00959aaf6bbd75ca570bc3614df0b6937d201c556b6c0d98a1cf434f13b2415"
+      "version": "3.0.2",
+      "minAppVersionCode": 60,
+      "manifest": "packages/p008/3.0.2/manifest.json",
+      "manifestSha256": "909aee4a3d8a8886fdef686b34f26ca846b0550765174a512425acf692a8bb54"
     },
     {
       "id": "p009",
       "name": "P009",
       "type": "site",
-      "version": "3.0.1",
-      "minAppVersionCode": 58,
-      "manifest": "packages/p009/3.0.1/manifest.json",
-      "manifestSha256": "25028431e0195b89f10ca90a46724585e4257a8682fe898c037202a82df8b70b"
+      "version": "3.0.2",
+      "minAppVersionCode": 60,
+      "manifest": "packages/p009/3.0.2/manifest.json",
+      "manifestSha256": "f6d3f4273b4301d89c4b65e02941b37374239af952c084c32d6c796a78b6b006"
     },
     {
       "id": "p011",
       "name": "P011",
       "type": "site",
-      "version": "3.0.1",
-      "minAppVersionCode": 58,
-      "manifest": "packages/p011/3.0.1/manifest.json",
-      "manifestSha256": "49d8e23d3bcd39029b3eef16c0b0b26e0dfb53a77e435253edcf77926e59d7c1"
+      "version": "3.0.2",
+      "minAppVersionCode": 60,
+      "manifest": "packages/p011/3.0.2/manifest.json",
+      "manifestSha256": "9af5c969d0c6ffa1c024ecc4a9e4e89a65f67bf861cc99704907da613cb4ba6f"
     },
     {
       "id": "p012",
       "name": "P012",
       "type": "site",
-      "version": "3.0.1",
-      "minAppVersionCode": 58,
-      "manifest": "packages/p012/3.0.1/manifest.json",
-      "manifestSha256": "194f09a91ffafccc7f62f29d62902a105d11bb4637bfcb75b6931d6800ba010e"
+      "version": "3.0.2",
+      "minAppVersionCode": 60,
+      "manifest": "packages/p012/3.0.2/manifest.json",
+      "manifestSha256": "6697795443aad34aa40c8b36ad0a8e68f0a34caee56f44e592874afb231d3edd"
     },
     {
       "id": "p013",
       "name": "P013",
       "type": "site",
-      "version": "3.0.1",
-      "minAppVersionCode": 58,
-      "manifest": "packages/p013/3.0.1/manifest.json",
-      "manifestSha256": "55cf78916d109107e6bc961f154112736aca5ac3791a27c684854c99f7514b49"
+      "version": "3.0.2",
+      "minAppVersionCode": 60,
+      "manifest": "packages/p013/3.0.2/manifest.json",
+      "manifestSha256": "da04f87f47180a47828b28005128f32de4077c52a91b5cb6cbec67a398d74fe9"
     },
     {
       "id": "p014",
       "name": "P014",
       "type": "site",
-      "version": "3.0.1",
-      "minAppVersionCode": 58,
-      "manifest": "packages/p014/3.0.1/manifest.json",
-      "manifestSha256": "f8ffebb4cf49845aa67b3e62682bc1077fddee0c245d4f32b24ebf7dadfdd422"
+      "version": "3.0.2",
+      "minAppVersionCode": 60,
+      "manifest": "packages/p014/3.0.2/manifest.json",
+      "manifestSha256": "c45ecb1d74eaef7323d20797f344eec4f0b641f5919b2ab62450ed6670d306cb"
     },
     {
       "id": "p015",
       "name": "P015",
       "type": "site",
-      "version": "3.0.1",
-      "minAppVersionCode": 58,
-      "manifest": "packages/p015/3.0.1/manifest.json",
-      "manifestSha256": "56960b946377ad1a12318cec694437fde1723d2e1501a77a1b53944901e9ac11"
+      "version": "3.0.2",
+      "minAppVersionCode": 60,
+      "manifest": "packages/p015/3.0.2/manifest.json",
+      "manifestSha256": "af9d6b831d8578f97a8b8eb84fa296b648d70fda29c598ceb2b9f2e0e0821a78"
     },
     {
       "id": "p019",
       "name": "P019",
       "type": "site",
-      "version": "3.0.1",
-      "minAppVersionCode": 58,
-      "manifest": "packages/p019/3.0.1/manifest.json",
-      "manifestSha256": "3dd6f797f3c4a1879e99cdc34e61f9c4d8b5cc01d38902893f32cd188a3cf942"
+      "version": "3.0.2",
+      "minAppVersionCode": 60,
+      "manifest": "packages/p019/3.0.2/manifest.json",
+      "manifestSha256": "1664415f419a05141ba6b7c3827c394943afec16ce1a1c2a2900ca2d7d3992bb"
     },
     {
       "id": "p020",
       "name": "P020",
       "type": "site",
-      "version": "3.0.1",
-      "minAppVersionCode": 58,
-      "manifest": "packages/p020/3.0.1/manifest.json",
-      "manifestSha256": "3d5f5cd82dcdbd6c32f1175e2cda804bad5b8f2043f79651c5784a3e3f950ecb"
+      "version": "3.0.2",
+      "minAppVersionCode": 60,
+      "manifest": "packages/p020/3.0.2/manifest.json",
+      "manifestSha256": "f010464d8d42a80fc2c3c8ff26b3e4da93da854d049228208ca85be46d01c036"
     },
     {
       "id": "p021",
       "name": "P021",
       "type": "site",
-      "version": "3.0.1",
-      "minAppVersionCode": 58,
-      "manifest": "packages/p021/3.0.1/manifest.json",
-      "manifestSha256": "ed7044cd491bde98c1a5c5b77684ffb493a6ece2c26fe97b0156301fc1a2f67a"
-    },
-    {
-      "id": "p023",
-      "name": "P023",
-      "type": "site",
-      "version": "3.0.1",
-      "minAppVersionCode": 58,
-      "manifest": "packages/p023/3.0.1/manifest.json",
-      "manifestSha256": "c5a23c9988d5759853ccaaa7bbde5a3722eab20b36a3965050b9fb1c5a650799"
+      "version": "3.0.2",
+      "minAppVersionCode": 60,
+      "manifest": "packages/p021/3.0.2/manifest.json",
+      "manifestSha256": "48974c462692f13892bbdee2ee34eb5f866b43878a8da8982ce326ca7af63a0e"
     },
     {
       "id": "p024",
       "name": "P024",
       "type": "site",
-      "version": "3.0.1",
-      "minAppVersionCode": 58,
-      "manifest": "packages/p024/3.0.1/manifest.json",
-      "manifestSha256": "426ae766c3f30f28a1b17dcfb80fec39b43d9fc4f553e6401b6b24ef8e73053e"
-    },
-    {
-      "id": "p025",
-      "name": "P025",
-      "type": "site",
-      "version": "3.0.1",
-      "minAppVersionCode": 58,
-      "manifest": "packages/p025/3.0.1/manifest.json",
-      "manifestSha256": "ea4b79e8da5a4facd10416c0570bdc9cd3827180ce038e2d850062c388d59f10"
+      "version": "3.0.2",
+      "minAppVersionCode": 60,
+      "manifest": "packages/p024/3.0.2/manifest.json",
+      "manifestSha256": "689abf9bf6ecf0ccfff2ac4f0892e0acc6272cda45cad3dbb2b6789664d442cc"
     }
   ],
   "publicLiveMedia": true,
   "packageStates": [
     {
+      "id": "p001",
+      "state": "withdrawn",
+      "reason": "Bu eklentinin desteği sona erdi."
+    },
+    {
+      "id": "p004",
+      "state": "withdrawn",
+      "reason": "Bu eklentinin desteği sona erdi."
+    },
+    {
+      "id": "p010",
+      "state": "withdrawn",
+      "reason": "Bu eklentinin desteği sona erdi."
+    },
+    {
+      "id": "p016",
+      "state": "withdrawn",
+      "reason": "Bu eklentinin desteği sona erdi."
+    },
+    {
+      "id": "p017",
+      "state": "withdrawn",
+      "reason": "Bu eklentinin desteği sona erdi."
+    },
+    {
+      "id": "p018",
+      "state": "withdrawn",
+      "reason": "Bu eklentinin desteği sona erdi."
+    },
+    {
+      "id": "p022",
+      "state": "withdrawn",
+      "reason": "Bu eklentinin desteği sona erdi."
+    },
+    {
+      "id": "p023",
+      "state": "withdrawn",
+      "reason": "Bu eklentinin desteği sona erdi."
+    },
+    {
+      "id": "p025",
+      "state": "withdrawn",
+      "reason": "Bu eklentinin desteği sona erdi."
+    },
+    {
       "id": "p026",
       "state": "withdrawn",
-      "reason": "Bu eklenti yayından kaldırıldı."
+      "reason": "Bu eklentinin desteği sona erdi."
     }
   ]
 }

@@ -25,6 +25,9 @@
     "seriesPath": "/diziler",
     "id": "hdfilmdelisi",
     "poster": "img",
-    "base": "https://hdfilmdelisi1.com"
+    "base": "https://hdfilmdelisi1.com",
+    "imageHeaders": {
+      "User-Agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+    }
   }
 }

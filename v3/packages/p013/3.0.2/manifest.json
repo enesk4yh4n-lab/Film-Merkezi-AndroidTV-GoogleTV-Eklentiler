@@ -1,0 +1,86 @@
+{
+  "id": "p013",
+  "type": "site",
+  "name": "P013",
+  "minSdk": 23,
+  "entryClass": "app.filmmerkezi.addon.StandaloneEntry",
+  "minNetworkPolicyRevision": 23,
+  "site": {
+    "catalogAliases": [
+      "www.filmizlebabam.com",
+      "filmizlebabam.com",
+      "www.filmizlebabam.icu",
+      "filmizlebabam.click"
+    ],
+    "cards": "a.poster-card",
+    "year": "p",
+    "episodeSelector": "a[href*=\"-sezon-\"][href*=\"-bolum\"], a[href*=\"/bolum/\"], a.season-episode",
+    "detailTitle": "h1",
+    "description": "[data-overview]",
+    "language": ".badge-language",
+    "list": "/filmler",
+    "title": ".poster-title",
+    "contentPattern": "^/(?:film/[a-z0-9-]+|dizi/[a-z0-9-]+(?:/sezon-[0-9]+/bolum-[1-9]\\d*)?|seriler/[a-z0-9-]+)/?$",
+    "search": "/api/public/search?q=",
+    "imdb": ".badge-rating",
+    "genres": "[itemprop=genre], a[rel~=category], a[href*=\"/tur/\"], a[href*=\"/kategori/\"]",
+    "name": "P013",
+    "seriesPath": "/diziler",
+    "id": "filmizlebabam",
+    "poster": "img",
+    "base": "https://dizifilmnow.com",
+    "catalogSections": {
+      "ANIMATION": [
+        {
+          "path": "/filmler?genre=Animasyon",
+          "kinds": [
+            "MOVIE"
+          ],
+          "pageParameter": "page"
+        },
+        {
+          "path": "/diziler?genre=Animasyon",
+          "kinds": [
+            "SERIES"
+          ],
+          "pageParameter": "page"
+        }
+      ]
+    },
+    "iptvResolveHosts": [
+      "vixolity.com",
+      "imglink.info",
+      "imglink.pro",
+      "imagehub.pics"
+    ],
+    "imageHeaders": {
+      "User-Agent": "Mozilla/5.0"
+    }
+  },
+  "extensionApi": {
+    "version": 1,
+    "requires": {
+      "network": 1,
+      "media": 1
+    },
+    "operations": {
+      "catalog.section": 35000
+    },
+    "catalogSections": [
+      "ANIMATION"
+    ]
+  },
+  "schemaVersion": 3,
+  "platform": "android",
+  "runtime": "kotlin-dex-v3",
+  "sdkMin": 3,
+  "sdkMax": 4,
+  "minAppVersionCode": 60,
+  "version": "3.0.2",
+  "dependencies": [],
+  "artifact": {
+    "path": "packages/p013/3.0.2/plugin.jar",
+    "size": 2315338,
+    "sha256": "18ec29df12233c89bd4cb8ffa7c152817dc1bdcda1bddcf7a48937b80788ad1b"
+  }
+}

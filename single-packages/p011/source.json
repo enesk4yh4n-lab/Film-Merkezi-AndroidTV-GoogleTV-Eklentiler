@@ -23,6 +23,9 @@
     "seriesPath": null,
     "id": "fullhdfilmizlesene",
     "poster": "img",
-    "base": "https://www.fullhdfilmizlesene.now"
+    "base": "https://www.fullhdfilmizlesene.now",
+    "imageHeaders": {
+      "User-Agent": "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36"
+    }
   }
 }

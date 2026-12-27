@@ -21,6 +21,9 @@
       "www.dizigom.news",
       "dizigom.news",
       "www.dizigom2.biz"
-    ]
+    ],
+    "imageHeaders": {
+      "User-Agent": "Mozilla/5.0"
+    }
   }
 }

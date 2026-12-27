@@ -1,0 +1,15 @@
+{
+  "id": "c001",
+  "type": "site",
+  "name": "C001",
+  "minSdk": 23,
+  "minNetworkPolicyRevision": 23,
+  "site": {
+    "id": "c001",
+    "name": "C001",
+    "base": "https://ardaspor.live",
+    "liveCatalog": true,
+    "catalogSections": {},
+    "imageHeaders": { "User-Agent": "Mozilla/5.0" }
+  }
+}

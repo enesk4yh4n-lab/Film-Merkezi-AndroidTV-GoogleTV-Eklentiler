@@ -23,6 +23,9 @@
       "profile": "dailymotion-hls-v1",
       "mediaPathPrefix": "/cdn/manifest/video/",
       "commonNetwork": true
+    },
+    "imageHeaders": {
+      "User-Agent": "Mozilla/5.0"
     }
   }
 }

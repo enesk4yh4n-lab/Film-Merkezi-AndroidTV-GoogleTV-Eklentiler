@@ -20,7 +20,9 @@ private val liderStreamCallback = Regex(
 private const val VIDEOPLAYS_USER_AGENT = "FilmMerkezi-Android/1"
 
 /** Shared native extractors. Only the selected option is resolved; no media preflight. */
-class AddonSourceResolver(private val network:WebTransport,private val youtube:YoutubeResolver=NewPipeYoutube(network)) {
+class AddonSourceResolver(private val network:WebTransport,private val youtube:YoutubeResolver=YoutubeResolver{_,_->
+    throw DataFailure(FailureKind.UNSUPPORTED,"YouTube çözümleyici bileşeni gerekli","youtube")
+}) {
     suspend fun resolve(option:SourceOption):ResolvedSource = withTimeout(35000) {
         if(option.state!=OptionState.AVAILABLE)throw DataFailure(if(option.state==OptionState.ACCESS_REQUIRED)FailureKind.ACCESS else FailureKind.UNSUPPORTED,option.reason,"resolve")
         val current=run{
@@ -106,7 +108,8 @@ class AddonSourceResolver(private val network:WebTransport,private val youtube:Y
         val u=safe.toHttpUrl();val kind=type?:when {u.encodedPath.endsWith(".mp4",true)->StreamType.MP4;u.encodedPath.endsWith(".mpd",true)->StreamType.DASH;else->StreamType.HLS}
         val ref=if(option.content.siteId=="hdfilmcehennemi" && u.host.contains("cdnimages"))"https://hdfilmcehennemi.mobi/" else referer
         return ResolvedSource(option.id,option.label,safe,kind,ref,SiteAddresses.userAgent(referer.toHttpUrl()),
-            subtitles=subtitles.distinctBy{it.url},playbackRequirements=requirements,
+            subtitles=subtitles.distinctBy{it.url},playbackRequirements=requirements+
+                if(option.id.startsWith("rapidrame-"))setOf("http-referer-from-subtitles")else emptySet(),
             expiresAt=MediaExpiry.fromUrl(u))
     }
     private suspend fun videoPlaysRequest(request: WebRequest, stage: String): WebResponse = try {

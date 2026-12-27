@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 22,
+  "revision": 23,
   "rules": [
     {
       "id": "network-001",
@@ -2216,6 +2216,52 @@
         "api",
         "script",
         "image"
+      ]
+    },
+    {
+      "id": "c001-entry",
+      "host": "ardaspor.live",
+      "match": "exact",
+      "uses": [
+        "site",
+        "image",
+        "player"
+      ]
+    },
+    {
+      "id": "c001-discovery-arda",
+      "host": "ardaspor{n}.top",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player"
+      ]
+    },
+    {
+      "id": "c001-discovery-selcuk",
+      "host": "selcuksporizle{n}.online",
+      "match": "numbered",
+      "uses": [
+        "site",
+        "image",
+        "player"
+      ]
+    },
+    {
+      "id": "c001-numbered-live-media",
+      "host": "mayk.ardaspor{n}.top",
+      "match": "numbered",
+      "uses": [
+        "media"
+      ]
+    },
+    {
+      "id": "c001-numbered-live-segments",
+      "host": "google.ardaspor{n}.top",
+      "match": "numbered",
+      "uses": [
+        "media"
       ]
     }
   ]

@@ -15,6 +15,9 @@
     "episodeSelector": "main.hdf-site-main a[href*='/sezon-'][href*='/bolum-']",
     "base": "https://www.hdfilmcehennemi2.biz",
     "id": "p019",
-    "name": "HDFilmCehennemi 2"
+    "name": "HDFilmCehennemi 2",
+    "imageHeaders": {
+      "User-Agent": "Mozilla/5.0"
+    }
   }
 }

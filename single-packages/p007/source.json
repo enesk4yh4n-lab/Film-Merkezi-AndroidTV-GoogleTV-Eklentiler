@@ -32,6 +32,9 @@
           "path": "/asya-dizileri/"
         }
       ]
+    },
+    "imageHeaders": {
+      "User-Agent": "Mozilla/5.0"
     }
   }
 }

@@ -37,10 +37,17 @@ kotlin {
 }
 tasks.named("preBuild") { dependsOn(relocateSources) }
 
+tasks.withType<Test>().configureEach {
+    inputs.property("FM_SDK_REPLAY_ROOT", providers.environmentVariable("FM_SDK_REPLAY_ROOT").orElse(""))
+    providers.environmentVariable("FM_SDK_REPLAY_ROOT").orNull?.let { inputs.file("$it/cases.json");inputs.dir("$it/bodies") }
+}
+
 val desugarImplementation by configurations.creating { isTransitive = false }
 val desugarConfiguration by configurations.creating { isTransitive = false }
 dependencies {
     testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20250517")
+    testImplementation(project(":pluginApi"))
     compileOnly(project(":pluginApi"))
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-core:1.11.0")
     implementation("com.squareup.okhttp3:okhttp:5.5.1")

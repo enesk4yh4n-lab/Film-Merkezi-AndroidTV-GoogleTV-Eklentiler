@@ -27,6 +27,9 @@
       }
     ],
     "seriesPath": "/dizi-arsivi",
-    "contentPattern": "^/[^/]+/(?:izle|bolum/\\d+)$"
+    "contentPattern": "^/[^/]+/(?:izle|bolum/\\d+)$",
+    "imageHeaders": {
+      "User-Agent": "Mozilla/5.0"
+    }
   }
 }

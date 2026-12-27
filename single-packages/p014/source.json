@@ -23,6 +23,9 @@
     "seriesPath": null,
     "id": "filmizlehell",
     "poster": "img",
-    "base": "https://filmizlehell.net"
+    "base": "https://filmizlehell.net",
+    "imageHeaders": {
+      "User-Agent": "Mozilla/5.0"
+    }
   }
 }
