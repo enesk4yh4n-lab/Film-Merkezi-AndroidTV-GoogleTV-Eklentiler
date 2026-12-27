@@ -4,9 +4,11 @@ Film Merkezi Android TV ve Google TV için imzalı, tek P paketinden oluşan sit
 
 | Yayımdaki eklentiler | Depo | Gerekli uygulama |
 | --- | --- | --- |
-| P002–P009, P011–P015, P019–P021, P023–P026 | [Site eklentileri v3](v3/filmmerkezi-android-repository.json) | **1.0.1+** |
+| P002–P009, P011–P015, P019–P021, P023–P025 | [Site eklentileri v3](v3/filmmerkezi-android-repository.json) | **1.0.1+** |
 
 ## Son güncelleme
+
+- P026 yayından kaldırıldı.
 
 - P004, P013 ve P023 güncellendi.
 - Ortak eklenti altyapısı ve CDN izin listesi yenilendi.
